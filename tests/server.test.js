@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const request = require('supertest');
 const { createApp } = require('../server/app');
-const { createProvider, requiresHandoff, HANDOFF } = require('../server/ai');
+const { createProvider, requiresHandoff, hasCommercialDetail, filterAnswer, HANDOFF } = require('../server/ai');
 const { chunkText } = require('../server/knowledge');
 const { databaseConfig } = require('../server/db');
 
@@ -32,6 +32,23 @@ test('handoff identifies commercial enquiries', () => {
   }
   assert.match(HANDOFF, /manufacturer/);
   assert.equal(requiresHandoff('What is this product used for?'), false);
+});
+
+test('a quotation invitation does not hide an otherwise factual answer', () => {
+  assert.equal(hasCommercialDetail('Would you like to request a quotation?'), false);
+  assert.equal(hasCommercialDetail('Select Request a quotation to send your requirements.'), false);
+  assert.equal(hasCommercialDetail('We can offer a quotation at a discounted price.'), true);
+  assert.equal(hasCommercialDetail('The chamber is available now.'), true);
+  assert.equal(hasCommercialDetail('Request a quotation for stock availability.'), true);
+});
+
+test('commercial sentences are removed without discarding the whole answer', () => {
+  const answer = 'The TC1150 is a two-person transport chamber.\nIt costs RM500.\nRequest a quotation for details.';
+  const filtered = filterAnswer(answer);
+  assert.match(filtered, /two-person transport chamber/);
+  assert.match(filtered, /Request a quotation for details/);
+  assert.doesNotMatch(filtered, /RM500|costs/);
+  assert.equal(filterAnswer('It costs RM500.'), HANDOFF);
 });
 
 test('disabled provider refuses to pretend it answered', async () => {
@@ -84,6 +101,49 @@ test('AI provider preserves assistant roles and greets without sources', async (
     assert.equal(await provider.classifyConversation({ message: 'how r u' }), 'SMALLTALK');
     assert.equal(await provider.classifyConversation({ message: 'What is this product?' }), 'OTHER');
     assert.equal(calls[2].messages[1].content, 'how r u');
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('AI provider retries replies that exhaust the reasoning budget', async () => {
+  const http = require('node:http');
+  const calls = [];
+  let replies = [];
+  const server = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (chunk) => { body += chunk; });
+    req.on('end', () => {
+      calls.push(JSON.parse(body));
+      const reply = replies.shift() || { message: { content: null }, finish_reason: 'length' };
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ choices: [reply] }));
+    });
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const provider = createProvider({
+      AI_PROVIDER: 'openai-compatible', AI_API_KEY: 'test-key', AI_MODEL: 'test-model', NODE_ENV: 'development',
+      AI_BASE_URL: `http://127.0.0.1:${server.address().port}/v1`
+    });
+    const messages = [{ role: 'user', content: 'all product' }];
+    const sources = [{ title: 'Catalogue', sourceName: 'Product catalogue', content: 'Approved product details.' }];
+
+    replies = [
+      { message: { content: null }, finish_reason: 'length' },
+      { message: { content: 'Recovered answer' }, finish_reason: 'stop' }
+    ];
+    assert.equal(await provider.answer({ messages, sources }), 'Recovered answer');
+    assert.ok(calls[0].max_completion_tokens >= 4000, 'the first attempt must leave room for reasoning tokens');
+    assert.ok(calls[1].max_completion_tokens > calls[0].max_completion_tokens, 'the retry must raise the budget');
+
+    calls.length = 0;
+    replies = [
+      { message: { content: null }, finish_reason: 'length' },
+      { message: { content: null }, finish_reason: 'length' }
+    ];
+    assert.match(await provider.answer({ messages, sources }), /not sure/);
+    assert.equal(calls.length, 2);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
