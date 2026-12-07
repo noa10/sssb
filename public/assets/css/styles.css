@@ -5015,6 +5015,10 @@ body.menu-open .mobile-scrim {
     gap: 7px;
   }
 
+  .footer-bottom > span:last-child {
+    max-width: 220px;
+  }
+
   .page-hero h1 {
     font-size: clamp(2.65rem, 11.5vw, 4rem);
   }
