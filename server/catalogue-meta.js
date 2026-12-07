@@ -41,12 +41,28 @@ const companies = Object.entries(catalogue.company_profiles).map(([id, profile])
   if (!category) fail(`Unknown category for company: ${id}`);
   if (!category.companyIds.includes(id)) fail(`Company is missing from its category: ${id}`);
   if (!Array.isArray(catalogue.companies[id]) || !catalogue.companies[id].length) fail(`Company has no seed products: ${id}`);
+  const rawProductCategories = profile.product_categories === undefined ? [] : profile.product_categories;
+  if (!Array.isArray(rawProductCategories)) fail(`Invalid product categories for company: ${id}`);
+  const productCategories = rawProductCategories.map((name) => {
+    if (typeof name !== 'string' || !name.trim() || name.trim().length > 120) fail(`Invalid product category for company: ${id}`);
+    return name.trim();
+  });
+  if (new Set(productCategories).size !== productCategories.length) fail(`Duplicate product category for company: ${id}`);
+  for (const product of catalogue.companies[id]) {
+    if (!product || typeof product !== 'object') fail(`Invalid seed product for company: ${id}`);
+    const productCategory = typeof product.category === 'string' ? product.category.trim() : '';
+    if (productCategories.length && !productCategories.includes(productCategory)) {
+      fail(`Product category is missing or unknown for ${id}/${product.id}`);
+    }
+    if (!productCategories.length && productCategory) fail(`Product category is not defined for company: ${id}`);
+  }
   return {
     id,
     name: profile.name.trim(),
     page: profile.url,
     logo: IMAGE.test(profile.logo || '') ? profile.logo : '',
     summary: typeof profile.summary === 'string' ? profile.summary.trim() : '',
+    productCategories,
     categoryId: category.id,
     categoryName: category.name,
     categoryPage: category.page

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/admin/vendor/quill.snow.css">
   <link rel="stylesheet" href="/admin/admin.css?v=20261103-enquiry-quotations">
   <script src="/admin/vendor/quill.js" defer></script>
-  <script src="/admin/admin.js?v=20261103-enquiry-quotations" defer></script>
+  <script src="/admin/admin.js?v=20261207-product-categories" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -169,7 +169,7 @@
           <section class="panel list-panel" aria-labelledby="product-list-title">
             <div class="panel-heading"><div><h3 id="product-list-title">Product catalogue</h3><p id="product-count" class="subtle">Products</p></div><button id="refresh-products" type="button" class="text-button">Refresh</button></div>
             <div class="filters">
-              <div class="field field--compact"><label for="product-search">Search products</label><input id="product-search" type="search" placeholder="Name, type or company"></div>
+              <div class="field field--compact"><label for="product-search">Search products</label><input id="product-search" type="search" placeholder="Name, type, category or company"></div>
               <div class="field field--compact"><label for="product-company-filter">Company</label><select id="product-company-filter"><option value="all">All companies</option></select></div>
               <div class="field field--compact"><label for="product-filter">Status</label><select id="product-filter"><option value="all">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="retired">Retired</option></select></div>
             </div>
@@ -183,6 +183,7 @@
               <div class="detail-header"><div><span class="section-label">Product catalogue</span><h3 id="editor-product-heading">Add product</h3><p id="editor-product-subtitle" class="subtle">Publish information to the website and AI assistant.</p></div><span id="editor-product-status" class="status" hidden></span></div>
               <form id="product-form" class="editor-form">
                 <div class="field"><label for="product-company">Company</label><select id="product-company" required></select><p class="field-note">Products stay within the existing catalogue companies.</p></div>
+                <div class="field"><label for="product-category">Product category</label><select id="product-category"><option value="">No category</option></select><p class="field-note">Categories are ordered by the company profile. Companies without categories show a flat product grid.</p></div>
                 <div class="field"><label for="product-name">Product name</label><input id="product-name" name="name" maxlength="160" required></div>
                 <div class="field"><label for="product-slug">Page address</label><input id="product-slug" name="slug" maxlength="80" readonly><p id="product-slug-note" class="field-note">The address is generated from the name and cannot be changed later.</p></div>
                 <div class="field"><label for="product-type">Product type</label><input id="product-type" name="productType" maxlength="200" required></div>

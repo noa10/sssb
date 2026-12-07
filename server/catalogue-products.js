@@ -124,6 +124,16 @@ function normaliseProduct(body, existing = null) {
   const productType = source.productType === undefined && existing
     ? existing.product_type
     : textValue(source.productType, 'Product type', 200);
+  const rawCategory = source.category === undefined && existing ? existing.product_category : source.category;
+  let productCategory = '';
+  if (company.productCategories.length) {
+    productCategory = textValue(rawCategory, 'Product category', 120);
+    if (!company.productCategories.includes(productCategory)) {
+      throw bad('Choose one of this company’s product categories.');
+    }
+  } else if (rawCategory != null && String(rawCategory).trim()) {
+    throw bad('This company does not use product categories.');
+  }
   const summary = source.summary === undefined && existing
     ? existing.summary
     : textValue(source.summary, 'Summary', 2000);
@@ -169,6 +179,7 @@ function normaliseProduct(body, existing = null) {
     companyId,
     name,
     productType,
+    productCategory,
     summary,
     descriptionHtml,
     descriptionText,
@@ -193,6 +204,7 @@ function knowledgeContent(product) {
     `Catalogue category: ${product.company.categoryName}`,
     `Description: ${product.summary}`
   ];
+  if (product.productCategory) parts.splice(3, 0, `Product category: ${product.productCategory}`);
   if (product.descriptionText) parts.push(product.descriptionText);
   if (product.specs.length) {
     const specs = product.specs.map((spec) => `- ${spec.label}: ${spec.value}`).join('\n');
@@ -237,6 +249,7 @@ function adminProduct(row) {
     slug: row.slug,
     name: row.name,
     productType: row.product_type,
+    category: row.product_category || '',
     summary: row.summary,
     descriptionHtml: row.description_html || '',
     specs: storedSpecs(row.specs),
@@ -259,6 +272,7 @@ function publicProduct(row, company) {
     key: row.slug,
     name: row.name,
     type: row.product_type,
+    category: row.product_category || '',
     summary: row.summary,
     descriptionHtml: sanitizeRichText(row.description_html || ''),
     specs: storedSpecs(row.specs),
@@ -307,11 +321,11 @@ async function createProduct(pool, body, options = {}) {
     await indexChunks(conn, knowledge.insertId, `${product.title}\n${content}`);
     const [saved] = await conn.execute(
       `INSERT INTO catalogue_products
-       (knowledge_id,company_id,slug,name,product_type,summary,description_html,specs,spec_note,features,image_name,image_source,photo,manufacturer_source,status,sort_order)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+       (knowledge_id,company_id,slug,name,product_type,summary,description_html,specs,spec_note,features,image_name,image_source,photo,manufacturer_source,status,sort_order,product_category)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       [knowledge.insertId, product.companyId, product.slug, product.name, product.productType, product.summary,
         product.descriptionHtml, JSON.stringify(product.specs), product.specNote, JSON.stringify(product.features),
-        imageName, imageSource, product.photo ? 1 : 0, product.manufacturerSource, product.status, product.sortOrder]
+        imageName, imageSource, product.photo ? 1 : 0, product.manufacturerSource, product.status, product.sortOrder, product.productCategory]
     );
     await conn.commit();
     return { id: String(saved.insertId), knowledgeId: String(knowledge.insertId), slug: product.slug };
@@ -356,10 +370,10 @@ async function updateProduct(pool, id, body, options = {}) {
     await indexChunks(conn, knowledgeId, `${product.title}\n${content}`);
     await conn.execute(
       `UPDATE catalogue_products SET knowledge_id=?,name=?,product_type=?,summary=?,description_html=?,specs=?,spec_note=?,
-       features=?,image_name=?,image_source=?,photo=?,manufacturer_source=?,status=?,sort_order=? WHERE id=?`,
+       features=?,image_name=?,image_source=?,photo=?,manufacturer_source=?,status=?,sort_order=?,product_category=? WHERE id=?`,
       [knowledgeId, product.name, product.productType, product.summary, product.descriptionHtml,
         JSON.stringify(product.specs), product.specNote, JSON.stringify(product.features),
-        imageName, imageSource, product.photo ? 1 : 0, product.manufacturerSource, product.status, product.sortOrder, id]
+        imageName, imageSource, product.photo ? 1 : 0, product.manufacturerSource, product.status, product.sortOrder, product.productCategory, id]
     );
     await conn.commit();
     return { id: String(existing.id), knowledgeId: String(knowledgeId), slug: product.slug, previousImage: existing.image_name, previousImageSource: existing.image_source };
@@ -406,22 +420,23 @@ async function publicCatalogue(pool) {
      WHERE p.status='published' AND k.status='published'
      ORDER BY p.company_id,p.sort_order,p.name`
   );
-  const grouped = new Map(meta.companies.map((company) => [company.id, {
+  const companyMap = new Map(meta.companies.map((company) => [company.id, {
     key: company.id,
     name: company.name,
     url: company.page,
     logo: meta.companyLogo(company.logo),
     summary: company.summary,
+    productCategories: company.productCategories.slice(),
     category: company.categoryId,
     categoryName: company.categoryName,
     products: []
   }]));
   for (const row of rows) {
-    const group = grouped.get(row.company_id);
-    if (!group) continue;
-    group.products.push(publicProduct(row, meta.company(row.company_id)));
+    const company = companyMap.get(row.company_id);
+    if (!company) continue;
+    company.products.push(publicProduct(row, meta.company(row.company_id)));
   }
-  const companies = [...grouped.values()].map((company) => ({ ...company, productCount: company.products.length }));
+  const companies = [...companyMap.values()].map((company) => ({ ...company, productCount: company.products.length }));
   const categories = meta.categories.map((category) => {
     const products = companies.filter((company) => company.category === category.id).reduce((total, company) => total + company.productCount, 0);
     return {

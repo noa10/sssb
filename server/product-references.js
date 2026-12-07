@@ -17,7 +17,7 @@ function matchesProduct(text, product) {
   return product.names.some((name) => {
     // Common short names such as "GO!" require the manufacturer's name.
     if (name.replace(/\s/g, '').length < 4 && !/\d/.test(name)) {
-      return containsPhrase(text, `${product.company} ${name}`);
+      return containsPhrase(text, `${product.company} ${name}`) || containsPhrase(text, `${product.companyBase} ${name}`);
     }
     return containsPhrase(text, name);
   });
@@ -47,6 +47,7 @@ async function publishedProducts(pool) {
     return [{
       names: [...new Set([normalise(row.name), normalise(row.slug)])].filter(Boolean),
       company: normalise(company.name),
+      companyBase: normalise(company.name.replace(/\([^)]*\)/g, '')),
       reference: {
         name: `${company.name} ${row.name}`,
         type: row.product_type,

@@ -5,7 +5,8 @@ const express = require('express');
 const helmet = require('helmet');
 const multer = require('multer');
 const { createProvider, requiresHandoff, filterAnswer, HANDOFF, UNKNOWN } = require('./ai');
-const { indexChunks, extractPdf, searchKnowledge } = require('./knowledge');
+const { indexChunks, extractPdf, searchKnowledge, retrievalQuery } = require('./knowledge');
+const { catalogueRequest, catalogueAnswer } = require('./catalogue-chat');
 const { createCustomerService, customerProfile, validProfile } = require('./customer');
 const { normaliseQuotation, submitQuotation, listQuotations, quotationConversationIds } = require('./quotations');
 const { RETENTION_DAYS } = require('./retention');
@@ -399,7 +400,13 @@ function createApp({ pool, provider = createProvider(), env = process.env }) {
       let answer;
       if (requiresHandoff(message)) answer = HANDOFF;
       else if (greetingReply(normalizedMessage)) answer = greetingReply(normalizedMessage);
-      else {
+      else if (catalogueRequest(normalizedMessage)) {
+        let catalogue = null;
+        try { catalogue = await publicCatalogue(pool); } catch (error) {
+          if (error.code !== 'ER_NO_SUCH_TABLE') throw error;
+        }
+        answer = catalogueAnswer(catalogue) || UNKNOWN;
+      } else {
         const [history] = await pool.execute(
           `SELECT role,content FROM (
              SELECT m.id,m.role,m.content,m.status FROM messages m
@@ -418,7 +425,11 @@ function createApp({ pool, provider = createProvider(), env = process.env }) {
           recent.unshift(history[index]);
           budget -= size;
         }
-        const context = history.filter((entry) => entry.role === 'user').map((entry) => entry.content).join(' ').slice(-12000);
+        // Search the latest message; a thin follow-up borrows the previous turn instead of the whole chat.
+        const userMessages = recent.filter((entry) => entry.role === 'user').map((entry) => entry.content);
+        const previousUser = userMessages.length > 1 ? userMessages.at(-2) : '';
+        const lastAssistant = recent.filter((entry) => entry.role === 'assistant').map((entry) => entry.content).at(-1) || '';
+        const context = retrievalQuery(normalizedMessage, previousUser, lastAssistant).slice(-12000);
         const sources = await searchKnowledge(pool, context);
         if (!sources.length && typeof provider.classifyConversation !== 'function') answer = UNKNOWN;
         else {
@@ -613,7 +624,16 @@ function createApp({ pool, provider = createProvider(), env = process.env }) {
   }));
   app.get('/api/admin/products', protectedStaff, asyncRoute(async (req, res) => {
     const items = await listAdminProducts(pool);
-    res.json({ items, total: items.length, companies: catalogueMeta.companies.map((company) => ({ id: company.id, name: company.name, page: company.page })) });
+    res.json({
+      items,
+      total: items.length,
+      companies: catalogueMeta.companies.map((company) => ({
+        id: company.id,
+        name: company.name,
+        page: company.page,
+        productCategories: company.productCategories.slice()
+      }))
+    });
   }));
   app.get('/api/admin/products/:id', protectedStaff, asyncRoute(async (req, res) => {
     if (!/^\d+$/.test(req.params.id)) return res.status(404).json({ error: 'Product not found.' });

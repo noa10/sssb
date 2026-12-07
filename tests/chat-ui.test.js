@@ -103,7 +103,7 @@ test('a product enquiry opens the existing chat on the same page without sending
   const chat = createChat('https://example.test/jfd.html', { html: jfdHtml });
   t.after(() => chat.dom.window.close());
   clickProduct(chat);
-  await waitFor(() => chat.find('#sssb-chat-message').value === 'I would like to enquire about JFD Shadow.');
+  await waitFor(() => chat.find('#sssb-chat-message').value === 'I would like to enquire about JFD (Military) Shadow.');
   assert.equal(chat.window.location.pathname, '/jfd.html');
   assert.equal(chat.find('.chat-panel').hidden, false);
   assert.equal(chat.find('.chat-conversation').hidden, false);
@@ -120,16 +120,16 @@ test('product enquiries preserve existing active and new-chat drafts', async (t)
   const input = chat.find('#sssb-chat-message');
   input.value = 'My existing question';
   clickProduct(chat);
-  assert.equal(input.value, 'My existing question\n\nI would like to enquire about JFD Shadow.');
+  assert.equal(input.value, 'My existing question\n\nI would like to enquire about JFD (Military) Shadow.');
   clickProduct(chat);
-  assert.equal(input.value, 'My existing question\n\nI would like to enquire about JFD Shadow.');
+  assert.equal(input.value, 'My existing question\n\nI would like to enquire about JFD (Military) Shadow.');
 
   chat.find('.chat-conversation-back').click();
   await waitFor(() => chat.find('.chat-archive-list button'));
   chat.find('.chat-archive-ask').click();
   input.value = 'My new-chat draft';
   clickProduct(chat, '#enforcer .product-detail-actions a');
-  assert.equal(input.value, 'My new-chat draft\n\nI would like to enquire about JFD Enforcer.');
+  assert.equal(input.value, 'My new-chat draft\n\nI would like to enquire about JFD (Military) Enforcer.');
   assert.equal(chat.state.requests.some((request) => request.method === 'POST'), false);
 });
 
@@ -138,7 +138,7 @@ test('an unsigned visitor sees a prefilled welcome without creating a chat', asy
   const chat = createChat('https://example.test/jfd.html', { html: jfdHtml, state });
   t.after(() => chat.dom.window.close());
   clickProduct(chat);
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
   assert.equal(chat.find('.chat-conversation').hidden, false);
   assert.match(chat.find('.chat-messages').textContent, /Hello! I’m Haji/);
   assert.equal(state.requests.some((request) => request.method === 'POST'), false);
@@ -146,7 +146,7 @@ test('an unsigned visitor sees a prefilled welcome without creating a chat', asy
 
 test('dynamically published products open their own prefilled enquiry', async (t) => {
   const catalogue = {
-    companies: [{ key: 'jfd', name: 'JFD', url: 'jfd.html', productCount: 1, products: [{
+    companies: [{ key: 'jfd', name: 'JFD (Military)', url: 'jfd.html', productCount: 1, products: [{
       key: 'new-product', name: 'New Product', type: 'Equipment', summary: 'Published product', specs: [], features: [],
       enquiryUrl: '/contact.html?company=jfd&product=new-product#enquiry'
     }] }],
@@ -159,7 +159,7 @@ test('dynamically published products open their own prefilled enquiry', async (t
   chat.window.eval(catalogueScript);
   await waitFor(() => chat.find('#new-product .product-detail-actions a'));
   clickProduct(chat, '#new-product .product-detail-actions a');
-  await waitFor(() => chat.find('#sssb-chat-message').value === 'I would like to enquire about JFD New Product.');
+  await waitFor(() => chat.find('#sssb-chat-message').value === 'I would like to enquire about JFD (Military) New Product.');
   assert.equal(chat.window.location.pathname, '/jfd.html');
   assert.equal(chat.state.requests.some((request) => request.method === 'POST'), false);
 });
@@ -174,8 +174,8 @@ test('a product enquiry waits for the current chat and uses the latest selection
   clickProduct(chat);
   clickProduct(chat, '#enforcer .product-detail-actions a');
   finishCurrent(response({ active: true, customer, conversation: { id: previousId }, messages: [welcome] }));
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Enforcer'));
-  assert.equal(chat.find('#sssb-chat-message').value, 'I would like to enquire about JFD Enforcer.');
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Enforcer'));
+  assert.equal(chat.find('#sssb-chat-message').value, 'I would like to enquire about JFD (Military) Enforcer.');
   assert.equal(chat.state.requests.some((request) => request.method === 'POST'), false);
 });
 
@@ -201,25 +201,25 @@ test('a product enquiry is restored after retrying a failed chat load', async (t
   clickProduct(chat);
   await waitFor(() => !chat.find('.chat-refresh').hidden && !chat.find('.chat-refresh').disabled);
   chat.find('.chat-refresh').click();
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
   assert.equal(chat.find('.chat-conversation').hidden, false);
 });
 
 test('quotation requests retain the product selected by an enquiry', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [{ key: 'shadow', name: 'Shadow' }] }] };
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [{ key: 'shadow', name: 'Shadow' }] }] };
   const chat = createChat('https://example.test/jfd.html', {
     html: jfdHtml, intercept: (url) => url === '/api/catalogue' ? response(catalogue) : undefined
   });
   t.after(() => chat.dom.window.close());
   clickProduct(chat);
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
   chat.find('.chat-quotation-open').click();
   await waitFor(() => chat.find('#sssb-quotation-product').value === 'jfd/shadow');
   assert.equal(chat.state.requests.some((request) => request.method === 'POST'), false);
 });
 
 test('an enquiry does not preselect its product for an unrelated conversation', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }
   ] }] };
   const state = { conversation: { id: previousId }, messages: [welcome] };
@@ -228,9 +228,9 @@ test('an enquiry does not preselect its product for an unrelated conversation', 
   });
   t.after(() => chat.dom.window.close());
   clickProduct(chat);
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
   state.conversation = { id: '22222222-2222-4222-8222-222222222222' };
-  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD Enforcer' }] }];
+  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD (Military) Enforcer' }] }];
   chat.window.dispatchEvent(new chat.window.PageTransitionEvent('pageshow', { persisted: true }));
   await waitFor(() => chat.find('.chat-messages').textContent.includes('Enforcer details'));
   chat.find('.chat-quotation-open').click();
@@ -239,7 +239,7 @@ test('an enquiry does not preselect its product for an unrelated conversation', 
 });
 
 test('an enquiry product is cleared when the signed-in account changes', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }
   ] }] };
   const state = { conversation: { id: previousId }, messages: [welcome], customer };
@@ -251,9 +251,9 @@ test('an enquiry product is cleared when the signed-in account changes', async (
   });
   t.after(() => chat.dom.window.close());
   clickProduct(chat);
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
   state.customer = { ...customer, email: 'other@example.test' };
-  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD Enforcer' }] }];
+  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD (Military) Enforcer' }] }];
   chat.window.dispatchEvent(new chat.window.PageTransitionEvent('pageshow', { persisted: true }));
   await waitFor(() => chat.find('.chat-messages').textContent.includes('Enforcer details'));
   chat.find('.chat-quotation-open').click();
@@ -263,13 +263,13 @@ test('an enquiry product is cleared when the signed-in account changes', async (
 
 for (const published of [true, false]) {
   test(`a newer enquiry ${published ? 'selects the product after a catalogue refresh' : 'asks for a selection when the product is unavailable'}`, async (t) => {
-    const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [{ key: 'shadow', name: 'Shadow' }] }] };
+    const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [{ key: 'shadow', name: 'Shadow' }] }] };
     const chat = createChat('https://example.test/jfd.html', {
       html: jfdHtml, intercept: (url) => url === '/api/catalogue' ? response(catalogue) : undefined
     });
     t.after(() => chat.dom.window.close());
     clickProduct(chat);
-    await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+    await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
     chat.find('.chat-quotation-open').click();
     await waitFor(() => chat.find('#sssb-quotation-product').value === 'jfd/shadow');
     chat.find('.chat-quotation-actions .chat-quotation-back').click();
@@ -290,7 +290,7 @@ for (const published of [true, false]) {
 }
 
 test('an enquiry product follows its draft into the saved conversation', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [{ key: 'shadow', name: 'Shadow' }] }] };
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [{ key: 'shadow', name: 'Shadow' }] }] };
   const state = { conversation: { id: previousId }, messages: [welcome] };
   const chat = createChat('https://example.test/jfd.html', {
     html: jfdHtml, state, intercept: (url, requestOptions) => {
@@ -307,16 +307,16 @@ test('an enquiry product follows its draft into the saved conversation', async (
   await openChat(chat);
   chat.find('.chat-archive-ask').click();
   clickProduct(chat);
-  assert.match(chat.find('#sssb-chat-message').value, /JFD Shadow/);
+  assert.match(chat.find('#sssb-chat-message').value, /JFD \(Military\) Shadow/);
   chat.find('.chat-message-form').dispatchEvent(new chat.window.Event('submit', { bubbles: true, cancelable: true }));
-  await waitFor(() => !chat.find('.chat-quotation-open').disabled && chat.find('.chat-messages').textContent.includes('JFD Shadow'));
+  await waitFor(() => !chat.find('.chat-quotation-open').disabled && chat.find('.chat-messages').textContent.includes('JFD (Military) Shadow'));
   chat.find('.chat-quotation-open').click();
   await waitFor(() => !chat.find('#sssb-quotation-product').disabled);
   assert.equal(chat.find('#sssb-quotation-product').value, 'jfd/shadow');
 });
 
 test('enquiry products remain separate when switching between an active chat and a draft', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }
   ] }] };
   const state = { conversation: { id: previousId }, messages: [welcome] };
@@ -333,7 +333,7 @@ test('enquiry products remain separate when switching between an active chat and
   });
   t.after(() => chat.dom.window.close());
   clickProduct(chat);
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
   chat.find('.chat-quotation-open').click();
   await waitFor(() => chat.find('#sssb-quotation-product').value === 'jfd/shadow');
   chat.find('.chat-quotation-actions .chat-quotation-back').click();
@@ -352,14 +352,14 @@ test('enquiry products remain separate when switching between an active chat and
   await waitFor(() => chat.find('.chat-archive-list button'));
   chat.find('.chat-archive-ask').click();
   chat.find('.chat-message-form').dispatchEvent(new chat.window.Event('submit', { bubbles: true, cancelable: true }));
-  await waitFor(() => !chat.find('.chat-quotation-open').disabled && chat.find('.chat-messages').textContent.includes('JFD Enforcer'));
+  await waitFor(() => !chat.find('.chat-quotation-open').disabled && chat.find('.chat-messages').textContent.includes('JFD (Military) Enforcer'));
   chat.find('.chat-quotation-open').click();
   await waitFor(() => !chat.find('#sssb-quotation-product').disabled);
   assert.equal(chat.find('#sssb-quotation-product').value, 'jfd/enforcer');
 });
 
 test('an unsigned enquiry retains its product through sign-in and chat creation', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [{ key: 'shadow', name: 'Shadow' }] }] };
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [{ key: 'shadow', name: 'Shadow' }] }] };
   const state = { conversation: null, messages: [], signedIn: false };
   const chat = createChat('https://example.test/jfd.html', {
     html: jfdHtml, state, intercept: (url, requestOptions) => {
@@ -379,7 +379,7 @@ test('an unsigned enquiry retains its product through sign-in and chat creation'
   });
   t.after(() => chat.dom.window.close());
   clickProduct(chat);
-  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD Shadow'));
+  await waitFor(() => chat.find('#sssb-chat-message').value.includes('JFD (Military) Shadow'));
   chat.find('.chat-message-form').dispatchEvent(new chat.window.Event('submit', { bubbles: true, cancelable: true }));
   chat.find('.chat-account-login').click();
   chat.find('#sssb-account-email').value = customer.email;
@@ -392,7 +392,7 @@ test('an unsigned enquiry retains its product through sign-in and chat creation'
 });
 
 test('signing out clears contact-page enquiry context before another account signs in', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }
   ] }] };
   const state = { signedIn: true, customer, conversation: { id: previousId }, messages: [welcome] };
@@ -410,14 +410,14 @@ test('signing out clears contact-page enquiry context before another account sig
         state.signedIn = true;
         state.customer = { ...customer, email: 'other@example.test' };
         state.conversation = { id: '22222222-2222-4222-8222-222222222222' };
-        state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD Enforcer' }] }];
+        state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD (Military) Enforcer' }] }];
         return response({ authenticated: true, customer: state.customer });
       }
     }
   });
   t.after(() => chat.dom.window.close());
   await openChat(chat);
-  assert.match(chat.find('#sssb-chat-message').value, /JFD Shadow/);
+  assert.match(chat.find('#sssb-chat-message').value, /JFD \(Military\) Shadow/);
   chat.find('[data-chat-tab="account"]').click();
   chat.find('.chat-account-logout').click();
   await waitFor(() => !chat.find('.chat-account-login').hidden && !chat.find('.chat-account-login').disabled);
@@ -435,7 +435,7 @@ test('signing out clears contact-page enquiry context before another account sig
 });
 
 test('a contact-page enquiry does not preselect its product in a later unrelated chat', async (t) => {
-  const catalogue = { companies: [{ key: 'jfd', name: 'JFD', products: [
+  const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }
   ] }] };
   const state = { conversation: { id: previousId }, messages: [welcome] };
@@ -444,9 +444,9 @@ test('a contact-page enquiry does not preselect its product in a later unrelated
   });
   t.after(() => chat.dom.window.close());
   await openChat(chat);
-  assert.match(chat.find('#sssb-chat-message').value, /JFD Shadow/);
+  assert.match(chat.find('#sssb-chat-message').value, /JFD \(Military\) Shadow/);
   state.conversation = { id: '22222222-2222-4222-8222-222222222222' };
-  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD Enforcer' }] }];
+  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD (Military) Enforcer' }] }];
   chat.window.dispatchEvent(new chat.window.PageTransitionEvent('pageshow', { persisted: true }));
   await waitFor(() => chat.find('.chat-messages').textContent.includes('Enforcer details'));
   chat.find('.chat-quotation-open').click();
@@ -457,7 +457,7 @@ test('a contact-page enquiry does not preselect its product in a later unrelated
 test('a late contact-page catalogue response cannot restore context in an unrelated chat', async (t) => {
   const catalogue = { companies: [
     { key: 'example', name: 'Example', products: [{ key: 'new', name: 'New Product' }] },
-    { key: 'jfd', name: 'JFD', products: [{ key: 'enforcer', name: 'Enforcer' }] }
+    { key: 'jfd', name: 'JFD (Military)', products: [{ key: 'enforcer', name: 'Enforcer' }] }
   ] };
   const state = { conversation: { id: previousId }, messages: [welcome] };
   const chat = createChat('https://example.test/contact.html?company=example&product=new', {
@@ -467,7 +467,7 @@ test('a late contact-page catalogue response cannot restore context in an unrela
   await openChat(chat);
   assert.equal(chat.find('#sssb-chat-message').value, '');
   state.conversation = { id: '22222222-2222-4222-8222-222222222222' };
-  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD Enforcer' }] }];
+  state.messages = [welcome, { id: '2', role: 'assistant', content: 'Enforcer details', status: 'answered', products: [{ name: 'JFD (Military) Enforcer' }] }];
   chat.window.dispatchEvent(new chat.window.PageTransitionEvent('pageshow', { persisted: true }));
   await waitFor(() => chat.find('.chat-messages').textContent.includes('Enforcer details'));
   chat.window.document.dispatchEvent(new chat.window.CustomEvent('sssb:catalogue', { detail: catalogue }));
@@ -485,7 +485,7 @@ test('a catalogue update does not restore contact context a visitor cleared', as
   input.value = '';
   input.dispatchEvent(new chat.window.Event('input', { bubbles: true }));
   chat.window.document.dispatchEvent(new chat.window.CustomEvent('sssb:catalogue', { detail: {
-    companies: [{ key: 'jfd', name: 'JFD', products: [{ key: 'shadow', name: 'Shadow' }] }]
+    companies: [{ key: 'jfd', name: 'JFD (Military)', products: [{ key: 'shadow', name: 'Shadow' }] }]
   } }));
   assert.equal(input.value, '');
 });
@@ -495,15 +495,15 @@ test('a product enquiry remains available in a new chat while both drafts are pr
   t.after(() => chat.dom.window.close());
   await openChat(chat);
   const input = chat.find('#sssb-chat-message');
-  assert.equal(input.value, 'I would like to enquire about JFD Shadow.');
+  assert.equal(input.value, 'I would like to enquire about JFD (Military) Shadow.');
 
   chat.find('.chat-archive-ask').click();
-  assert.equal(input.value, 'I would like to enquire about JFD Shadow.');
+  assert.equal(input.value, 'I would like to enquire about JFD (Military) Shadow.');
   input.value = 'Draft for the new chat';
   chat.find('.chat-conversation-back').click();
   await waitFor(() => chat.find('.chat-archive-list button'));
   chat.find('.chat-archive-list button').click();
-  assert.equal(input.value, 'I would like to enquire about JFD Shadow.');
+  assert.equal(input.value, 'I would like to enquire about JFD (Military) Shadow.');
   input.value = 'Draft for the existing chat';
   chat.find('.chat-conversation-back').click();
   chat.find('.chat-archive-ask').click();
@@ -542,7 +542,7 @@ test('direct chamber enquiry links retain the product when the catalogue API is 
       chat.window.eval(catalogueScript);
       await waitFor(() => !chat.find('.chat-archive-ask').disabled);
       chat.find('.chat-archive-ask').click();
-      assert.equal(chat.find('#sssb-chat-message').value, `I would like to enquire about JFD ${model} Transport Chamber.`);
+      assert.equal(chat.find('#sssb-chat-message').value, `I would like to enquire about JFD (Military) ${model} Transport Chamber.`);
       assert.equal(state.requests.some((request) => request.url === '/api/catalogue'), true);
       assert.equal(state.requests.some((request) => request.method === 'POST'), false);
     }
@@ -765,8 +765,8 @@ test('Shark Marine seed products match the page and published catalogue renderin
     enquiryUrl: `/contact.html?company=shark-marine&product=${product.id}#enquiry`
   }));
   dom.window.fetch = async () => response({
-    companies: [{ key: 'shark-marine', name: 'Shark Marine', url: 'shark-marine.html', productCount: published.length, products: published }],
-    categories: [{ id: 'diving', companyCount: 3, productCount: 20 }], totals: { categories: 3, companies: 6, products: 32 }
+    companies: [{ key: 'shark-marine', name: 'Shark Marine (Military)', url: 'shark-marine.html', productCount: published.length, products: published }],
+    categories: [{ id: 'diving', companyCount: 4, productCount: 33 }], totals: { categories: 3, companies: 8, products: 85 }
   });
   dom.window.eval(catalogueScript);
   await waitFor(() => document.querySelector('#floating-gps .product-detail-actions a').getAttribute('href').startsWith('/contact.html'));
@@ -774,6 +774,45 @@ test('Shark Marine seed products match the page and published catalogue renderin
   assert.match(document.querySelector('#floating-gps .product-spec-note').textContent, /fixes at the surface/);
   assert.equal(document.querySelector('#e-tac .product-detail-actions a').getAttribute('href'),
     '/contact.html?company=shark-marine&product=e-tac#enquiry');
+});
+
+test('company pages index product categories instead of individual products', async (t) => {
+  const seed = require('../public/assets/data/products.json');
+  for (const [companyId, profile] of Object.entries(seed.company_profiles)) {
+    const products = seed.companies[companyId].map((product) => ({
+      key: product.id, name: product.name, type: product.type, summary: product.summary,
+      imageUrl: `/assets/img/products/${product.image}`, photo: product.photo,
+      specs: product.specs.map(([label, value]) => ({ label, value })),
+      specNote: product.spec_note || '', features: product.features, sourceUrl: product.source,
+      enquiryUrl: `/contact.html?company=${companyId}&product=${product.id}#enquiry`,
+      category: product.category
+    }));
+    const html = fs.readFileSync(path.join(publicDir, profile.url), 'utf8');
+    const dom = new JSDOM(html, { url: `https://example.test/${profile.url}`, runScripts: 'outside-only' });
+    t.after(() => dom.window.close());
+    const { document } = dom.window;
+    const categoryHrefs = profile.product_categories.map((_, index) => `#product-category-${index}`);
+
+    const staticLinks = [...document.querySelectorAll('.company-product-index a')];
+    assert.deepEqual(staticLinks.map((link) => link.textContent), profile.product_categories, companyId);
+    assert.deepEqual(staticLinks.map((link) => link.getAttribute('href')), categoryHrefs, companyId);
+
+    dom.window.fetch = async () => response({
+      companies: [{
+        key: companyId, name: profile.name, url: profile.url, productCount: products.length,
+        productCategories: profile.product_categories, products
+      }],
+      categories: [], totals: { categories: 0, companies: 1, products: products.length }
+    });
+    dom.window.eval(catalogueScript);
+    await waitFor(() => document.querySelectorAll('.product-category').length === profile.product_categories.length);
+
+    const links = [...document.querySelectorAll('.company-product-index a')];
+    assert.deepEqual(links.map((link) => link.textContent), profile.product_categories, companyId);
+    assert.deepEqual(links.map((link) => link.getAttribute('href')), categoryHrefs, companyId);
+    assert.equal(document.querySelector('.company-product-index').getAttribute('aria-label'),
+      `${profile.name} product categories`, companyId);
+  }
 });
 
 test('the privacy page loads catalogue counts into its navigation', async (t) => {

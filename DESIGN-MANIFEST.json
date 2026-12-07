@@ -5,6 +5,7 @@
   "sourceFiles": {
     "all": [
       "public/about.html",
+      "public/ballenger-international.html",
       "public/assets/brochures/fxc-company-overview.pdf",
       "public/assets/brochures/jfd-company-overview.pdf",
       "public/assets/brochures/safe-at-sea-rescuerunner-brochure.pdf",
@@ -25,11 +26,13 @@
       "public/assets/img/card-parachute.jpg",
       "public/assets/img/card-trading.jpg",
       "public/assets/img/companies/fxc-logo.jpg",
+      "public/assets/img/companies/ballenger-international-logo.png",
       "public/assets/img/companies/jfd-logo.jpg",
       "public/assets/img/companies/jfd-products.jpg",
       "public/assets/img/companies/safe-at-sea-logo.jpeg",
       "public/assets/img/companies/safe-at-sea-rescuerunner.png",
       "public/assets/img/companies/seacraft-logo.png",
+      "public/assets/img/companies/seacraft-military-logo.jpg",
       "public/assets/img/companies/zodiac-logo.jpg",
       "public/assets/img/contact-office.jpg",
       "public/assets/img/credits.json",
@@ -86,13 +89,17 @@
       "public/other-tradings.html",
       "public/our-policy.html",
       "public/parachute-systems.html",
+      "public/privacy.html",
       "public/products.html",
       "public/safe-at-sea.html",
+      "public/seacraft-military.html",
       "public/seacraft.html",
+      "public/shark-marine.html",
       "public/zodiac-nautic.html"
     ],
     "html": [
       "public/about.html",
+      "public/ballenger-international.html",
       "public/contact.html",
       "public/diving-equipments.html",
       "public/fxc.html",
@@ -102,9 +109,12 @@
       "public/other-tradings.html",
       "public/our-policy.html",
       "public/parachute-systems.html",
+      "public/privacy.html",
       "public/products.html",
       "public/safe-at-sea.html",
+      "public/seacraft-military.html",
       "public/seacraft.html",
+      "public/shark-marine.html",
       "public/zodiac-nautic.html"
     ],
     "css": [
@@ -255,7 +265,7 @@
     {
       "file": "public/products.html",
       "role": "screen",
-      "implementationNote": "Full product catalogue: three category groups and five linked company logos. Individual product details are on the five company pages."
+      "implementationNote": "Full product catalogue: 3 category groups and eight linked company logos. Individual product details are on the eight company pages."
     }
   ],
   "screenFilePolicy": {

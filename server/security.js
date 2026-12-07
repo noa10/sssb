@@ -3,6 +3,9 @@ const argon2 = require('argon2');
 
 const digest = (value) => crypto.createHash('sha256').update(value).digest('hex');
 const token = () => crypto.randomBytes(32).toString('base64url');
+const normalizeOrigin = (value) => {
+  try { return new URL(value).origin; } catch { return ''; }
+};
 const COOKIE_SESSION = 'sss_staff';
 const COOKIE_VISITOR = 'sss_visitor';
 const COOKIE_CSRF = 'sss_csrf';
@@ -27,11 +30,20 @@ function clearCookie(res, name) {
 }
 
 function csrfFor(env = process.env) {
+  const allowedOrigins = new Set();
+  const configuredOrigin = normalizeOrigin(env.APP_ORIGIN);
+  if (configuredOrigin) {
+    allowedOrigins.add(configuredOrigin);
+    if (env.NODE_ENV !== 'production') {
+      const url = new URL(configuredOrigin);
+      allowedOrigins.add(`${url.protocol === 'https:' ? 'http:' : 'https:'}//${url.host}`);
+    }
+  }
   return function csrf(req, res, next) {
     const supplied = req.get('X-CSRF-Token') || '';
     const stored = cookies(req)[COOKIE_CSRF] || '';
     const origin = req.get('Origin');
-    if (origin && (!env.APP_ORIGIN || origin !== env.APP_ORIGIN)) {
+    if (origin && !allowedOrigins.has(normalizeOrigin(origin))) {
       return res.status(403).json({ error: 'Request origin not allowed.' });
     }
     if (!/^[A-Za-z0-9_-]{43}$/.test(supplied) || stored !== supplied) {

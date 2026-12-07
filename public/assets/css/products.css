@@ -161,7 +161,7 @@
 
 .catalogue-brand-strip {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-top: 42px;
 }
@@ -523,14 +523,21 @@
 }
 
 .company-product-index {
+  position: sticky;
+  top: calc(var(--header-height) + 1px);
+  z-index: 90;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 30px;
+  padding-block: 10px;
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .company-product-index a {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-height: 44px;
   padding: 10px 16px;
@@ -539,6 +546,7 @@
   background: var(--white);
   font-size: 0.83rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -550,6 +558,54 @@
 .company-products-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.company-products-grid--grouped {
+  display: block;
+}
+
+.product-category + .product-category {
+  margin-top: clamp(38px, 5vw, 58px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.product-category-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 24px;
+  margin-bottom: 22px;
+}
+
+.product-category-heading h3 {
+  grid-column: 1;
+  color: var(--ink);
+  font-size: clamp(1.55rem, 2.6vw, 2.4rem);
+  line-height: 1.1;
+  scroll-margin-top: 64px;
+}
+
+.product-category-index {
+  grid-column: 1 / -1;
+  color: var(--signal-deep);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-category-count {
+  grid-column: 2;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.company-products-grid--category {
   gap: 30px;
 }
 
@@ -696,6 +752,17 @@
 }
 
 @media (max-width: 1024px) {
+  .company-product-index {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .company-product-index::-webkit-scrollbar {
+    display: none;
+  }
+
   .company-directory--three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -779,6 +846,14 @@
   .company-products-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .product-category-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .product-category-count {
+    grid-column: 1;
   }
 
   .company-product-index a {

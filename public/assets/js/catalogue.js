@@ -49,8 +49,22 @@
     document.querySelectorAll('a.company-card[href]').forEach(function (card) {
       var company = companyByPage(catalogue.companies, card.getAttribute('href'));
       if (!company) return;
+      var heading = card.querySelector('h3');
+      if (heading) heading.textContent = company.name;
       var label = card.querySelector('.catalogue-model-count');
       if (label) label.textContent = plural(company.productCount, 'individual product', 'individual products') + ' · View details';
+    });
+  }
+
+  function updateCompanyNames(catalogue) {
+    document.querySelectorAll('a[data-company]').forEach(function (element) {
+      var company = catalogue.companies.find(function (item) { return item.key === element.getAttribute('data-company'); });
+      if (company) element.textContent = company.name;
+    });
+    document.querySelectorAll('.catalogue-brand-strip a[href]').forEach(function (link) {
+      var company = companyByPage(catalogue.companies, link.getAttribute('href'));
+      var label = link.querySelector('span');
+      if (company && label) label.textContent = company.name;
     });
   }
 
@@ -155,6 +169,23 @@
     return article;
   }
 
+  function productGroups(company) {
+    var categories = Array.isArray(company.productCategories) ? company.productCategories : [];
+    var groups = categories.map(function (name) {
+      return {
+        name: name,
+        products: company.products.filter(function (product) { return product.category === name; })
+      };
+    }).filter(function (group) { return group.products.length; });
+    if (!groups.length) return [];
+    var groupedKeys = new Set(groups.reduce(function (keys, group) {
+      return keys.concat(group.products.map(function (product) { return product.key; }));
+    }, []));
+    var remaining = company.products.filter(function (product) { return !groupedKeys.has(product.key); });
+    if (remaining.length) groups.push({ name: 'Other products', products: remaining });
+    return groups;
+  }
+
   function hydrateCompany(catalogue) {
     var companyKey = document.body.getAttribute('data-company');
     if (!companyKey) return;
@@ -163,28 +194,65 @@
 
     var section = document.getElementById('products');
     if (!section) return;
+    var groups = productGroups(company);
+    var orderedProducts = groups.length
+      ? groups.reduce(function (products, group) { return products.concat(group.products); }, [])
+      : company.products;
+    var positions = new Map(orderedProducts.map(function (product, position) { return [product.key, position]; }));
     var heading = section.querySelector('.company-section-heading .eyebrow');
-    if (heading) heading.textContent = 'Individual products / ' + count(company.productCount) + ' ' + (company.productCount === 1 ? 'model' : 'models');
+    if (heading) {
+      heading.textContent = 'Individual products / ' + count(company.productCount) + ' ' + (company.productCount === 1 ? 'model' : 'models')
+        + (groups.length ? ' · ' + plural(groups.length, 'category', 'categories') : '');
+    }
 
     var index = section.querySelector('.company-product-index');
     if (index) {
       index.replaceChildren();
-      company.products.forEach(function (product) {
-        var link = node('a', '', product.name);
-        link.href = '#' + product.key;
-        index.append(link);
-      });
+      if (groups.length) {
+        groups.forEach(function (group, groupIndex) {
+          var link = node('a', '', group.name);
+          link.href = '#product-category-' + groupIndex;
+          index.append(link);
+        });
+        index.setAttribute('aria-label', company.name + ' product categories');
+      } else {
+        orderedProducts.forEach(function (product) {
+          var link = node('a', '', product.name);
+          link.href = '#' + product.key;
+          index.append(link);
+        });
+        index.setAttribute('aria-label', company.name + ' products');
+      }
       index.hidden = !company.products.length;
     }
 
     var grid = section.querySelector('.company-products-grid');
     if (!grid) return;
+    grid.classList.toggle('company-products-grid--grouped', groups.length > 0);
     grid.replaceChildren();
     if (!company.products.length) {
       grid.append(node('p', 'catalogue-empty', 'No published products are listed for this company yet.'));
+    } else if (!groups.length) {
+      company.products.forEach(function (product) {
+        grid.append(productArticle(product, company, positions.get(product.key)));
+      });
     } else {
-      company.products.forEach(function (product, position) {
-        grid.append(productArticle(product, company, position));
+      groups.forEach(function (group, groupIndex) {
+        var category = node('section', 'product-category');
+        category.setAttribute('aria-labelledby', 'product-category-' + groupIndex);
+        var categoryHeading = node('div', 'product-category-heading');
+        categoryHeading.append(
+          node('span', 'product-category-index', count(groupIndex + 1) + ' / ' + plural(group.products.length, 'product', 'products')),
+          node('h3', '', group.name),
+          node('span', 'product-category-count', plural(group.products.length, 'product', 'products'))
+        );
+        categoryHeading.querySelector('h3').id = 'product-category-' + groupIndex;
+        var categoryGrid = node('div', 'company-products-grid company-products-grid--category');
+        group.products.forEach(function (product) {
+          categoryGrid.append(productArticle(product, company, positions.get(product.key)));
+        });
+        category.append(categoryHeading, categoryGrid);
+        grid.append(category);
       });
     }
 
@@ -200,6 +268,7 @@
     if (!catalogue || !Array.isArray(catalogue.companies) || !Array.isArray(catalogue.categories) || !catalogue.totals) return;
     updateHeaderCounts(catalogue);
     updateStats(catalogue);
+    updateCompanyNames(catalogue);
     updateCompanyCards(catalogue);
     updateCategorySummaries(catalogue);
     updateGroupHeadings(catalogue);

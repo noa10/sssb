@@ -93,15 +93,16 @@ function fakePool() {
 
 test('catalogue conversion preserves product details and source attribution', () => {
   const entries = buildCatalogue(catalogue);
-  assert.equal(entries.filter((entry) => entry.kind === 'product').length, 32);
-  assert.equal(entries.filter((entry) => entry.kind === 'company').length, 6);
-  assert.equal(new Set(entries.map((entry) => entry.key)).size, 38);
+  assert.equal(entries.filter((entry) => entry.kind === 'product').length, 85);
+  assert.equal(entries.filter((entry) => entry.kind === 'company').length, 8);
+  assert.equal(new Set(entries.map((entry) => entry.key)).size, 93);
   const model = entries.find((entry) => entry.key === 'product:seacraft/future-1000');
   assert.match(model.content, /15\.9 kg/);
   assert.match(model.content, /Specification note:/);
   assert.match(model.content, /Manufacturer source: https:\/\//);
   assert.match(model.content, /\/seacraft\.html#future-1000/);
-  assert.match(model.content, /2026-11-04/);
+  assert.match(model.content, /2026-12-07/);
+  assert.match(model.content, /Product category: Scooters/);
   assert.match(entries.find((entry) => entry.key === 'product:fxc/model-12000').content, /12000-25/);
   const tc1000 = entries.find((entry) => entry.key === 'product:jfd/tc1000-transport-chamber');
   assert.match(tc1000.content, /JFD Cowan two-person transport chamber/);
@@ -111,6 +112,16 @@ test('catalogue conversion preserves product details and source attribution', ()
   assert.match(etac.content, /Manufacturer source: https:\/\/www\.sharkmarine\.com\/e-tac/);
   assert.match(etac.content, /\/shark-marine\.html#e-tac/);
   assert.match(entries.find((entry) => entry.key === 'product:shark-marine/floating-gps').content, /fixes at the surface/);
+});
+
+test('every catalogue product is assigned to a company category', () => {
+  for (const [companyId, products] of Object.entries(catalogue.companies)) {
+    const categories = catalogue.company_profiles[companyId].product_categories;
+    assert.ok(categories.length > 0, `${companyId} has no product categories`);
+    for (const product of products) {
+      assert.ok(categories.includes(product.category), `${companyId}/${product.id} has no valid category`);
+    }
+  }
 });
 
 test('TC1150 capacity and its manufacturer reference agree across the seed, static page and knowledge', () => {

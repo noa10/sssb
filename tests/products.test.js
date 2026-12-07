@@ -46,7 +46,7 @@ function fakePool() {
         id: String(id), knowledge_id: String(params[0]), company_id: params[1], slug: params[2], name: params[3],
         product_type: params[4], summary: params[5], description_html: params[6], specs: params[7], spec_note: params[8],
         features: params[9], image_name: params[10], image_source: params[11], photo: params[12],
-        manufacturer_source: params[13], status: params[14], sort_order: params[15],
+        manufacturer_source: params[13], status: params[14], sort_order: params[15], product_category: params[16],
         created_at: '2026-11-03T00:00:00.000Z', updated_at: '2026-11-03T00:00:00.000Z'
       };
       state.products.push(row);
@@ -80,13 +80,13 @@ function fakePool() {
       return [{ affectedRows: 1 }];
     }
     if (sql.startsWith('UPDATE catalogue_products SET knowledge_id=?')) {
-      const row = state.products.find((entry) => String(entry.id) === String(params[14]));
+      const row = state.products.find((entry) => String(entry.id) === String(params[15]));
       if (!row) return [{ affectedRows: 0 }];
       Object.assign(row, {
         knowledge_id: String(params[0]), name: params[1], product_type: params[2], summary: params[3],
         description_html: params[4], specs: params[5], spec_note: params[6], features: params[7],
         image_name: params[8], image_source: params[9], photo: params[10], manufacturer_source: params[11],
-        status: params[12], sort_order: params[13], updated_at: '2026-11-03T01:00:00.000Z'
+        status: params[12], sort_order: params[13], product_category: params[14], updated_at: '2026-11-03T01:00:00.000Z'
       });
       return [{ affectedRows: 1 }];
     }
@@ -121,6 +121,7 @@ function sampleInput(overrides = {}) {
     companyId: 'jfd',
     name: 'Test Rebreather',
     productType: 'Test rebreather type',
+    category: 'Rebreather',
     summary: 'A test product summary.',
     descriptionHtml: '<p>Rich <strong>description</strong>.</p><script>alert(1)</script>',
     specs: [{ label: 'System', value: 'Test system' }],
@@ -147,9 +148,10 @@ test('product input validation, slugs and knowledge content use the fixed compan
   const product = normaliseProduct(sampleInput());
   assert.equal(product.slug, 'test-rebreather');
   assert.equal(product.descriptionHtml, '<p>Rich <strong>description</strong>.</p>');
-  assert.equal(product.company.name, 'JFD');
+  assert.equal(product.company.name, 'JFD (Military)');
+  assert.equal(product.productCategory, 'Rebreather');
   const content = knowledgeContent(product);
-  assert.match(content, /Manufacturer: JFD/);
+  assert.match(content, /Manufacturer: JFD \(Military\)/);
   assert.match(content, /Product: Test Rebreather/);
   assert.match(content, /SSSB product page: \/jfd\.html#test-rebreather/);
   assert.match(content, /Manufacturer source: https:\/\/example\.com\/product/);
@@ -166,7 +168,7 @@ test('creating and updating a product keeps the website record and knowledge rec
   assert.equal(created.slug, 'test-rebreather');
   assert.equal(pool.state.products.length, 1);
   assert.equal(pool.state.knowledge.length, 1);
-  assert.equal(pool.state.knowledge[0].title, 'JFD Test Rebreather');
+  assert.equal(pool.state.knowledge[0].title, 'JFD (Military) Test Rebreather');
   assert.equal(pool.state.knowledge[0].status, 'draft');
   assert.ok(pool.state.chunks.length >= 1);
   assert.match(pool.state.chunks.map((chunk) => chunk.content).join('\n'), /Rich description/);
@@ -270,12 +272,14 @@ test('the public catalogue exposes only published products and strips rich-text 
   await updateProduct(pool, published.id, { descriptionHtml: '<p>Public <em>description</em>.</p><script>alert(1)</script>' });
   const catalogue = await publicCatalogue(pool);
   assert.equal(catalogue.totals.products, 1);
-  assert.equal(catalogue.totals.companies, 6);
+  assert.equal(catalogue.totals.companies, 8);
   assert.equal(catalogue.totals.categories, 3);
   const jfd = catalogue.companies.find((company) => company.key === 'jfd');
   assert.equal(jfd.logo, '/assets/img/companies/jfd-logo.jpg');
   assert.equal(jfd.productCount, 1);
+  assert.deepEqual(jfd.productCategories, ['Rebreather', 'Cowan', 'Submarine Rescue Vehicle (SRV)', 'Tactical Delivery']);
   assert.equal(jfd.products[0].name, 'Published Product');
+  assert.equal(jfd.products[0].category, 'Rebreather');
   assert.equal(jfd.products[0].imageUrl, '/assets/img/companies/jfd-logo.jpg');
   assert.equal(jfd.products[0].descriptionHtml, '<p>Public <em>description</em>.</p>');
   assert.equal(jfd.products[0].pageUrl, '/jfd.html#published-product');
@@ -285,7 +289,7 @@ test('the public catalogue exposes only published products and strips rich-text 
 
 test('Shark Marine products are published in the diving catalogue', async () => {
   const pool = fakePool();
-  await createProduct(pool, sampleInput({ companyId: 'shark-marine', name: 'Example System', status: 'published' }));
+  await createProduct(pool, sampleInput({ companyId: 'shark-marine', name: 'Example System', category: 'Handheld', status: 'published' }));
   const catalogue = await publicCatalogue(pool);
   const shark = catalogue.companies.find((company) => company.key === 'shark-marine');
   const diving = catalogue.categories.find((category) => category.id === 'diving');
@@ -293,7 +297,7 @@ test('Shark Marine products are published in the diving catalogue', async () => 
   assert.equal(shark.products[0].pageUrl, '/shark-marine.html#example-system');
   assert.equal(shark.products[0].enquiryUrl, '/contact.html?company=shark-marine&product=example-system#enquiry');
   assert.ok(diving.companyKeys.includes('shark-marine'));
-  assert.equal(diving.companyCount, 3);
+  assert.equal(diving.companyCount, 4);
   assert.equal(diving.productCount, 1);
 });
 

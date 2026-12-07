@@ -11,7 +11,7 @@ This archive is the source of truth for turning the design into production code.
 
 ## Source map
 - Primary entry: `index.html`
-- HTML screens detected: 14 (13 active pages and one legacy redirect)
+- HTML screens detected: 18 (17 active pages and one legacy redirect)
 - Stylesheets detected: 2
 - Script/component files detected: 1
 - Supporting assets detected: 69
@@ -28,7 +28,7 @@ Validate the implementation across this 2025–2026 viewport matrix:
 - Desktop: 1440×900
 - Wide desktop: 1920×1080
 
-For responsive web exports, treat these as a modern breakpoint system for one adaptive web experience, not three fixed screenshots. Do not split responsive web into unrelated native app screens unless the project explicitly includes native targets. Use semantic layout thresholds, fluid `clamp()` type/spacing, and container queries where component width matters more than viewport width. Preserve any CSS media queries, container queries, fluid `clamp()` scales, and layout changes already present in the exported files.
+For responsive web exports, treat these as a modern breakpoint system for one adaptive web experience, not 3 fixed screenshots. Do not split responsive web into unrelated native app screens unless the project explicitly includes native targets. Use semantic layout thresholds, fluid `clamp()` type/spacing, and container queries where component width matters more than viewport width. Preserve any CSS media queries, container queries, fluid `clamp()` scales, and layout changes already present in the exported files.
 
 ## Design fidelity contract
 - Extract reusable tokens before writing components: background, surface, foreground, muted text, border, accent, radius, shadow, spacing, type scale, and motion duration/easing.
@@ -64,6 +64,7 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 
 ## Entry points
 - `about.html`
+- `ballenger-international.html`
 - `contact.html`
 - `diving-equipments.html`
 - `fxc.html`
@@ -74,7 +75,9 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 - `our-policy.html`
 - `parachute-systems.html`
 - `products.html`
+- `privacy.html`
 - `safe-at-sea.html`
+- `seacraft-military.html`
 - `seacraft.html`
 - `shark-marine.html`
 - `zodiac-nautic.html`
@@ -110,6 +113,7 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 - `assets/img/companies/safe-at-sea-logo.jpeg`
 - `assets/img/companies/safe-at-sea-rescuerunner.png`
 - `assets/img/companies/seacraft-logo.png`
+- `assets/img/companies/seacraft-military-logo.jpg`
 - `assets/img/companies/zodiac-logo.jpg`
 - `assets/img/contact-office.jpg`
 - `assets/img/credits.json`
@@ -170,8 +174,8 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 10. If a detail is ambiguous, keep the exported HTML/CSS/JS behavior rather than inventing a new pattern.
 
 ## Current product structure
-- `products.html` is the full catalogue entry point. Desktop/mobile navigation and footers use the same three category routes.
-- Diving Equipment: JFD, Seacraft and Shark Marine; Parachute Systems: FXC; Inflatable Systems: Zodiac Nautic and Safe at Sea.
+- `products.html` is the full catalogue entry point. Desktop/mobile navigation and footers use the same 3 category routes.
+- Diving Systems: JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational). Aerial Delivery System: FXC (Military) and Ballenger International (Sports). Inflatable Systems: Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC).
 - Each company page has an introduction and individual product listings with photographs, specifications, key features and manufacturer references.
 - `assets/data/products.json` records verified product details, category mapping and company profiles. Keep static directories, model counts, company pages and contact options in agreement with it.
 - Company and model enquiry links open chat with a matching suggested message. Unknown query values are ignored; visitors can edit the message before sending.

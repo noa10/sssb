@@ -10,6 +10,18 @@ const { addApprovedLinks } = require('../server/approved-links');
 const catalogue = require('../public/assets/data/products.json');
 
 // This opt-in test reads the configured database without changing its records.
+test('search matches whole words instead of substrings', { skip: process.env.RUN_CATALOGUE_DB_TESTS !== '1' }, async () => {
+  const pool = createPool();
+  try {
+    const hits = await searchKnowledge(pool, 'doppler');
+    assert.equal(hits[0]?.title, 'Shark Marine Doppler Navigation System (DNS)');
+    assert.equal((await searchKnowledge(pool, 'mar')).length, 0, 'substrings of Marine must not match');
+    assert.equal((await searchKnowledge(pool, 'sha')).length, 0, 'substrings of Shark must not match');
+  } finally {
+    await pool.end();
+  }
+});
+
 test('published catalogue searches prioritize named products', { skip: process.env.RUN_CATALOGUE_DB_TESTS !== '1' }, async () => {
   const pool = createPool();
   try {

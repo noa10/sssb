@@ -931,7 +931,14 @@
 
   function populateProductCompanies(companies) {
     if (!Array.isArray(companies) || !companies.length) return;
-    state.productCompanies = companies.filter((company) => company && typeof company.id === 'string' && typeof company.name === 'string');
+    state.productCompanies = companies
+      .filter((company) => company && typeof company.id === 'string' && typeof company.name === 'string')
+      .map((company) => ({
+        ...company,
+        productCategories: Array.isArray(company.productCategories)
+          ? company.productCategories.filter((category) => typeof category === 'string' && category.trim())
+          : []
+      }));
     const filter = $('product-company-filter');
     const filterValue = filter.value;
     filter.replaceChildren(new Option('All companies', 'all'));
@@ -942,6 +949,24 @@
     select.replaceChildren();
     for (const company of state.productCompanies) select.append(new Option(company.name, company.id));
     if (state.productCompanies.some((company) => company.id === selected)) select.value = selected;
+    populateProductCategories($('product-category').value);
+  }
+
+  function populateProductCategories(selected = '') {
+    const select = $('product-category');
+    const company = state.productCompanies.find((option) => option.id === $('product-company').value);
+    const categories = company ? company.productCategories : [];
+    select.replaceChildren();
+    if (!categories.length) {
+      select.append(new Option('No category', ''));
+      select.value = '';
+      select.disabled = true;
+      return;
+    }
+    select.disabled = false;
+    select.append(new Option('Choose a category', ''));
+    for (const category of categories) select.append(new Option(category, category));
+    select.value = categories.includes(selected) ? selected : '';
   }
 
   async function loadProducts() {
@@ -971,7 +996,7 @@
     const company = $('product-company-filter').value;
     const status = $('product-filter').value;
     const filtered = state.products.filter((item) => {
-      const searchable = [item.name, item.productType, item.companyName, item.slug].map((value) => text(value, '')).join(' ').toLocaleLowerCase();
+      const searchable = [item.name, item.productType, item.category, item.companyName, item.slug].map((value) => text(value, '')).join(' ').toLocaleLowerCase();
       return (!query || searchable.includes(query)) && (company === 'all' || item.companyId === company) && (status === 'all' || item.status === status);
     });
     $('product-count').textContent = `${state.productTotal} ${state.productTotal === 1 ? 'product' : 'products'}`;
@@ -993,7 +1018,7 @@
       const badge = el('span');
       displayStatus(badge, item.status);
       button.append(el('span', 'item-title', text(item.name, 'Untitled product')), badge,
-        el('span', 'item-meta', [text(item.companyName, ''), text(item.productType, '')].filter(Boolean).join(' • ')),
+        el('span', 'item-meta', [text(item.companyName, ''), text(item.category, ''), text(item.productType, '')].filter(Boolean).join(' • ')),
         el('span', 'item-date', niceDate(item.updatedAt)));
       button.addEventListener('click', () => openProduct(item.id));
       container.append(button);
@@ -1079,6 +1104,7 @@
     $('product-form').reset();
     for (const control of $('product-form').elements) control.disabled = false;
     $('product-company').disabled = false;
+    populateProductCategories('');
     $('product-editor').hidden = true;
     $('product-detail-state').hidden = true;
     $('product-placeholder').hidden = false;
@@ -1112,6 +1138,7 @@
     $('editor-product-status').hidden = true;
     $('product-company').disabled = false;
     $('product-company').value = state.productCompanies[0]?.id || '';
+    populateProductCategories('');
     $('product-slug').value = '';
     $('product-status').value = 'draft';
     $('product-save').textContent = 'Save product';
@@ -1136,6 +1163,7 @@
     if (![...company.options].some((option) => option.value === item.companyId)) company.append(new Option(text(item.companyName, item.companyId), item.companyId));
     company.value = item.companyId;
     company.disabled = true;
+    populateProductCategories(item.category || '');
     $('product-name').value = text(item.name, '');
     $('product-slug').value = text(item.slug, '');
     $('product-type').value = text(item.productType, '');
@@ -1241,6 +1269,7 @@
   $('product-search').addEventListener('input', () => { if (state.productsLoaded) renderProducts(); });
   $('product-company-filter').addEventListener('change', () => { if (state.productsLoaded) renderProducts(); });
   $('product-filter').addEventListener('change', () => { if (state.productsLoaded) renderProducts(); });
+  $('product-company').addEventListener('change', () => { populateProductCategories(''); });
   $('refresh-products').addEventListener('click', async () => {
     if (!canLeaveEditor()) return;
     clearProductEditor();
@@ -1263,11 +1292,18 @@
     const editing = state.productEditing;
     const id = state.productId;
     const companyId = $('product-company').value;
+    const company = state.productCompanies.find((option) => option.id === companyId);
+    const category = $('product-category').value;
     const name = $('product-name').value.trim();
     const productType = $('product-type').value.trim();
     const summary = $('product-summary').value.trim();
     const status = $('product-status').value;
     if (!companyId) { setNotice($('product-form-notice'), 'Choose a company.', true); $('product-company').focus(); return; }
+    if (company && company.productCategories.length && !category) {
+      setNotice($('product-form-notice'), 'Choose a product category.', true);
+      $('product-category').focus();
+      return;
+    }
     if (!name) { setNotice($('product-form-notice'), 'Enter a product name.', true); $('product-name').focus(); return; }
     if (!productType) { setNotice($('product-form-notice'), 'Enter a product type.', true); $('product-type').focus(); return; }
     if (!summary) { setNotice($('product-form-notice'), 'Enter a summary.', true); $('product-summary').focus(); return; }
@@ -1295,6 +1331,7 @@
     }
     const payload = {
       companyId,
+      category,
       name,
       productType,
       summary,

@@ -46,17 +46,38 @@ async function extractPdf(buffer, uploadDir) {
   return { filename, text };
 }
 
+// Generic words carry no retrieval signal and make short terms match unrelated text.
+const STOPWORDS = new Set(`a about above after again against all also am an and any are as at be because been before being below between both but by can cannot could did do does doing done down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most much my myself no nor not now of off on once one only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves product products item items thing things feature features spec specs specification specifications detail details information info list show see view give send want need like look looking know tell ask sell sells selling offer offers supply supplies provide provides everything anything something catalogue catalog range available first second third next previous last another two three`.trim().split(/\s+/));
+
+function searchTerms(message) {
+  return [...new Set((String(message || '').toLowerCase().match(/[\p{L}\p{N}]+(?:[-.][\p{L}\p{N}]+)*/gu) || [])
+    .filter((word) => (word.length >= 2 || /\d/.test(word)) && !STOPWORDS.has(word)))]
+    .slice(-12).reverse();
+}
+
+// Follow-up messages such as "tell me more" borrow the previous turn; new topics search alone.
+function retrievalQuery(latest, previousUser = '', lastAssistant = '') {
+  if (searchTerms(latest).length) return String(latest || '');
+  if (searchTerms(previousUser).length) return `${previousUser} ${latest}`.trim();
+  return [previousUser, lastAssistant, latest].filter(Boolean).join(' ').trim();
+}
+
+function regexEscape(word) {
+  return word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 async function searchKnowledge(pool, message, correctTypos = true) {
-  const terms = [...new Set((message.toLowerCase().match(/[\p{L}\p{N}]+(?:[-.][\p{L}\p{N}]+)*/gu) || []).filter((word) => (word.length >= 2 || /\d/.test(word)) && !['the','and','for','with','what','how','are','can','you','tell','about','please','your','does','have','this','that','from','which','product','is','of','me','feature','features','spec','specs','specification','specifications'].includes(word)))].slice(-12).reverse();
+  const terms = searchTerms(message);
   if (!terms.length) return [];
-  // Escape LIKE wildcards and require an exact substring for short model codes such as MC-4.
-  const where = terms.map(() => '(c.content LIKE ? OR k.title LIKE ?)').join(' OR ');
+  // Whole-word matching keeps short terms such as "do" out of names such as Doppler.
+  const pattern = (word) => `[[:<:]]${regexEscape(word)}[[:>:]]`;
+  const where = terms.map(() => '(LOWER(c.content) REGEXP ? OR LOWER(k.title) REGEXP ?)').join(' OR ');
   const params = terms.flatMap((word) => {
-    const pattern = `%${word.replace(/[\\%_]/g, '\\$&')}%`;
-    return [pattern, pattern];
+    const value = pattern(word);
+    return [value, value];
   });
   // Product names in titles are more specific than mentions in company profiles.
-  const score = terms.map(() => '(CASE WHEN k.title LIKE ? THEN 3 ELSE 0 END + CASE WHEN c.content LIKE ? THEN 1 ELSE 0 END)').join(' + ');
+  const score = terms.map(() => '(CASE WHEN LOWER(k.title) REGEXP ? THEN 3 ELSE 0 END + CASE WHEN LOWER(c.content) REGEXP ? THEN 1 ELSE 0 END)').join(' + ');
   const [rows] = await pool.execute(
     `SELECT k.id,k.title,k.source_name,c.content FROM knowledge_chunks c
      JOIN knowledge_items k ON k.id=c.knowledge_id
@@ -79,4 +100,4 @@ async function searchKnowledge(pool, message, correctTypos = true) {
   return corrections.length ? searchKnowledge(pool, `${message} ${corrections.join(' ')}`, false) : [];
 }
 
-module.exports = { chunkText, indexChunks, extractPdf, searchKnowledge };
+module.exports = { chunkText, indexChunks, extractPdf, searchKnowledge, searchTerms, retrievalQuery };

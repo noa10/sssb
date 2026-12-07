@@ -49,7 +49,7 @@ test('product cards use current published catalogue rows and survive reloads', a
   assert.deepEqual(first, second);
   assert.equal(first[0].products.length, 1);
   assert.deepEqual(first[0].products[0], {
-    name: 'FXC MC-4', type: 'Ram-air personnel parachute system', url: '/fxc.html#mc4',
+    name: 'FXC (Military) MC-4', type: 'Ram-air personnel parachute system', url: '/fxc.html#mc4',
     image: '/assets/img/products/fxc-mc4.jpg',
     manufacturerUrl: 'https://www.fxcguardian.com/product/mc-4-parachute-system/'
   });

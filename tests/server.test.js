@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const request = require('supertest');
 const { createApp } = require('../server/app');
 const { createProvider, requiresHandoff, hasCommercialDetail, filterAnswer, HANDOFF } = require('../server/ai');
-const { chunkText } = require('../server/knowledge');
+const { chunkText, searchTerms, retrievalQuery } = require('../server/knowledge');
+const { catalogueRequest, catalogueAnswer } = require('../server/catalogue-chat');
 const { databaseConfig } = require('../server/db');
 
 const env = { NODE_ENV: 'test', APP_ORIGIN: 'http://localhost:3000' };
@@ -149,6 +150,47 @@ test('AI provider retries replies that exhaust the reasoning budget', async () =
   }
 });
 
+test('search terms drop generic words and keep product names', () => {
+  assert.deepEqual(searchTerms('all product'), []);
+  assert.deepEqual(searchTerms('what products do you have'), []);
+  assert.deepEqual(searchTerms('tell me about your products'), []);
+  assert.deepEqual(searchTerms('Tell me about JFD Shadow').sort(), ['jfd', 'shadow']);
+  assert.deepEqual(searchTerms('doppler navigation').sort(), ['doppler', 'navigation']);
+  assert.deepEqual(searchTerms('TC1150 specifications'), ['tc1150']);
+});
+
+test('retrieval follows the latest message and borrows context only for thin follow-ups', () => {
+  assert.equal(retrievalQuery('Tell me about JFD Shadow'), 'Tell me about JFD Shadow');
+  assert.equal(retrievalQuery('tell me more', 'Tell me about JFD Shadow', 'JFD Shadow is a parachute system.'), 'Tell me about JFD Shadow tell me more');
+  assert.equal(
+    retrievalQuery('and the second one?', 'all products', 'Here are the products: Shadow, Enforcer'),
+    'all products Here are the products: Shadow, Enforcer and the second one?'
+  );
+});
+
+test('catalogue requests are recognised without catching specific product questions', () => {
+  for (const message of ['all product', 'all products', 'show me your products', 'what products do you have', 'list products', 'product list', 'tell me about your products', 'show me everything you sell']) {
+    assert.equal(catalogueRequest(message), true, message);
+  }
+  for (const message of ['Tell me about the JFD Shadow', 'what is the TC1150?', 'show me the JFD products', 'all JFD products', 'how much is the Enforcer?']) {
+    assert.equal(catalogueRequest(message), false, message);
+  }
+});
+
+test('catalogue answers list every published product grouped by company', () => {
+  const answer = catalogueAnswer({ companies: [
+    { name: 'JFD', products: [{ name: 'Shadow', pageUrl: '/jfd.html#shadow' }, { name: 'Enforcer', pageUrl: '/jfd.html#enforcer' }] },
+    { name: 'Seacraft', products: [{ name: 'GO!', pageUrl: '/seacraft.html#go' }] },
+    { name: 'Empty', products: [] }
+  ] });
+  assert.match(answer, /\*\*JFD\*\*/);
+  assert.match(answer, /- Shadow/);
+  assert.match(answer, /- Enforcer/);
+  assert.match(answer, /- Seacraft GO!/);
+  assert.doesNotMatch(answer, /Empty/);
+  assert.equal(catalogueAnswer({ companies: [] }), null);
+});
+
 test('document indexing splits overlapping chunks', () => {
   const chunks = chunkText('a'.repeat(3200));
   assert.equal(chunks.length, 3);
@@ -185,6 +227,28 @@ test('mutations require CSRF and reject cross-origin requests', async () => {
   assert.equal(blocked.status, 403);
   const allowed = await session.post('/api/chat/start').set('Origin', 'http://localhost:3000').set('X-CSRF-Token', csrf.body.csrfToken).send({});
   assert.equal(allowed.status, 401); // Origin and CSRF accepted; no customer is signed in.
+});
+
+test('APP_ORIGIN trailing slash does not reject the browser origin', async () => {
+  const app = createApp({ pool: offline, provider: fake, env: { ...env, APP_ORIGIN: 'http://localhost:3000/' } });
+  const session = request.agent(app);
+  const csrf = await session.get('/api/csrf');
+  const allowed = await session.post('/api/chat/start')
+    .set('Origin', 'http://localhost:3000')
+    .set('X-CSRF-Token', csrf.body.csrfToken)
+    .send({});
+  assert.equal(allowed.status, 401);
+});
+
+test('development accepts HTTP and HTTPS for the configured host', async () => {
+  const app = createApp({ pool: offline, provider: fake, env: { ...env, NODE_ENV: 'development', APP_ORIGIN: 'https://localhost:3000' } });
+  const session = request.agent(app);
+  const csrf = await session.get('/api/csrf');
+  const allowed = await session.post('/api/chat/start')
+    .set('Origin', 'http://localhost:3000')
+    .set('X-CSRF-Token', csrf.body.csrfToken)
+    .send({});
+  assert.equal(allowed.status, 401);
 });
 
 test('database failures do not create a false enquiry success', async () => {

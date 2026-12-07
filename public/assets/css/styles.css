@@ -1169,6 +1169,47 @@ body.menu-open .mobile-scrim {
   text-transform: uppercase;
 }
 
+/* Anniversary */
+.anniversary {
+  background:
+    radial-gradient(circle at 16% 50%, rgba(231, 96, 45, 0.1), transparent 30%),
+    var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.anniversary-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 92px);
+  align-items: center;
+}
+
+.anniversary-badge {
+  margin: 0;
+  width: min(100%, 300px);
+  justify-self: center;
+}
+
+.anniversary-badge img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(9, 26, 32, 0.2));
+}
+
+.anniversary-copy h2 {
+  max-width: 720px;
+  margin-top: 18px;
+}
+
+.anniversary-copy .lede {
+  max-width: 64ch;
+  margin-top: 18px;
+}
+
+.anniversary-actions {
+  margin-top: 24px;
+}
+
 /* Section headers */
 .section-head {
   display: grid;
@@ -1728,6 +1769,131 @@ body.menu-open .mobile-scrim {
   color: var(--white);
 }
 
+/* NATO accreditation */
+.nato-accreditation {
+  background:
+    linear-gradient(135deg, rgba(31, 123, 182, 0.22), transparent 46%),
+    var(--ink);
+  border-block: 1px solid var(--line-dark);
+}
+
+.nato-accreditation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+
+.nato-accreditation-logo {
+  display: block;
+  width: min(100%, 210px);
+  height: auto;
+  margin-bottom: 26px;
+}
+
+.nato-accreditation h2 {
+  max-width: 760px;
+  margin-top: 18px;
+  color: var(--white);
+}
+
+.nato-accreditation .lede {
+  max-width: 64ch;
+  margin-top: 20px;
+}
+
+.nato-accreditation .lede strong {
+  color: var(--white);
+}
+
+.nato-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 30px 0 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.nato-facts div {
+  padding: 15px 20px 15px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.nato-facts div:nth-child(even) {
+  padding-left: 20px;
+  border-left: 1px solid var(--line-dark);
+}
+
+.nato-facts dt {
+  color: #8fa39c;
+  font-family: var(--mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nato-facts dd {
+  margin: 5px 0 0;
+  color: var(--white);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.nato-note {
+  margin-top: 16px;
+  color: #8fa39c;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nato-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 28px;
+}
+
+.nato-certificate {
+  margin: 0;
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid #1f7bb6;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.34);
+}
+
+.nato-certificate > a {
+  display: block;
+}
+
+.nato-certificate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nato-certificate figcaption {
+  padding: 14px 4px 2px;
+}
+
+.nato-certificate figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+
+.nato-certificate figcaption small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Footer */
 .site-footer {
   background: #06151a;
@@ -1803,6 +1969,80 @@ body.menu-open .mobile-scrim {
 
 .footer-contact a:hover {
   color: var(--white);
+}
+
+.footer-accreditation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-accreditation-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-accreditation-brand img {
+  width: 128px;
+  height: auto;
+  flex: none;
+}
+
+.footer-accreditation-brand strong {
+  display: block;
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.footer-accreditation-brand small {
+  display: block;
+  margin-top: 3px;
+  color: #829892;
+  font-family: var(--mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.footer-accreditation-brand.footer-anniversary img {
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+
+.footer-anniversary span {
+  max-width: 220px;
+}
+
+.footer-anniversary:hover strong {
+  color: var(--signal-bright);
+}
+
+.footer-accreditation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #a8bab4;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-accreditation-link:hover {
+  color: var(--white);
+}
+
+.footer-accreditation-link .od-icon {
+  --od-icon-size: 15px;
 }
 
 .footer-bottom {
@@ -4888,6 +5128,54 @@ body.menu-open .mobile-scrim {
 
   .stat:nth-child(n + 2) {
     border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 900px) {
+  .anniversary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .anniversary-badge {
+    width: min(100%, 230px);
+    justify-self: start;
+  }
+
+  .nato-accreditation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nato-certificate {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 767px) {
+  .anniversary-badge {
+    width: 200px;
+  }
+
+  .nato-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .nato-facts div:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .footer-accreditation {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-accreditation-brand {
+    gap: 14px;
+  }
+
+  .footer-accreditation-brand img {
+    width: 104px;
   }
 }
 
