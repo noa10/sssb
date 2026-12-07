@@ -1287,7 +1287,7 @@ body.menu-open .mobile-scrim {
 .cap-media img {
   width: 100%;
   height: auto;
-  aspect-ratio: 780 / 530;
+  aspect-ratio: 16 / 9;
   transition: filter 260ms var(--ease-out);
 }
 
