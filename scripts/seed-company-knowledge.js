@@ -35,7 +35,7 @@ const ENTRIES = [
       '- Meet and exceed expectations: provide goods and services that comply with, and aim to exceed, client requirements for performance, quality and delivery.',
       '- Improve the service: continually improve the quality of services through disciplined review, supplier management and operational learning.',
       '- Strengthen the system: continually improve the effectiveness of the quality management system, making accountability part of everyday work.',
-      'Quality management certification: SSSB\'s quality management system complies with NATO design, development and production requirements. The certificate is issued by the Defence Standardization, Codification and Government Quality Assurance Authority and is based on the ISO 9001:2008 standard, with a number of additions and specifications.',
+      'Quality management certification: SSSB\'s quality management system complies with NATO design, development and production requirements. The certificate is issued by the Defence Standardization, Codification and Government Quality Assurance Authority and includes additional specifications.',
       'Continual improvement: A fundamental part of SSSB\'s business operating standard is continual improvement, year on year, in the products sourced, the partners it works with and the support provided after delivery.',
       'Operating standard:',
       '- Product excellence: review listed model specifications and key features, then confirm the exact configuration with the manufacturer and SSSB against the operating requirement.',

@@ -2876,6 +2876,36 @@ body.menu-open .mobile-scrim {
   margin-bottom: 20px;
 }
 
+.quality-note-nato {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.quality-note-nato img {
+  width: 118px;
+  height: auto;
+  flex: none;
+}
+
+.quality-note-nato span {
+  max-width: 12ch;
+  color: #9fb2ab;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.quality-note-nato:hover span,
+.quality-note-nato:focus-visible span {
+  color: var(--white);
+}
+
 /* Contact */
 .contact-layout {
   display: grid;
