@@ -826,8 +826,8 @@ test('category pages show their matching split category banner in the hero', () 
       alt: /FXC MACH V.*Ballenger tandem/i
     },
     'inflatable-boats.html': {
-      src: 'assets/img/category-banners/inflatable-systems-banner.webp',
-      alt: /Zodiac PRO 5\.5.*Safe at Sea GRX/i
+      src: 'assets/img/category-banners/inflatable-systems-banner.webp?v=20261209-tic-twc-jet-ski',
+      alt: /Zodiac PRO 5\.5.*grey Tactical Water Craft \(TWC\) jet ski/i
     }
   };
 
@@ -840,7 +840,7 @@ test('category pages show their matching split category banner in the hero', () 
     const image = figure.querySelector('img');
     assert.equal(image.getAttribute('src'), expected.src, page);
     assert.match(image.getAttribute('alt'), expected.alt, page);
-    assert.ok(fs.existsSync(path.join(publicDir, expected.src)), expected.src);
+    assert.ok(fs.existsSync(path.join(publicDir, expected.src.split('?')[0])), expected.src);
     assert.equal(figure.querySelector('figcaption'), null, page);
     dom.window.close();
   }
@@ -860,8 +860,8 @@ test('homepage uses the split category banners in the hero rail and capability c
       alt: /FXC MACH V.*Ballenger tandem/i
     },
     {
-      src: 'assets/img/category-banners/inflatable-systems-banner.webp',
-      alt: /Zodiac PRO 5\.5.*Safe at Sea GRX/i
+      src: 'assets/img/category-banners/inflatable-systems-banner.webp?v=20261209-tic-twc-jet-ski',
+      alt: /Zodiac PRO 5\.5.*grey Tactical Water Craft \(TWC\) jet ski/i
     }
   ];
 
@@ -875,7 +875,7 @@ test('homepage uses the split category banners in the hero rail and capability c
     assert.match(heroImages[index].getAttribute('alt'), item.alt);
     assert.equal(cardImages[index].getAttribute('src'), item.src);
     assert.match(cardImages[index].getAttribute('alt'), item.alt);
-    assert.ok(fs.existsSync(path.join(publicDir, item.src)), item.src);
+    assert.ok(fs.existsSync(path.join(publicDir, item.src.split('?')[0])), item.src);
   }
 
   dom.window.close();
