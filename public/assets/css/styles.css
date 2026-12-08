@@ -1498,7 +1498,7 @@ body.menu-open .mobile-scrim {
   gap: 8px;
   color: rgba(255, 255, 255, 0.84);
   font-family: var(--mono);
-  font-size: 0.62rem;
+  font-size: 0.82rem;
   letter-spacing: 0.06em;
   line-height: 1.45;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
@@ -5388,7 +5388,7 @@ body.menu-open .mobile-scrim {
   }
 
   .cap-subcategories li {
-    font-size: 0.55rem;
+    font-size: 0.76rem;
   }
 
   .cap-title-row h3 {
