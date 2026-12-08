@@ -16,7 +16,7 @@ const ENTRIES = [
       'Countries served: Malaysia, Indonesia and Brunei',
       'Founded: 1983. SSSB has operated for more than four decades.',
       'Business: A Malaysian supplier of military equipment serving Malaysia, Indonesia and Brunei, specialising in airborne, army, naval and special forces requirements. It also serves government agencies and specialist marine operators.',
-      'Product categories: Diving Systems (JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational)), Aerial Delivery System (FXC (Military) and Ballenger International (Sports)), and Inflatable Systems (Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC)).',
+      'Product categories: Diving Systems (JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational)), Aerial Delivery Systems (FXC (Military) and Ballenger International (Sports)), and Inflatable Systems (Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC)).',
       'Role: SSSB is the exclusive importer for Malaysia, Indonesia and Brunei and the company representative for the specific brands it promotes, operating under commercial agreements with original equipment manufacturers (OEMs). Agency-level government procurement is handled directly by SSSB as the supplier.',
       'Capabilities: OEM representation, sole-source supply and accredited government procurement, an integrated supply chain and global logistics, specialist advice and training, and after-sales support in the air, on land and at sea.',
       'History: Founded in 1983 as a Malaysian supply partner. Long-standing OEM relationships and an integrated supply chain extended its reach from a local trader to a global logistics partner.',

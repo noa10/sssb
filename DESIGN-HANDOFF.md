@@ -175,7 +175,7 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 
 ## Current product structure
 - `products.html` is the full catalogue entry point. Desktop/mobile navigation and footers use the same 3 category routes.
-- Diving Systems: JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational). Aerial Delivery System: FXC (Military) and Ballenger International (Sports). Inflatable Systems: Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC).
+- Diving Systems: JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational). Aerial Delivery Systems: FXC (Military) and Ballenger International (Sports). Inflatable Systems: Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC).
 - Each company page has an introduction and individual product listings with photographs, specifications, key features and manufacturer references.
 - `assets/data/products.json` records verified product details, category mapping and company profiles. Keep static directories, model counts, company pages and contact options in agreement with it.
 - Company and model enquiry links open chat with a matching suggested message. Unknown query values are ignored; visitors can edit the message before sending.
