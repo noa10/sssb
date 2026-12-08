@@ -353,6 +353,18 @@
     {
       "file": "products/safe-at-sea-searanger.jpg",
       "source": "https://www.safeatsea.se/wp-content/uploads/Searanger-420R-Knysna.jpg"
+    },
+    {
+      "file": "category-banners/diving-systems-banner.webp",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/jfd-stealth-mr.jpg and products/seacraft-ghost.png; labels typeset in post"
+    },
+    {
+      "file": "category-banners/aerial-delivery-banner.webp",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/fxc-mach-v.jpg and products/ballenger-tandem.jpg; labels typeset in post"
+    },
+    {
+      "file": "category-banners/inflatable-systems-banner.webp",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/zodiac-pro55.webp and products/safe-at-sea-grx.jpg; labels typeset in post"
     }
   ]
 }

@@ -815,19 +815,19 @@ test('company pages index product categories instead of individual products', as
   }
 });
 
-test('category pages show their matching category image in the hero', () => {
+test('category pages show their matching split category banner in the hero', () => {
   const pages = {
     'diving-equipments.html': {
-      src: 'assets/img/card-diving.jpg',
-      alt: /diver operating a Seacraft diver propulsion vehicle/i
+      src: 'assets/img/category-banners/diving-systems-banner.webp',
+      alt: /JFD Stealth Multi Role.*Seacraft Ghost/i
     },
     'parachute-systems.html': {
-      src: 'assets/img/card-parachute.jpg',
-      alt: /aerial delivery parachute/i
+      src: 'assets/img/category-banners/aerial-delivery-banner.webp',
+      alt: /FXC MACH V.*Ballenger tandem/i
     },
     'inflatable-boats.html': {
-      src: 'assets/img/card-boats.jpg',
-      alt: /rigid inflatable boat/i
+      src: 'assets/img/category-banners/inflatable-systems-banner.webp',
+      alt: /Zodiac PRO 5\.5.*Safe at Sea GRX/i
     }
   };
 
@@ -841,9 +841,44 @@ test('category pages show their matching category image in the hero', () => {
     assert.equal(image.getAttribute('src'), expected.src, page);
     assert.match(image.getAttribute('alt'), expected.alt, page);
     assert.ok(fs.existsSync(path.join(publicDir, expected.src)), expected.src);
-    assert.match(figure.querySelector('figcaption').textContent, /companies/i, page);
+    assert.equal(figure.querySelector('figcaption'), null, page);
     dom.window.close();
   }
+});
+
+test('homepage uses the split category banners in the hero rail and capability cards', () => {
+  const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
+  const dom = new JSDOM(html, { url: 'https://example.test/index.html' });
+  const { document } = dom.window;
+  const expected = [
+    {
+      src: 'assets/img/category-banners/diving-systems-banner.webp',
+      alt: /JFD Stealth Multi Role.*Seacraft Ghost/i
+    },
+    {
+      src: 'assets/img/category-banners/aerial-delivery-banner.webp',
+      alt: /FXC MACH V.*Ballenger tandem/i
+    },
+    {
+      src: 'assets/img/category-banners/inflatable-systems-banner.webp',
+      alt: /Zodiac PRO 5\.5.*Safe at Sea GRX/i
+    }
+  ];
+
+  const heroImages = [...document.querySelectorAll('.hero-category img')];
+  const cardImages = [...document.querySelectorAll('.cap-card .cap-media img')];
+  assert.equal(heroImages.length, expected.length);
+  assert.equal(cardImages.length, expected.length);
+
+  for (const [index, item] of expected.entries()) {
+    assert.equal(heroImages[index].getAttribute('src'), item.src);
+    assert.match(heroImages[index].getAttribute('alt'), item.alt);
+    assert.equal(cardImages[index].getAttribute('src'), item.src);
+    assert.match(cardImages[index].getAttribute('alt'), item.alt);
+    assert.ok(fs.existsSync(path.join(publicDir, item.src)), item.src);
+  }
+
+  dom.window.close();
 });
 
 test('the privacy page loads catalogue counts into its navigation', async (t) => {
