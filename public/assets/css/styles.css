@@ -2363,6 +2363,105 @@ body.menu-open .mobile-scrim {
   background: linear-gradient(90deg, rgba(9, 26, 32, 0.28), transparent 40%);
 }
 
+/* Category landing hero */
+.directory-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.directory-hero-copy .eyebrow {
+  color: var(--signal-bright);
+}
+
+.directory-hero-copy h1 {
+  max-width: 850px;
+  margin-top: 18px;
+  font-size: clamp(2.8rem, 5.5vw, 5.6rem);
+  line-height: 1;
+}
+
+.directory-hero-copy .kicker {
+  display: block;
+  margin-top: 20px;
+  color: var(--signal-bright);
+}
+
+.directory-hero-copy p {
+  max-width: 58ch;
+  margin-top: 16px;
+  color: #bdcbc6;
+  font-size: 1.05rem;
+}
+
+.directory-hero-media {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  background: var(--ink-2);
+}
+
+.directory-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.directory-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(5, 18, 23, 0.78) 100%);
+  pointer-events: none;
+}
+
+.directory-hero-media figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 22%;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  background: rgba(5, 18, 23, 0.82);
+}
+
+.directory-hero-media figcaption strong {
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.directory-hero-media figcaption span {
+  color: #a5b8b1;
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .directory-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .directory-hero-media {
+    width: 100%;
+    max-width: 760px;
+  }
+}
+
 .media-index {
   position: absolute;
   right: 18px;

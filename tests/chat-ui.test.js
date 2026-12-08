@@ -815,6 +815,37 @@ test('company pages index product categories instead of individual products', as
   }
 });
 
+test('category pages show their matching category image in the hero', () => {
+  const pages = {
+    'diving-equipments.html': {
+      src: 'assets/img/card-diving.jpg',
+      alt: /diver operating a Seacraft diver propulsion vehicle/i
+    },
+    'parachute-systems.html': {
+      src: 'assets/img/card-parachute.jpg',
+      alt: /aerial delivery parachute/i
+    },
+    'inflatable-boats.html': {
+      src: 'assets/img/card-boats.jpg',
+      alt: /rigid inflatable boat/i
+    }
+  };
+
+  for (const [page, expected] of Object.entries(pages)) {
+    const html = fs.readFileSync(path.join(publicDir, page), 'utf8');
+    const dom = new JSDOM(html, { url: `https://example.test/${page}` });
+    const { document } = dom.window;
+    const figure = document.querySelector('.directory-hero-media');
+    assert.ok(figure, page);
+    const image = figure.querySelector('img');
+    assert.equal(image.getAttribute('src'), expected.src, page);
+    assert.match(image.getAttribute('alt'), expected.alt, page);
+    assert.ok(fs.existsSync(path.join(publicDir, expected.src)), expected.src);
+    assert.match(figure.querySelector('figcaption').textContent, /companies/i, page);
+    dom.window.close();
+  }
+});
+
 test('the privacy page loads catalogue counts into its navigation', async (t) => {
   const html = fs.readFileSync(path.join(publicDir, 'privacy.html'), 'utf8');
   const dom = new JSDOM(html, { url: 'https://example.test/privacy.html', runScripts: 'outside-only' });
