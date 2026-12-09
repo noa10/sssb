@@ -846,7 +846,7 @@ test('category pages show their matching split category banner in the hero', () 
   }
 });
 
-test('homepage uses the split category banners in the hero rail and capability cards', () => {
+test('homepage uses the split category banners in the capability cards', () => {
   const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
   const dom = new JSDOM(html, { url: 'https://example.test/index.html' });
   const { document } = dom.window;
@@ -865,14 +865,10 @@ test('homepage uses the split category banners in the hero rail and capability c
     }
   ];
 
-  const heroImages = [...document.querySelectorAll('.hero-category img')];
   const cardImages = [...document.querySelectorAll('.cap-card .cap-media img')];
-  assert.equal(heroImages.length, expected.length);
   assert.equal(cardImages.length, expected.length);
 
   for (const [index, item] of expected.entries()) {
-    assert.equal(heroImages[index].getAttribute('src'), item.src);
-    assert.match(heroImages[index].getAttribute('alt'), item.alt);
     assert.equal(cardImages[index].getAttribute('src'), item.src);
     assert.match(cardImages[index].getAttribute('alt'), item.alt);
     assert.ok(fs.existsSync(path.join(publicDir, item.src.split('?')[0])), item.src);
