@@ -2958,7 +2958,7 @@ body.menu-open .mobile-scrim {
   width: 100%;
   max-width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
 }
 
 .policy-list {
@@ -5107,7 +5107,7 @@ body.menu-open .mobile-scrim {
 
   .policy-visual img {
     max-width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 
   .quality-note {
