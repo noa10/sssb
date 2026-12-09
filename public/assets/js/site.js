@@ -241,44 +241,158 @@
     });
   }
 
+  var revealObserver = null;
+  var revealObserved = new WeakSet();
+
   function initReveal() {
-    var elements = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    var autoRevealSelectors = [
+      ".section-head",
+      ".section-head-row",
+      ".company-section-heading",
+      ".catalogue-group-heading",
+      ".product-category-heading",
+      ".directory-heading",
+      ".catalogue-stat-grid",
+      ".catalogue-category-index",
+      ".company-product-index",
+      ".quote-shell",
+      ".manifesto",
+      ".cta-copy",
+      ".cta-contact",
+      ".policy-visual",
+      ".quality-note",
+      ".about-media",
+      ".about-copy",
+      ".anniversary-badge",
+      ".anniversary-copy",
+      ".nato-accreditation-copy",
+      ".nato-certificate",
+      ".cap-card",
+      ".feature-card",
+      ".company-card",
+      ".product-detail-card",
+      ".stat",
+      ".process-step",
+      ".support-item",
+      ".timeline-item",
+      ".value-item",
+      ".fact",
+      ".related-link",
+      ".partner-list li",
+      ".catalogue-brand-strip a",
+      ".catalogue-page-link-grid a"
+    ];
 
-    document.querySelectorAll("[data-stagger]").forEach(function (group) {
-      Array.prototype.slice.call(group.children).forEach(function (child, index) {
-        child.classList.add("reveal");
-        child.style.setProperty("--reveal-delay", Math.min(index, 5) * 45 + "ms");
-        elements.push(child);
-      });
-    });
+    var directionalReveals = [
+      [".page-hero-copy, .directory-hero-copy, .company-hero-grid > :first-child", "reveal--left"],
+      [".company-logo-panel", "reveal--scale"],
+      [".about-media, .anniversary-badge, .policy-visual, .nato-certificate", "reveal--left"],
+      [".about-copy, .anniversary-copy, .nato-accreditation-copy, .policy-grid > .reveal:last-child", "reveal--right"]
+    ];
 
-    if (!elements.length) return;
-
-    var unique = elements.filter(function (element, index) {
-      return elements.indexOf(element) === index;
-    });
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      unique.forEach(function (element) {
-        element.classList.add("is-visible");
-      });
-      return;
+    if (!revealObserver && !reduceMotion && "IntersectionObserver" in window) {
+      revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      );
     }
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
-    );
+    function addTarget(element, variant) {
+      if (!element || revealObserved.has(element)) return;
 
-    unique.forEach(function (element) {
-      observer.observe(element);
-    });
+      if (variant) element.classList.add(variant);
+      element.classList.add("reveal");
+
+      if (!element.style.getPropertyValue("--reveal-delay")) {
+        var parent = element.parentElement;
+        var index = parent ? Array.prototype.indexOf.call(parent.children, element) : 0;
+        if (index > 0) {
+          element.style.setProperty("--reveal-delay", Math.min(index, 6) * 55 + "ms");
+        }
+      }
+
+      revealObserved.add(element);
+
+      if (reduceMotion || !revealObserver) {
+        element.classList.add("is-visible");
+        return;
+      }
+
+      revealObserver.observe(element);
+    }
+
+    function refresh() {
+      document.querySelectorAll("[data-stagger]").forEach(function (group) {
+        Array.prototype.slice.call(group.children).forEach(function (child) {
+          addTarget(child);
+        });
+      });
+
+      directionalReveals.forEach(function (pair) {
+        document.querySelectorAll(pair[0]).forEach(function (element) {
+          addTarget(element, pair[1]);
+        });
+      });
+
+      autoRevealSelectors.forEach(function (selector) {
+        document.querySelectorAll(selector).forEach(function (element) {
+          addTarget(element);
+        });
+      });
+
+      document.querySelectorAll(".reveal").forEach(function (element) {
+        addTarget(element);
+      });
+    }
+
+    refresh();
+
+    document.addEventListener("sssb:catalogue", refresh);
+  }
+
+  function initScrollMotion() {
+    var header = document.querySelector(".site-header");
+    var ticking = false;
+
+    function revealSkipped() {
+      if (reduceMotion || !revealObserver) return;
+
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (element) {
+        if (element.getBoundingClientRect().bottom >= 0) return;
+        element.classList.add("is-visible");
+        revealObserver.unobserve(element);
+      });
+    }
+
+    function update() {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+      revealSkipped();
+
+      if (header) {
+        header.classList.toggle("is-scrolled", scrollTop > 12);
+        header.style.setProperty("--scroll-progress", progress.toFixed(4));
+      }
+      ticking = false;
+    }
+
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    update();
   }
 
   function initQuoteCarousel() {
@@ -431,7 +545,7 @@
       '        <p class="chat-help-lede">For a quotation, open a chat and select Request a quotation. For other help, contact our team.</p>',
       '        <div class="chat-help-links">',
       '          <a class="chat-help-link chat-email" href="mailto:info@semenanjungselatan.com">info@semenanjungselatan.com</a>',
-      '          <a class="chat-help-link chat-phone" href="tel:+6072352330">+60 7-235 2330</a>',
+      '          <a class="chat-help-link chat-phone" href="tel:+6072352330"><span class="contact-person">Siti Farina</span><span>+60 7-235 2330</span></a>',
       '          <a class="chat-help-link chat-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp <span class="chat-external">(opens a new tab)</span></a>',
       '          <a class="chat-help-link" href="contact.html">Contact page</a>',
       '        </div>',
@@ -2596,6 +2710,7 @@
   initDropdown();
   initMobileMenu();
   initReveal();
+  initScrollMotion();
   initQuoteCarousel();
   initChat();
 

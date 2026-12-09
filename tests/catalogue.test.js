@@ -147,12 +147,13 @@ test('TC1150 capacity and its manufacturer reference agree across the seed, stat
 
 test('catalogue conversion rejects malformed or duplicate product IDs', () => {
   const invalid = structuredClone(catalogue);
-  invalid.companies.jfd[1].id = invalid.companies.jfd[0].id;
+  const target = invalid.companies.jfd.find((product) => product.id === 'shadow');
+  target.id = 'enforcer';
   assert.throws(() => buildCatalogue(invalid), /Duplicate product ID/);
-  invalid.companies.jfd[1].id = 'bad id';
+  target.id = 'bad id';
   assert.throws(() => buildCatalogue(invalid), /Invalid product ID/);
-  invalid.companies.jfd[1].id = 'enforcer';
-  invalid.companies.jfd[1].source = 'javascript:alert(1)';
+  target.id = 'shadow-source-test';
+  target.source = 'javascript:alert(1)';
   assert.throws(() => buildCatalogue(invalid), /Invalid manufacturer source/);
 });
 

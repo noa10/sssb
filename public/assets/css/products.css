@@ -346,12 +346,12 @@
   color: var(--ink);
   border: 1px solid var(--line);
   text-decoration: none;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: transform 360ms var(--ease-out), border-color 240ms ease, box-shadow 240ms ease;
 }
 
 .company-card:hover {
   border-color: var(--signal-deep);
-  box-shadow: 0 8px 26px rgba(9, 26, 32, 0.06);
+  box-shadow: 0 16px 34px rgba(9, 26, 32, 0.1);
 }
 
 .company-card-logo {
@@ -360,6 +360,7 @@
   justify-content: center;
   min-height: 220px;
   padding: 30px;
+  overflow: hidden;
 }
 
 .company-card-logo img {
@@ -368,6 +369,7 @@
   max-width: min(100%, 250px);
   max-height: 155px;
   object-fit: contain;
+  transition: transform 600ms var(--ease-out);
 }
 
 .company-card-info {
@@ -616,6 +618,7 @@
   background: var(--white);
   border: 1px solid var(--line);
   scroll-margin-top: calc(var(--header-height) + 24px);
+  transition: transform 360ms var(--ease-out), border-color 240ms ease, box-shadow 240ms ease;
 }
 
 .product-detail-media {
@@ -632,6 +635,29 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: transform 700ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .company-card:hover,
+  .company-card:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  .company-card:hover .company-card-logo img,
+  .company-card:focus-visible .company-card-logo img {
+    transform: scale(1.035);
+  }
+
+  .product-detail-card:hover {
+    border-color: var(--signal-deep);
+    box-shadow: 0 14px 30px rgba(9, 26, 32, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .product-detail-card:hover .product-detail-media img {
+    transform: scale(1.025);
+  }
 }
 
 .product-detail-media--photo img {

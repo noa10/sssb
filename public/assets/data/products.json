@@ -3,39 +3,6 @@
   "companies": {
     "jfd": [
       {
-        "id": "shadow",
-        "category": "Rebreather",
-        "name": "Shadow",
-        "type": "Tactical diving rebreather",
-        "image": "jfd-shadow.jpg",
-        "photo": true,
-        "summary": "An underwater life-support system for extended defence diving tasks. Its modular layout supports front mounting or a back-mount kit, with harness options for integrating other equipment.",
-        "specs": [
-          [
-            "System",
-            "Oxygen rebreather"
-          ],
-          [
-            "Mounting",
-            "Front or back-mount kit"
-          ],
-          [
-            "Role",
-            "Extended-duration diving"
-          ],
-          [
-            "Options",
-            "Excursion conversion"
-          ]
-        ],
-        "features": [
-          "Equipment-vest clip-on interface options",
-          "Back-mount and standalone harness configurations",
-          "Modular accessories for different requirements"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
-      },
-      {
         "id": "enforcer",
         "category": "Rebreather",
         "name": "Enforcer",
@@ -69,35 +36,111 @@
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
       {
-        "id": "stealth-multi-role",
+        "id": "shadow",
         "category": "Rebreather",
-        "name": "Stealth Multi-Role",
-        "type": "Modular life-support system",
-        "image": "jfd-stealth-mr.jpg",
+        "name": "Shadow",
+        "type": "Tactical diving rebreather",
+        "image": "jfd-shadow.jpg",
         "photo": true,
-        "summary": "A modular rebreather designed to accommodate different specialist diving configurations. It supports requirements spanning special operations and mine countermeasures, with integration for diver propulsion and delivery platforms.",
+        "summary": "An underwater life-support system for extended defence diving tasks. Its modular layout supports front mounting or a back-mount kit, with harness options for integrating other equipment.",
         "specs": [
           [
             "System",
-            "Multi-role rebreather"
+            "Oxygen rebreather"
           ],
           [
-            "Configuration",
-            "Modular"
+            "Mounting",
+            "Front or back-mount kit"
           ],
           [
-            "Applications",
-            "Specialist defence diving"
+            "Role",
+            "Extended-duration diving"
           ],
           [
-            "Integration",
-            "Diver delivery platforms"
+            "Options",
+            "Excursion conversion"
           ]
         ],
         "features": [
-          "Configurable for different diving roles",
-          "Designed for efficient maintenance",
-          "Supports integration with diver propulsion vehicles"
+          "Equipment-vest clip-on interface options",
+          "Back-mount and standalone harness configurations",
+          "Modular accessories for different requirements"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "excursion",
+        "category": "Rebreather",
+        "name": "Excursion",
+        "type": "Nitrox rebreather configuration",
+        "image": "jfd-excursion.jpg",
+        "photo": true,
+        "summary": "A Shadow-based rebreather configuration with a nitrox kit for greater depth capability. It is intended for extended-duration missions that require a wider operating depth envelope.",
+        "specs": [
+          [
+            "System",
+            "Rebreather with nitrox kit"
+          ],
+          [
+            "Base platform",
+            "JFD Shadow"
+          ],
+          [
+            "Role",
+            "Extended-duration diving"
+          ],
+          [
+            "Depth capability",
+            "Enhanced with nitrox"
+          ],
+          [
+            "Configuration",
+            "Front-mount tactical"
+          ]
+        ],
+        "features": [
+          "Nitrox kit for greater depth capability",
+          "Based on the Shadow tactical rebreather",
+          "Suited to extended-duration mission profiles",
+          "Modular JFD accessory and harness options"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "shadow-back-mount",
+        "category": "Rebreather",
+        "name": "Shadow Back Mount",
+        "type": "Back-mounted tactical rebreather configuration",
+        "image": "jfd-shadow-back-mount.jpg",
+        "photo": true,
+        "summary": "A back-mounted configuration of the Shadow tactical rebreather that keeps the chest clear for mission equipment. The kit converts the standard front-mount Shadow for back-worn use across a range of mission profiles.",
+        "specs": [
+          [
+            "System",
+            "Oxygen rebreather, back-mounted"
+          ],
+          [
+            "Base platform",
+            "JFD Shadow"
+          ],
+          [
+            "Mounting",
+            "Back-worn harness"
+          ],
+          [
+            "Role",
+            "Extended-duration tactical diving"
+          ],
+          [
+            "Access",
+            "Chest clear for mission equipment"
+          ]
+        ],
+        "features": [
+          "Converts the front-mount Shadow to back-mounted use",
+          "Keeps the chest clear for weapons and mission equipment",
+          "Supports a range of mission profiles",
+          "Retains the Shadow life-support platform"
         ],
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
@@ -131,6 +174,73 @@
           "Purpose-built MCM diving equipment",
           "Semi-closed breathing circuit",
           "Established through-life support options"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "xbs",
+        "category": "Rebreather",
+        "name": "External Breathing System (XBS)",
+        "type": "External breathing system for mixed-gas rebreathers",
+        "image": "jfd-xbs.png",
+        "photo": true,
+        "summary": "An external breathing system used with the Stealth range of mixed-gas rebreathers. It provides a diver station during decompression in a similar way to a lazy shot.",
+        "specs": [
+          [
+            "System",
+            "External breathing system"
+          ],
+          [
+            "Compatibility",
+            "JFD Stealth mixed-gas rebreathers"
+          ],
+          [
+            "Function",
+            "Diver station during decompression"
+          ],
+          [
+            "Deployment",
+            "Lazy-shot style"
+          ]
+        ],
+        "features": [
+          "Provides an external breathing station during decompression",
+          "Designed for the Stealth rebreather range",
+          "Supports decompression management",
+          "Deploys in a similar manner to a lazy shot"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "stealth-multi-role",
+        "category": "Rebreather",
+        "name": "Stealth Multi-Role",
+        "type": "Modular life-support system",
+        "image": "jfd-stealth-mr.jpg",
+        "photo": true,
+        "summary": "A modular rebreather designed to accommodate different specialist diving configurations. It supports requirements spanning special operations and mine countermeasures, with integration for diver propulsion and delivery platforms.",
+        "specs": [
+          [
+            "System",
+            "Multi-role rebreather"
+          ],
+          [
+            "Configuration",
+            "Modular"
+          ],
+          [
+            "Applications",
+            "Specialist defence diving"
+          ],
+          [
+            "Integration",
+            "Diver delivery platforms"
+          ]
+        ],
+        "features": [
+          "Configurable for different diving roles",
+          "Designed for efficient maintenance",
+          "Supports integration with diver propulsion vehicles"
         ],
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
@@ -326,116 +436,6 @@
           "Supported through maintenance, training and in-service support"
         ],
         "source": "https://www.james-fisher.com/divisions/defence/submarine-escape-and-rescue/operation-of-submarine-rescue-systems/"
-      },
-      {
-        "id": "shadow-back-mount",
-        "category": "Rebreather",
-        "name": "Shadow Back Mount",
-        "type": "Back-mounted tactical rebreather configuration",
-        "image": "jfd-shadow-back-mount.jpg",
-        "photo": true,
-        "summary": "A back-mounted configuration of the Shadow tactical rebreather that keeps the chest clear for mission equipment. The kit converts the standard front-mount Shadow for back-worn use across a range of mission profiles.",
-        "specs": [
-          [
-            "System",
-            "Oxygen rebreather, back-mounted"
-          ],
-          [
-            "Base platform",
-            "JFD Shadow"
-          ],
-          [
-            "Mounting",
-            "Back-worn harness"
-          ],
-          [
-            "Role",
-            "Extended-duration tactical diving"
-          ],
-          [
-            "Access",
-            "Chest clear for mission equipment"
-          ]
-        ],
-        "features": [
-          "Converts the front-mount Shadow to back-mounted use",
-          "Keeps the chest clear for weapons and mission equipment",
-          "Supports a range of mission profiles",
-          "Retains the Shadow life-support platform"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
-      },
-      {
-        "id": "excursion",
-        "category": "Rebreather",
-        "name": "Excursion",
-        "type": "Nitrox rebreather configuration",
-        "image": "jfd-excursion.jpg",
-        "photo": true,
-        "summary": "A Shadow-based rebreather configuration with a nitrox kit for greater depth capability. It is intended for extended-duration missions that require a wider operating depth envelope.",
-        "specs": [
-          [
-            "System",
-            "Rebreather with nitrox kit"
-          ],
-          [
-            "Base platform",
-            "JFD Shadow"
-          ],
-          [
-            "Role",
-            "Extended-duration diving"
-          ],
-          [
-            "Depth capability",
-            "Enhanced with nitrox"
-          ],
-          [
-            "Configuration",
-            "Front-mount tactical"
-          ]
-        ],
-        "features": [
-          "Nitrox kit for greater depth capability",
-          "Based on the Shadow tactical rebreather",
-          "Suited to extended-duration mission profiles",
-          "Modular JFD accessory and harness options"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
-      },
-      {
-        "id": "xbs",
-        "category": "Rebreather",
-        "name": "External Breathing System (XBS)",
-        "type": "External breathing system for mixed-gas rebreathers",
-        "image": "jfd-xbs.png",
-        "photo": true,
-        "summary": "An external breathing system used with the Stealth range of mixed-gas rebreathers. It provides a diver station during decompression in a similar way to a lazy shot.",
-        "specs": [
-          [
-            "System",
-            "External breathing system"
-          ],
-          [
-            "Compatibility",
-            "JFD Stealth mixed-gas rebreathers"
-          ],
-          [
-            "Function",
-            "Diver station during decompression"
-          ],
-          [
-            "Deployment",
-            "Lazy-shot style"
-          ]
-        ],
-        "features": [
-          "Provides an external breathing station during decompression",
-          "Designed for the Stealth rebreather range",
-          "Supports decompression management",
-          "Deploys in a similar manner to a lazy shot"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
       {
         "id": "carrier-seal",
