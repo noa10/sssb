@@ -11,6 +11,10 @@
       "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/zodiac-pro55.webp, products/jfd-stealth-mr.jpg and products/fxc-mach-v.jpg"
     },
     {
+      "file": "hero-beach-insertion.jpg",
+      "source": "Client-supplied image, refined with openai/gpt-image-2-6-sunburst-edit via MartLLM using client-supplied Seacraft DPV and rebreather references"
+    },
+    {
       "file": "about-company.jpg",
       "source": "Client-supplied three-panel composite (paratroopers, rigid inflatable boat, combat diver)"
     },

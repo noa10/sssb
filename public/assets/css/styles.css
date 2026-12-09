@@ -945,14 +945,20 @@ body.menu-open .mobile-scrim {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 46%;
-  filter: brightness(0.95) saturate(1) contrast(1.02);
+  object-position: 100% 46%;
+  filter: brightness(1) saturate(1.02) contrast(1.02);
+}
+
+.hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-overlay {
   background:
-    linear-gradient(90deg, rgba(5, 18, 23, 0.95) 0%, rgba(5, 18, 23, 0.8) 44%, rgba(5, 18, 23, 0.38) 100%),
-    linear-gradient(0deg, rgba(5, 18, 23, 0.88) 0%, transparent 58%);
+    linear-gradient(90deg, rgba(5, 18, 23, 0.93) 0%, rgba(5, 18, 23, 0.75) 40%, rgba(5, 18, 23, 0.22) 72%, rgba(5, 18, 23, 0.02) 100%),
+    linear-gradient(0deg, rgba(5, 18, 23, 0.58) 0%, transparent 48%);
 }
 
 .hero-inner {
@@ -4704,6 +4710,10 @@ body.menu-open .mobile-scrim {
     --header-height: 68px;
   }
 
+  .hero-media img {
+    object-position: 90% 46%;
+  }
+
   .desktop-nav {
     display: none;
   }
@@ -4985,10 +4995,14 @@ body.menu-open .mobile-scrim {
     padding-block: clamp(24px, 4svh, 40px) calc(76px + env(safe-area-inset-bottom, 0px));
   }
 
+  .hero-media img {
+    object-position: 50% 50%;
+  }
+
   .hero-overlay {
     background:
-      linear-gradient(90deg, rgba(5, 18, 23, 0.98), rgba(5, 18, 23, 0.74)),
-      linear-gradient(0deg, rgba(5, 18, 23, 0.92), transparent 70%);
+      linear-gradient(90deg, rgba(5, 18, 23, 0.9), rgba(5, 18, 23, 0.42)),
+      linear-gradient(0deg, rgba(5, 18, 23, 0.8), transparent 58%);
   }
 
   .hero h1 {
