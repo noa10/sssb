@@ -1,5 +1,10 @@
 'use strict';
 
+// WARNING: --apply overwrites staff-edited product_category/sort_order on existing rows from
+// products.json and does not rebuild linked knowledge_items/knowledge_chunks. Preview with
+// --check first; re-check category/display order in Products afterwards and re-save affected
+// products there to refresh assistant knowledge. See the warning in DEPLOYMENT.md.
+
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const { createPool, databaseConfig } = require('../server/db');

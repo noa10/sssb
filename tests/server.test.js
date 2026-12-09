@@ -169,10 +169,10 @@ test('retrieval follows the latest message and borrows context only for thin fol
 });
 
 test('catalogue requests are recognised without catching specific product questions', () => {
-  for (const message of ['all product', 'all products', 'show me your products', 'what products do you have', 'list products', 'product list', 'tell me about your products', 'show me everything you sell']) {
+  for (const message of ['all product', 'all products', 'show me your products', 'what products do you have', 'list products', 'product list', 'tell me about your products', 'show me everything you sell', 'show me the products please', 'list your catalogue.']) {
     assert.equal(catalogueRequest(message), true, message);
   }
-  for (const message of ['Tell me about the JFD Shadow', 'what is the TC1150?', 'show me the JFD products', 'all JFD products', 'how much is the Enforcer?']) {
+  for (const message of ['Tell me about the JFD Shadow', 'what is the TC1150?', 'show me the JFD products', 'all JFD products', 'how much is the Enforcer?', 'show me the product MC-4 specs', 'show me the products from JFD', 'show me all products from JFD', 'tell me about your products from JFD']) {
     assert.equal(catalogueRequest(message), false, message);
   }
 });

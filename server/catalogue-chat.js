@@ -1,15 +1,17 @@
 'use strict';
 
 // Broad requests for the whole range are answered from the published catalogue. Keyword search
-// retrieves six chunks, so it cannot list every product across all companies.
+// retrieves six chunks, so it cannot list every product across all companies. The range noun must
+// end the request (allowing a trailing "please" or punctuation) so targeted questions such as
+// "show me the product MC-4 specs" or "show me the products from JFD" still go to retrieval.
 const CATALOGUE_REQUEST = new RegExp([
-  /\b(?:all|every|full|complete|entire)\s+(?:of\s+)?(?:the\s+|your\s+)?(?:products?|catalogue|catalog)\b/,
-  /\b(?:list|show|see|view)\s+(?:me\s+)?(?:all\s+)?(?:of\s+)?(?:the\s+|your\s+)?(?:products?|catalogue|catalog)\b/,
+  /\b(?:all|every|full|complete|entire)\s+(?:of\s+)?(?:the\s+|your\s+)?(?:products?|catalogue|catalog)(?:\s+please)?\s*(?:[.!?]+)?\s*$/,
+  /\b(?:list|show|see|view)\s+(?:me\s+)?(?:all\s+)?(?:of\s+)?(?:the\s+|your\s+)?(?:products?|catalogue|catalog)(?:\s+please)?\s*(?:[.!?]+)?\s*$/,
   /\b(?:what|which)\s+(?:products?|items?)\s+(?:do|can)\s+you\s+(?:have|sell|offer|supply|provide|show|list)\b/,
   /\bwhat\s+do\s+you\s+(?:sell|offer|supply|provide)\b/,
   /\b(?:products?|catalogue|catalog)\s+(?:list|overview)\b/,
   /\beverything\s+you\s+(?:sell|offer|supply|provide)\b/,
-  /\b(?:tell|ask)\s+me\s+about\s+(?:your|the)\s+(?:products?|catalogue|catalog)\b/,
+  /\b(?:tell|ask)\s+me\s+about\s+(?:your|the)\s+(?:products?|catalogue|catalog)(?:\s+please)?\s*(?:[.!?]+)?\s*$/,
   /\b(?:your|the)\s+(?:product\s+range|range\s+of\s+products)\b/
 ].map((pattern) => pattern.source).join('|'), 'i');
 

@@ -301,6 +301,9 @@
         },
         { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
       );
+      // Arm the hidden reveal state only after the observer exists, so a failure
+      // earlier in this script can never leave .reveal content invisible.
+      document.documentElement.classList.add("reveal-armed");
     }
 
     function addTarget(element, variant) {
@@ -733,21 +736,29 @@
     var quotationCatalogueLoading = false;
     var quotationCatalogueSequence = 0;
 
+    // Static fallback generated from public/assets/data/products.json: company and product
+    // enquiry names used before /api/catalogue responds. Replaced wholesale on sssb:catalogue.
     var catalogue = {
       "jfd": "JFD (Military) products",
-      "jfd/shadow": "JFD (Military) Shadow",
       "jfd/enforcer": "JFD (Military) Enforcer",
-      "jfd/stealth-multi-role": "JFD (Military) Stealth Multi-Role",
+      "jfd/shadow": "JFD (Military) Shadow",
+      "jfd/excursion": "JFD (Military) Excursion",
+      "jfd/shadow-back-mount": "JFD (Military) Shadow Back Mount",
       "jfd/stealth-sc": "JFD (Military) Stealth SC",
+      "jfd/xbs": "JFD (Military) External Breathing System (XBS)",
+      "jfd/stealth-multi-role": "JFD (Military) Stealth Multi-Role",
       "jfd/tc650-transport-chamber": "JFD (Military) TC650 Transport Chamber",
       "jfd/tc1000-transport-chamber": "JFD (Military) TC1000 Transport Chamber",
       "jfd/tc1150-transport-chamber": "JFD (Military) TC1150 Transport Chamber",
       "jfd/agile-4th-generation-srv": "JFD (Military) Agile 4th Generation Submarine Rescue System",
+      "jfd/carrier-seal": "JFD (Military) Carrier Seal",
       "seacraft": "Seacraft (Recreational) products",
       "seacraft/future-1000": "Seacraft (Recreational) FUTURE 1000",
       "seacraft/ghost-2000": "Seacraft (Recreational) GHOST 2000",
       "seacraft/go": "Seacraft (Recreational) GO!",
       "seacraft/enc3-pro": "Seacraft (Recreational) ENC3-PRO",
+      "seacraft/enc3": "Seacraft (Recreational) ENC3",
+      "seacraft/surveyor": "Seacraft (Recreational) The Surveyor",
       "seacraft-military": "Seacraft (Military) products",
       "seacraft-military/tac1000": "Seacraft (Military) TAC1000",
       "seacraft-military/tac2000": "Seacraft (Military) TAC2000",
@@ -764,6 +775,7 @@
       "shark-marine/sub-net": "Shark Marine (Military) Sub-NET",
       "shark-marine/divelog": "Shark Marine (Military) DiveLog",
       "shark-marine/mako-dds": "Shark Marine (Military) MAKO DDS",
+      "shark-marine/hammerhead": "Shark Marine (Military) Hammerhead",
       "fxc": "FXC (Military) products",
       "fxc/mc4": "FXC (Military) MC-4",
       "fxc/t10d": "FXC (Military) T-10D (Modified)",
@@ -773,6 +785,11 @@
       "fxc/cargo-release-2-5k": "FXC (Military) 2.5K Cargo Release",
       "fxc/cargo-release-5k": "FXC (Military) 5K Cargo Release",
       "fxc/cargo-release-146": "FXC (Military) 146 Cargo Release",
+      "fxc/extraction-parachute-jettison-system": "FXC (Military) Extraction Parachute Jettison System",
+      "fxc/dm-500": "FXC (Military) DM-500",
+      "fxc/model-2400": "FXC (Military) Model 2400",
+      "fxc/mach-v": "FXC (Military) MACH V",
+      "fxc/ba-22": "FXC (Military) BA-22",
       "ballenger-international": "Ballenger International (Sports) products",
       "ballenger-international/tandem": "Ballenger International (Sports) Tandem Parachute System",
       "ballenger-international/student": "Ballenger International (Sports) Student Parachute System",
@@ -787,13 +804,34 @@
       "zodiac-nautic/x10cc": "Zodiac Nautic (IB & RHIB) X10CC",
       "zodiac-nautic/yachtline-4-0": "Zodiac Nautic (IB & RHIB) YACHTLINE 4.0",
       "zodiac-nautic/cadet-rib-alu": "Zodiac Nautic (IB & RHIB) CADET RIB ALU",
+      "zodiac-nautic/x9cc": "Zodiac Nautic (IB & RHIB) X9CC",
+      "zodiac-nautic/medline-58": "Zodiac Nautic (IB & RHIB) MEDLINE 5.8",
+      "zodiac-nautic/medline-75": "Zodiac Nautic (IB & RHIB) MEDLINE 7.5",
+      "zodiac-nautic/medline-9": "Zodiac Nautic (IB & RHIB) MEDLINE 9",
+      "zodiac-nautic/open-42": "Zodiac Nautic (IB & RHIB) OPEN 4.2",
+      "zodiac-nautic/open-48": "Zodiac Nautic (IB & RHIB) OPEN 4.8",
+      "zodiac-nautic/pro-65": "Zodiac Nautic (IB & RHIB) PRO 6.5",
+      "zodiac-nautic/pro-7": "Zodiac Nautic (IB & RHIB) PRO 7",
+      "zodiac-nautic/pro-classic-750": "Zodiac Nautic (IB & RHIB) PRO Classic 750",
+      "zodiac-nautic/pro-850": "Zodiac Nautic (IB & RHIB) PRO 850",
+      "zodiac-nautic/yachtline-360": "Zodiac Nautic (IB & RHIB) YACHTLINE 360",
+      "zodiac-nautic/yachtline-400": "Zodiac Nautic (IB & RHIB) YACHTLINE 400",
+      "zodiac-nautic/yachtline-440": "Zodiac Nautic (IB & RHIB) YACHTLINE 440",
+      "zodiac-nautic/yachtline-490": "Zodiac Nautic (IB & RHIB) YACHTLINE 490",
+      "zodiac-nautic/cadet-aero": "Zodiac Nautic (IB & RHIB) CADET AERO",
+      "zodiac-nautic/cadet-alu": "Zodiac Nautic (IB & RHIB) CADET ALU",
+      "zodiac-nautic/nomad-rib-alu": "Zodiac Nautic (IB & RHIB) NOMAD RIB ALU",
       "safe-at-sea": "Safe at Sea (TIC & TWC) products",
       "safe-at-sea/rescuerunner": "Safe at Sea (TIC & TWC) RescueRunner",
       "safe-at-sea/guardrunner": "Safe at Sea (TIC & TWC) GuardRunner",
       "safe-at-sea/saferunner": "Safe at Sea (TIC & TWC) SafeRunner",
       "safe-at-sea/elecorunner": "Safe at Sea (TIC & TWC) ElEcoRunner",
       "safe-at-sea/grx": "Safe at Sea (TIC & TWC) GRX",
-      "safe-at-sea/searanger": "Safe at Sea (TIC & TWC) SeaRanger"
+      "safe-at-sea/searanger": "Safe at Sea (TIC & TWC) SeaRanger",
+      "safe-at-sea/rescuerunner-cradle": "Safe at Sea (TIC & TWC) RescueRunner Cradle",
+      "safe-at-sea/stern-rescuerunner-cradle": "Safe at Sea (TIC & TWC) Stern RescueRunner Cradle",
+      "safe-at-sea/rescuerunner-trailer": "Safe at Sea (TIC & TWC) Standard RescueRunner Trailer",
+      "safe-at-sea/quad-trailer": "Safe at Sea (TIC & TWC) Quad/ATV Trailer",
     };
 
     document.addEventListener("sssb:catalogue", function (event) {

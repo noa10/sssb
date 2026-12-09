@@ -537,6 +537,10 @@
   box-shadow: 0 1px 0 var(--line);
 }
 
+.company-product-index[hidden] {
+  display: none;
+}
+
 .company-product-index a {
   display: inline-flex;
   flex: none;

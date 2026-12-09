@@ -69,8 +69,12 @@ function regexEscape(word) {
 async function searchKnowledge(pool, message, correctTypos = true) {
   const terms = searchTerms(message);
   if (!terms.length) return [];
-  // Whole-word matching keeps short terms such as "do" out of names such as Doppler.
-  const pattern = (word) => `[[:<:]]${regexEscape(word)}[[:>:]]`;
+  // Model codes and short terms keep whole-word matching so "do" stays out of Doppler and
+  // "mc-4" cannot match "mc-45". Ordinary words of four or more letters match by prefix, so
+  // inflections such as chambers/boats/parachutes are retrieved as well as the singular.
+  const pattern = (word) => /^[a-z]{4,}$/.test(word)
+    ? `[[:<:]]${regexEscape(word)}`
+    : `[[:<:]]${regexEscape(word)}[[:>:]]`;
   const where = terms.map(() => '(LOWER(c.content) REGEXP ? OR LOWER(k.title) REGEXP ?)').join(' OR ');
   const params = terms.flatMap((word) => {
     const value = pattern(word);

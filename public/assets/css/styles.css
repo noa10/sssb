@@ -1189,24 +1189,24 @@ body.menu-open .mobile-scrim {
   background: var(--signal);
 }
 
-.js .hero-copy > * {
+.reveal-armed .hero-copy > * {
   opacity: 0;
   animation: riseIn 400ms var(--ease-out) forwards;
 }
 
-.js .hero-copy > :nth-child(2) {
+.reveal-armed .hero-copy > :nth-child(2) {
   animation-delay: 40ms;
 }
 
-.js .hero-copy > :nth-child(3) {
+.reveal-armed .hero-copy > :nth-child(3) {
   animation-delay: 80ms;
 }
 
-.js .hero-copy > :nth-child(4) {
+.reveal-armed .hero-copy > :nth-child(4) {
   animation-delay: 120ms;
 }
 
-.js .hero-copy > :nth-child(5) {
+.reveal-armed .hero-copy > :nth-child(5) {
   animation-delay: 160ms;
 }
 
@@ -4865,33 +4865,33 @@ body.menu-open .mobile-scrim {
 }
 
 /* Reveal */
-.js .reveal {
+.reveal-armed .reveal {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
   transition: opacity 620ms var(--ease-out), transform 760ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.js .reveal.is-visible {
+.reveal-armed .reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-.js .reveal--left {
+.reveal-armed .reveal--left {
   transform: translate3d(-26px, 0, 0);
 }
 
-.js .reveal--right {
+.reveal-armed .reveal--right {
   transform: translate3d(26px, 0, 0);
 }
 
-.js .reveal--scale {
+.reveal-armed .reveal--scale {
   transform: translate3d(0, 18px, 0) scale(0.975);
 }
 
 @media (max-width: 760px) {
-  .js .reveal--left,
-  .js .reveal--right {
+  .reveal-armed .reveal--left,
+  .reveal-armed .reveal--right {
     transform: translate3d(0, 18px, 0);
   }
 }
@@ -5156,6 +5156,10 @@ body.menu-open .mobile-scrim {
 
   .office-contact a,
   .office-contact span {
+    min-height: 44px;
+  }
+
+  .office-contact.office-contact--highlight a {
     min-height: 44px;
   }
 
@@ -5589,12 +5593,12 @@ body.menu-open .mobile-scrim {
     scroll-behavior: auto !important;
   }
 
-  .js .reveal {
+  .reveal-armed .reveal {
     opacity: 1;
     transform: none;
   }
 
-  .js .hero-copy > * {
+  .reveal-armed .hero-copy > * {
     opacity: 1;
     animation: none;
     transform: none;

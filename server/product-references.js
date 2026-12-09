@@ -13,11 +13,38 @@ function containsPhrase(text, phrase) {
   return phrase && ` ${text} `.includes(` ${phrase} `);
 }
 
-function matchesProduct(text, product) {
+function isShortName(name) {
+  return name.replace(/\s/g, '').length < 4 && !/\d/.test(name);
+}
+
+// Short model names shared by companies whose names differ only by a variant qualifier
+// (the Seacraft twins) are ambiguous under the bare brand name; key them by company slug
+// via the full normalised company name so each twin resolves to its own product.
+function ambiguousShortNames(products) {
+  const companiesByKey = new Map();
+  for (const product of products) {
+    for (const name of product.names) {
+      if (!isShortName(name)) continue;
+      const key = `${product.companyBase}|${name}`;
+      if (!companiesByKey.has(key)) companiesByKey.set(key, new Set());
+      companiesByKey.get(key).add(product.company);
+    }
+  }
+  return new Set([...companiesByKey]
+    .filter(([, companies]) => companies.size > 1)
+    .map(([key]) => key));
+}
+
+function matchesProduct(text, product, ambiguous) {
   return product.names.some((name) => {
     // Common short names such as "GO!" require the manufacturer's name.
-    if (name.replace(/\s/g, '').length < 4 && !/\d/.test(name)) {
-      return containsPhrase(text, `${product.company} ${name}`) || containsPhrase(text, `${product.companyBase} ${name}`);
+    if (isShortName(name)) {
+      if (ambiguous.has(`${product.companyBase}|${name}`)) {
+        return containsPhrase(text, `${product.company} ${name}`);
+      }
+      if (containsPhrase(text, `${product.company} ${name}`) || containsPhrase(text, `${product.companyBase} ${name}`)) return true;
+      // Distinctive three-letter models (e.g. GRX) can stand alone; two-letter names cannot.
+      return name.replace(/\s/g, '').length >= 3 && containsPhrase(text, name);
     }
     return containsPhrase(text, name);
   });
@@ -77,11 +104,13 @@ async function addProductReferences(pool, messages) {
   }
   if (!products.length) return messages;
 
+  const ambiguous = ambiguousShortNames(products);
+
   return messages.map((message, index) => {
     const candidate = candidates[index];
     if (!candidate.text) return message;
     const references = products
-      .filter((product) => matchesProduct(candidate.text, product))
+      .filter((product) => matchesProduct(candidate.text, product, ambiguous))
       .map((product) => product.reference);
     return references.length ? { ...message, products: references } : message;
   });

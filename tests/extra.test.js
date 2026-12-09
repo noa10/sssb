@@ -50,12 +50,12 @@ test('retrieval retries only unambiguous title typos and keeps model codes exact
         assert.match(sql, /status='published'/);
         return [[{ title: 'Zodiac Nautic' }, { title: 'Shadow equipment' }, { title: 'Shade equipment' }]];
       }
-      if (values.includes('[[:<:]]zodiac[[:>:]]')) return [[{ title: 'Zodiac Nautic', source_name: 'Catalogue', content: 'Approved product details.' }]];
+      if (values.includes('[[:<:]]zodiac')) return [[{ title: 'Zodiac Nautic', source_name: 'Catalogue', content: 'Approved product details.' }]];
       return [[]];
     }
   };
   assert.equal((await searchKnowledge(pool, 'zodic'))[0].title, 'Zodiac Nautic');
-  assert.ok(queries.some(({ values }) => values.includes('[[:<:]]zodiac[[:>:]]')));
+  assert.ok(queries.some(({ values }) => values.includes('[[:<:]]zodiac')));
   queries.length = 0;
   assert.deepEqual(await searchKnowledge(pool, 'shado'), []);
   assert.equal(queries.filter(({ sql }) => sql.includes('FROM knowledge_chunks')).length, 1);

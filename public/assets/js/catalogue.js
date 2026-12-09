@@ -73,8 +73,22 @@
     if (page === 'products' || page === 'home' || !page) return;
     var category = catalogue.categories.find(function (item) { return item.id === page; });
     if (!category) return;
-    document.querySelectorAll('.directory-heading .kicker').forEach(function (element) {
+    document.querySelectorAll('.directory-heading .kicker, .directory-hero-copy .kicker, [data-category-summary]').forEach(function (element) {
       element.textContent = plural(category.companyCount, 'company', 'companies') + ' · ' + plural(category.productCount, 'individual product', 'individual products');
+    });
+  }
+
+  function updateCataloguePageLinks(catalogue) {
+    document.querySelectorAll('.catalogue-page-link-grid a[href]').forEach(function (link) {
+      var category = categoryByPage(catalogue.categories, link.getAttribute('href'));
+      if (!category) return;
+      var spans = link.querySelectorAll(':scope > span');
+      if (!spans.length) return;
+      var label = spans[spans.length - 1];
+      var text = plural(category.productCount, 'individual product', 'individual products') + ' ';
+      var first = label.firstChild;
+      if (first && first.nodeType === 3) first.nodeValue = text;
+      else label.textContent = text;
     });
   }
 
@@ -208,20 +222,23 @@
     var index = section.querySelector('.company-product-index');
     if (index) {
       index.replaceChildren();
-      if (groups.length) {
-        groups.forEach(function (group, groupIndex) {
-          var link = node('a', '', group.name);
-          link.href = '#product-category-' + groupIndex;
-          index.append(link);
-        });
-        index.setAttribute('aria-label', company.name + ' product categories');
-      } else {
+      // List products directly unless the range is large; category links alone hide direct
+      // product anchors, and a single category would make the whole index one page-top link.
+      var listProducts = !groups.length || orderedProducts.length <= 12;
+      if (listProducts) {
         orderedProducts.forEach(function (product) {
           var link = node('a', '', product.name);
           link.href = '#' + product.key;
           index.append(link);
         });
         index.setAttribute('aria-label', company.name + ' products');
+      } else {
+        groups.forEach(function (group, groupIndex) {
+          var link = node('a', '', group.name);
+          link.href = '#product-category-' + groupIndex;
+          index.append(link);
+        });
+        index.setAttribute('aria-label', company.name + ' product categories');
       }
       index.hidden = !company.products.length;
     }
@@ -267,6 +284,7 @@
   function hydrate(catalogue) {
     if (!catalogue || !Array.isArray(catalogue.companies) || !Array.isArray(catalogue.categories) || !catalogue.totals) return;
     updateHeaderCounts(catalogue);
+    updateCataloguePageLinks(catalogue);
     updateStats(catalogue);
     updateCompanyNames(catalogue);
     updateCompanyCards(catalogue);

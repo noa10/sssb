@@ -776,7 +776,7 @@ test('Shark Marine seed products match the page and published catalogue renderin
     '/contact.html?company=shark-marine&product=e-tac#enquiry');
 });
 
-test('company pages index product categories instead of individual products', async (t) => {
+test('company pages index products directly for small ranges and categories for large ones', async (t) => {
   const seed = require('../public/assets/data/products.json');
   for (const [companyId, profile] of Object.entries(seed.company_profiles)) {
     const products = seed.companies[companyId].map((product) => ({
@@ -796,6 +796,8 @@ test('company pages index product categories instead of individual products', as
     const staticLinks = [...document.querySelectorAll('.company-product-index a')];
     assert.deepEqual(staticLinks.map((link) => link.textContent), profile.product_categories, companyId);
     assert.deepEqual(staticLinks.map((link) => link.getAttribute('href')), categoryHrefs, companyId);
+    // The static index stays hidden until hydration so its fallback anchors are never dead links.
+    assert.equal(document.querySelector('.company-product-index').hidden, true, companyId);
 
     dom.window.fetch = async () => response({
       companies: [{
@@ -808,10 +810,20 @@ test('company pages index product categories instead of individual products', as
     await waitFor(() => document.querySelectorAll('.product-category').length === profile.product_categories.length);
 
     const links = [...document.querySelectorAll('.company-product-index a')];
-    assert.deepEqual(links.map((link) => link.textContent), profile.product_categories, companyId);
-    assert.deepEqual(links.map((link) => link.getAttribute('href')), categoryHrefs, companyId);
-    assert.equal(document.querySelector('.company-product-index').getAttribute('aria-label'),
-      `${profile.name} product categories`, companyId);
+    const grouped = profile.product_categories.flatMap((name) => products.filter((product) => product.category === name));
+    const ordered = [...grouped, ...products.filter((product) => !grouped.includes(product))];
+    assert.equal(document.querySelector('.company-product-index').hidden, false, companyId);
+    if (products.length <= 12) {
+      assert.deepEqual(links.map((link) => link.textContent), ordered.map((product) => product.name), companyId);
+      assert.deepEqual(links.map((link) => link.getAttribute('href')), ordered.map((product) => `#${product.key}`), companyId);
+      assert.equal(document.querySelector('.company-product-index').getAttribute('aria-label'),
+        `${profile.name} products`, companyId);
+    } else {
+      assert.deepEqual(links.map((link) => link.textContent), profile.product_categories, companyId);
+      assert.deepEqual(links.map((link) => link.getAttribute('href')), categoryHrefs, companyId);
+      assert.equal(document.querySelector('.company-product-index').getAttribute('aria-label'),
+        `${profile.name} product categories`, companyId);
+    }
   }
 });
 
