@@ -1580,7 +1580,7 @@ body.menu-open .mobile-scrim {
 .about-media img {
   width: 100%;
   height: auto;
-  aspect-ratio: 780 / 657;
+  aspect-ratio: 780 / 620;
 }
 
 .media-caption {
@@ -5053,6 +5053,10 @@ body.menu-open .mobile-scrim {
     position: static;
     height: auto;
     aspect-ratio: 780 / 530;
+  }
+
+  body[data-page="policy"] .page-hero-media img {
+    object-position: 50% 10%;
   }
 
   .page-hero-media::after {

@@ -8,7 +8,7 @@
     },
     {
       "file": "about-company.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/02/about-pic-1.jpg"
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; three-panel composite; product references: products/fxc-mach-v.jpg, products/zodiac-pro55.webp and products/jfd-stealth-mr.jpg"
     },
     {
       "file": "about-team.jpg",
@@ -80,11 +80,15 @@
     },
     {
       "file": "contact-office.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/02/contact-pic1-pg.jpg"
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/zodiac-pro55.webp and products/jfd-stealth-mr.jpg"
+    },
+    {
+      "file": "policy-commitment.jpg",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product reference: products/fxc-mach-v.jpg"
     },
     {
       "file": "policy-operations.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/photo_2021-03-25-21.46.03.jpeg"
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product reference: products/jfd-stealth-mr.jpg"
     },
     {
       "file": "team-shuhaimi.jpg",

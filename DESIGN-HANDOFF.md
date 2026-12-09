@@ -119,6 +119,7 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 - `assets/img/credits.json`
 - `assets/img/favicon.png`
 - `assets/img/hero-mission.jpg`
+- `assets/img/policy-commitment.jpg`
 - `assets/img/policy-operations.jpg`
 - `assets/img/products/fxc-mc4.jpg`
 - `assets/img/products/fxc-model-12000.jpg`
