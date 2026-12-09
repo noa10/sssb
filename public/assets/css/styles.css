@@ -946,13 +946,13 @@ body.menu-open .mobile-scrim {
   height: 100%;
   object-fit: cover;
   object-position: center 46%;
-  filter: brightness(0.68) saturate(0.65) contrast(1.05);
+  filter: brightness(0.95) saturate(1) contrast(1.02);
 }
 
 .hero-overlay {
   background:
-    linear-gradient(90deg, rgba(5, 18, 23, 0.98) 0%, rgba(5, 18, 23, 0.92) 44%, rgba(5, 18, 23, 0.64) 100%),
-    linear-gradient(0deg, rgba(5, 18, 23, 0.9) 0%, transparent 58%);
+    linear-gradient(90deg, rgba(5, 18, 23, 0.95) 0%, rgba(5, 18, 23, 0.8) 44%, rgba(5, 18, 23, 0.38) 100%),
+    linear-gradient(0deg, rgba(5, 18, 23, 0.88) 0%, transparent 58%);
 }
 
 .hero-inner {
