@@ -1580,7 +1580,7 @@ body.menu-open .mobile-scrim {
 .about-media img {
   width: 100%;
   height: auto;
-  aspect-ratio: 780 / 620;
+  aspect-ratio: 1368 / 1824;
 }
 
 .media-caption {
@@ -2956,9 +2956,9 @@ body.menu-open .mobile-scrim {
 
 .policy-visual img {
   width: 100%;
-  max-width: 380px;
+  max-width: 100%;
   height: auto;
-  aspect-ratio: 338 / 410;
+  aspect-ratio: 16 / 9;
 }
 
 .policy-list {
@@ -5107,7 +5107,7 @@ body.menu-open .mobile-scrim {
 
   .policy-visual img {
     max-width: 100%;
-    aspect-ratio: 338 / 410;
+    aspect-ratio: 16 / 9;
   }
 
   .quality-note {

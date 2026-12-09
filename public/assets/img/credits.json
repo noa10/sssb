@@ -8,7 +8,7 @@
     },
     {
       "file": "about-company.jpg",
-      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; three-panel composite; product references: products/fxc-mach-v.jpg, products/zodiac-pro55.webp and products/jfd-stealth-mr.jpg"
+      "source": "Client-supplied three-panel composite (paratroopers, rigid inflatable boat, combat diver)"
     },
     {
       "file": "about-team.jpg",
@@ -80,11 +80,11 @@
     },
     {
       "file": "contact-office.jpg",
-      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/zodiac-pro55.webp and products/jfd-stealth-mr.jpg"
+      "source": "Client-supplied photograph of the SSSB equipment store"
     },
     {
       "file": "policy-commitment.jpg",
-      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product reference: products/fxc-mach-v.jpg"
+      "source": "Client-supplied photograph of a parachute rigger packing a ram-air canopy"
     },
     {
       "file": "policy-operations.jpg",
