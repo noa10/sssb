@@ -5,6 +5,8 @@ const { digest, token, cookies, cookieOptions, clearCookie, verifyPassword, COOK
 
 const COOKIE_CUSTOMER = 'sss_customer';
 const SESSION_MS = 30 * 86400 * 1000;
+const PASSWORD_RESET_MINUTES = 30;
+const PASSWORD_RESET_MESSAGE = 'If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.';
 const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 const TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const DUMMY_PASSWORD_HASH = '$argon2id$v=19$m=65536,t=3,p=4$tKy1M8C9yGdCVIHXxg28pw$PJzmbL5y+LDetyis0KnARZKqzNUpCeyYLulHI+6eHuM';
@@ -40,7 +42,7 @@ function validProfile(profile) {
     !!profile.company && profile.company.length <= 160;
 }
 
-function createCustomerService(pool) {
+function createCustomerService(pool, { mailer = null, appOrigin = 'http://localhost:3000' } = {}) {
   async function customer(req) {
     const value = cookies(req)[COOKIE_CUSTOMER];
     if (!TOKEN.test(value || '')) return null;
@@ -173,6 +175,99 @@ function createCustomerService(pool) {
       res.json({ authenticated: true, customer: publicCustomer(account), linked });
     }));
 
+    app.post('/api/customer/password/forgot', csrf, asyncRoute(async (req, res) => {
+      const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+      if (!EMAIL.test(email) || email.length > 254) {
+        return res.status(400).json({ error: 'Enter a valid email address.' });
+      }
+      await limit(`customer:password-forgot:ip:${req.ip}`, 8, 900);
+      await limit(`customer:password-forgot:email:${email}:${req.ip}`, 4, 900);
+
+      const [rows] = await pool.execute(
+        'SELECT id,email,disabled FROM customer_accounts WHERE email=? LIMIT 1', [email]
+      );
+      let reset = null;
+      if (rows.length && !rows[0].disabled) {
+        const secret = token();
+        const conn = await pool.getConnection();
+        try {
+          await conn.beginTransaction();
+          await conn.execute(
+            `INSERT INTO customer_password_resets (token_hash,customer_id,expires_at)
+             VALUES (?,?,DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ${PASSWORD_RESET_MINUTES} MINUTE))
+             ON DUPLICATE KEY UPDATE token_hash=VALUES(token_hash),customer_id=VALUES(customer_id),
+             created_at=CURRENT_TIMESTAMP(3),expires_at=VALUES(expires_at)`,
+            [digest(secret), rows[0].id]
+          );
+          await conn.commit();
+        } catch (error) {
+          await conn.rollback();
+          throw error;
+        } finally {
+          conn.release();
+        }
+        reset = {
+          to: rows[0].email,
+          resetUrl: `${appOrigin.replace(/\/+$/, '')}/reset-password.html#token=${secret}`,
+          expiresMinutes: PASSWORD_RESET_MINUTES
+        };
+      }
+      res.json({ ok: true, message: PASSWORD_RESET_MESSAGE });
+      if (reset && mailer && typeof mailer.sendPasswordReset === 'function') {
+        setImmediate(async () => {
+          try {
+            await mailer.sendPasswordReset(reset);
+          } catch (error) {
+            console.error('Password reset email failed:', error.code || error.name || 'error');
+          }
+        });
+      }
+    }));
+
+    app.post('/api/customer/password/reset', csrf, asyncRoute(async (req, res) => {
+      const secret = typeof req.body?.token === 'string' ? req.body.token : '';
+      const password = typeof req.body?.password === 'string' ? req.body.password : '';
+      const invalidToken = 'This reset link is invalid or has expired. Request a new one.';
+      if (!TOKEN.test(secret)) return res.status(400).json({ error: invalidToken });
+      if (password.length < 8 || password.length > 1024) {
+        return res.status(400).json({ error: 'Choose a password of at least 8 characters.' });
+      }
+      await limit(`customer:password-reset:ip:${req.ip}`, 10, 900);
+      await limit(`customer:password-reset:token:${digest(secret)}`, 5, 900);
+
+      const tokenHash = digest(secret);
+      const [available] = await pool.execute(
+        `SELECT 1 FROM customer_password_resets r JOIN customer_accounts a ON a.id=r.customer_id
+         WHERE r.token_hash=? AND r.expires_at>UTC_TIMESTAMP(3) AND a.disabled=0 LIMIT 1`, [tokenHash]
+      );
+      if (!available.length) return res.status(400).json({ error: invalidToken });
+
+      const hash = await argon2.hash(password, { type: argon2.argon2id });
+      const conn = await pool.getConnection();
+      try {
+        await conn.beginTransaction();
+        const [rows] = await conn.execute(
+          `SELECT r.customer_id FROM customer_password_resets r JOIN customer_accounts a ON a.id=r.customer_id
+           WHERE r.token_hash=? AND r.expires_at>UTC_TIMESTAMP(3) AND a.disabled=0 FOR UPDATE`, [tokenHash]
+        );
+        if (!rows.length) {
+          await conn.rollback();
+          return res.status(400).json({ error: invalidToken });
+        }
+        await conn.execute('UPDATE customer_accounts SET password_hash=? WHERE id=?', [hash, rows[0].customer_id]);
+        await conn.execute('DELETE FROM customer_password_resets WHERE customer_id=?', [rows[0].customer_id]);
+        await conn.execute('DELETE FROM customer_sessions WHERE customer_id=?', [rows[0].customer_id]);
+        await conn.commit();
+      } catch (error) {
+        await conn.rollback();
+        throw error;
+      } finally {
+        conn.release();
+      }
+      clearCookie(res, COOKIE_CUSTOMER);
+      res.json({ ok: true, message: 'Your password has been updated. Sign in with your new password.' });
+    }));
+
     app.post('/api/customer/profile', csrf, asyncRoute(async (req, res) => {
       const account = await customer(req);
       if (!account) return res.status(401).json({ error: 'Sign in to update your account.' });
@@ -212,4 +307,4 @@ function createCustomerService(pool) {
   return { customer, guest, activeForCustomer, conversation, publicCustomer, mount };
 }
 
-module.exports = { createCustomerService, customerProfile, validProfile, COOKIE_CUSTOMER, SESSION_MS };
+module.exports = { createCustomerService, customerProfile, validProfile, COOKIE_CUSTOMER, SESSION_MS, PASSWORD_RESET_MINUTES };

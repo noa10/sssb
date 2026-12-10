@@ -3739,11 +3739,12 @@ body.menu-open .mobile-scrim {
 .chat-account-form-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  align-items: center;
   gap: 0 12px;
 }
 
 .chat-account-switch,
+.chat-account-forgot,
 .chat-account-cancel,
 .chat-profile-cancel,
 .chat-guest-end {
@@ -3757,6 +3758,10 @@ body.menu-open .mobile-scrim {
   text-align: left;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.chat-account-cancel {
+  margin-left: auto;
 }
 
 .chat-account button:disabled,
@@ -5576,6 +5581,185 @@ body.menu-open .mobile-scrim {
 
   .footer-accreditation-brand img {
     width: 104px;
+  }
+}
+
+/* Password reset */
+.reset-shell {
+  padding: clamp(56px, 9vw, 112px) 0;
+  background:
+    linear-gradient(135deg, rgba(9, 26, 32, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(180deg, var(--paper) 0%, #edf1ec 100%);
+}
+
+.reset-card {
+  position: relative;
+  isolation: isolate;
+  max-width: 620px;
+  margin-inline: auto;
+  padding: clamp(30px, 5vw, 56px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 26px 64px rgba(9, 26, 32, 0.09);
+}
+
+.reset-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 58px;
+  height: 58px;
+  background: var(--signal);
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+
+.reset-card .eyebrow {
+  margin-bottom: 18px;
+  color: var(--signal-deep);
+}
+
+.reset-card h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.reset-lede {
+  max-width: 48ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+
+.reset-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.reset-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.reset-form input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #fbfcfa;
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.reset-form input:focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(231, 96, 45, 0.16);
+  outline: 0;
+}
+
+.reset-help {
+  margin: -2px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.reset-submit {
+  justify-self: start;
+  min-width: 200px;
+  margin-top: 4px;
+}
+
+.reset-notice {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 20px 22px;
+  border-left: 4px solid var(--signal);
+  background: #fbf4ef;
+  color: var(--body);
+}
+
+.reset-notice strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.reset-notice p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.reset-notice .btn {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.reset-notice--success {
+  border-left-color: #4f7c5f;
+  background: #f1f7f2;
+}
+
+.reset-status {
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--signal);
+  background: #f7f9f7;
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+.reset-status.is-error {
+  border-left-color: #b23a1b;
+  background: #fbf2ef;
+  color: #7c2a0c;
+}
+
+.reset-back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.reset-back a {
+  color: var(--signal-deep);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.reset-footer .footer-bottom {
+  border-top: 0;
+  padding-block: 22px;
+}
+
+@media (max-width: 560px) {
+  .reset-card {
+    padding: 30px 22px;
+  }
+
+  .reset-card::before {
+    width: 42px;
+    height: 42px;
+  }
+
+  .reset-submit {
+    width: 100%;
   }
 }
 

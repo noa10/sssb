@@ -49,7 +49,7 @@ Run the following commands from the repository root.
    node --env-file=.env scripts/migrate.js
    ```
 
-   This runs migrations 001 through 006 in order. The migration script does not record migration history or wrap the whole run in a transaction. For an existing database or a failed partial run, inspect the schema and [deployment guide](DEPLOYMENT.md) before applying migrations; do not blindly rerun them.
+   This runs migrations 001 through 008 in order. The migration script does not record migration history or wrap the whole run in a transaction. For an existing database or a failed partial run, inspect the schema and [deployment guide](DEPLOYMENT.md) before applying migrations; do not blindly rerun them.
 
 4. Create the first staff account in an interactive terminal:
 
@@ -123,7 +123,7 @@ The test suite uses Node's built-in test runner. Many database and provider inte
 
 [Plesk setup and operation](DEPLOYMENT.md) covers the application and document roots, private uploads, environment variables, migrations, staff setup and catalogue import. Configure an appropriate AI provider and HTTPS before relying on live AI responses.
 
-Chat messages expire 30 days after the conversation starts and are deleted on application startup and periodically thereafter. Enquiry contact information and quotation requests remain until their enquiry is deleted. Review the deployment guide for retention, backups and customer-account limitations.
+Chat messages expire 30 days after the conversation starts and are deleted on application startup and periodically thereafter. Expired password-reset tokens are purged on the same schedule. Enquiry contact information and quotation requests remain until their enquiry is deleted. Customer password-recovery emails require SMTP settings; review the deployment guide for retention, backups, SMTP setup and customer-account limitations.
 
 ## Project structure
 

@@ -7,8 +7,8 @@ const argon2 = require('argon2');
 const request = require('supertest');
 const { createApp } = require('../server/app');
 const { digest } = require('../server/security');
-const { SESSION_MS } = require('../server/customer');
-const { purgeExpiredMessages, RETENTION_DAYS } = require('../server/retention');
+const { SESSION_MS, PASSWORD_RESET_MINUTES } = require('../server/customer');
+const { purgeExpiredMessages, purgeExpiredPasswordResets, RETENTION_DAYS } = require('../server/retention');
 const DAY = 24 * 60 * 60 * 1000;
 const PASSWORD = 'A sufficiently long test password!';
 const PROFILE = { name: 'Alice Example', phone: '12345678', company: 'Example Sdn Bhd' };
@@ -25,14 +25,19 @@ function guestMetadata(row) {
 // Only these SQL operations are simulated. Unknown statements fail rather than
 // falling through to a real database. Transactions restore state on rollback.
 function fakeDatabase() {
-  const data = { accounts: [], sessions: [], staffSessions: [], conversations: [], links: [], messages: [], quotations: [], knowledge: [], catalogueProducts: [], knowledgeLinks: [] };
+  const data = { accounts: [], sessions: [], staffSessions: [], passwordResets: [], conversations: [], links: [], messages: [], quotations: [], knowledge: [], catalogueProducts: [], knowledgeLinks: [] };
   const accountLocks = [];
+  const rateKeys = [];
   let now = Date.parse('2026-04-01T12:00:00.000Z');
   const active = (conversation) => !conversation.visitor_closed_at && conversation.created_at > now - 30 * DAY;
 
   async function execute(sql, params = []) {
     const query = sql.replace(/\s+/g, ' ').trim();
-    if (query.startsWith('INSERT INTO rate_limits') || query.startsWith('UPDATE rate_limits')) return [{ affectedRows: 1 }];
+    if (query.startsWith('INSERT INTO rate_limits')) {
+      rateKeys.push(params[0]);
+      return [{ affectedRows: 1 }];
+    }
+    if (query.startsWith('UPDATE rate_limits')) return [{ affectedRows: 1 }];
     if (query.startsWith('SELECT hits, window_start')) return [[{ hits: 0, expired: 0 }]];
     if (query.startsWith('SELECT s.staff_id, u.email FROM staff_sessions')) {
       const staff = data.staffSessions.find((entry) => entry.token_hash === params[0] && entry.expires_at > now && entry.last_seen_at > now - 30 * 60 * 1000 && !entry.disabled);
@@ -57,6 +62,14 @@ function fakeDatabase() {
     if (query.startsWith('SELECT id,email,name,phone,company,password_hash,disabled FROM customer_accounts')) {
       return [data.accounts.filter((account) => account.email === params[0])];
     }
+    if (query === 'SELECT id,email,disabled FROM customer_accounts WHERE email=? LIMIT 1') {
+      return [data.accounts.filter((account) => account.email === params[0]).map(({ id, email, disabled }) => ({ id, email, disabled }))];
+    }
+    if (query === 'UPDATE customer_accounts SET password_hash=? WHERE id=?') {
+      const account = data.accounts.find((entry) => entry.id === params[1]);
+      if (account) account.password_hash = params[0];
+      return [{ affectedRows: Number(Boolean(account)) }];
+    }
     if (query.startsWith('UPDATE customer_accounts SET name=?,phone=?,company=? WHERE id=?')) {
       const account = data.accounts.find((entry) => entry.id === params[3]);
       if (account) Object.assign(account, { name: params[0], phone: params[1], company: params[2] });
@@ -79,8 +92,52 @@ function fakeDatabase() {
     }
     if (query.startsWith('DELETE FROM customer_sessions')) {
       const oldLength = data.sessions.length;
-      data.sessions = data.sessions.filter((session) => session.token_hash !== params[0]);
+      data.sessions = query.includes('WHERE customer_id=?')
+        ? data.sessions.filter((session) => session.customer_id !== params[0])
+        : data.sessions.filter((session) => session.token_hash !== params[0]);
       return [{ affectedRows: oldLength - data.sessions.length }];
+    }
+    if (query === 'DELETE FROM customer_password_resets WHERE expires_at<=UTC_TIMESTAMP(3)') {
+      const oldLength = data.passwordResets.length;
+      data.passwordResets = data.passwordResets.filter((reset) => reset.expires_at > now);
+      return [{ affectedRows: oldLength - data.passwordResets.length }];
+    }
+    if (query === 'DELETE FROM customer_password_resets WHERE customer_id=?') {
+      const oldLength = data.passwordResets.length;
+      data.passwordResets = data.passwordResets.filter((reset) => reset.customer_id !== params[0]);
+      return [{ affectedRows: oldLength - data.passwordResets.length }];
+    }
+    if (query.startsWith('INSERT INTO customer_password_resets')) {
+      assert.match(query, new RegExp(`DATE_ADD\\(UTC_TIMESTAMP\\(3\\), INTERVAL ${PASSWORD_RESET_MINUTES} MINUTE\\)`));
+      assert.match(query, /ON DUPLICATE KEY UPDATE/);
+      const existing = data.passwordResets.find((reset) => reset.customer_id === params[1] || reset.token_hash === params[0]);
+      if (existing) {
+        Object.assign(existing, {
+          token_hash: params[0],
+          customer_id: params[1],
+          created_at: now,
+          expires_at: now + PASSWORD_RESET_MINUTES * 60 * 1000
+        });
+      } else {
+        data.passwordResets.push({
+          token_hash: params[0],
+          customer_id: params[1],
+          created_at: now,
+          expires_at: now + PASSWORD_RESET_MINUTES * 60 * 1000
+        });
+      }
+      return [{ affectedRows: 1 }];
+    }
+    if (query.startsWith('SELECT 1 FROM customer_password_resets r JOIN customer_accounts a')) {
+      const available = data.passwordResets.some((reset) => reset.token_hash === params[0] && reset.expires_at > now &&
+        data.accounts.some((account) => account.id === reset.customer_id && !account.disabled));
+      return [available ? [{ 1: 1 }] : []];
+    }
+    if (query.startsWith('SELECT r.customer_id FROM customer_password_resets r JOIN customer_accounts a')) {
+      assert.match(query, /FOR UPDATE/);
+      const reset = data.passwordResets.find((entry) => entry.token_hash === params[0] && entry.expires_at > now &&
+        data.accounts.some((account) => account.id === entry.customer_id && !account.disabled));
+      return [reset ? [{ customer_id: reset.customer_id }] : []];
     }
     if (query.startsWith('SELECT u.id,u.email,u.name,u.phone,u.company FROM customer_sessions')) {
       assert.match(query, /s\.token_hash=\? AND s\.expires_at>UTC_TIMESTAMP\(3\) AND u\.disabled=0/);
@@ -229,6 +286,7 @@ function fakeDatabase() {
   return {
     data,
     accountLocks,
+    rateKeys,
     execute,
     get now() { return now; },
     set now(value) { now = value; },
@@ -259,10 +317,25 @@ function fakeDatabase() {
   };
 }
 
-function setup(provider = { async answer() { throw new Error('Provider must not be called by these tests'); } }) {
+function setup(provider = { async answer() { throw new Error('Provider must not be called by these tests'); } }, mailer = null) {
   const pool = fakeDatabase();
-  const app = createApp({ pool, provider, env: { NODE_ENV: 'test', APP_ORIGIN: 'http://localhost:3000' } });
+  const app = createApp({ pool, provider, mailer, env: { NODE_ENV: 'test', APP_ORIGIN: 'http://localhost:3000' } });
   return { pool, app };
+}
+
+function fakeMailer() {
+  const sent = [];
+  return {
+    sent,
+    async sendPasswordReset(message) {
+      sent.push(message);
+      return { delivered: true };
+    }
+  };
+}
+
+function afterImmediate() {
+  return new Promise((resolve) => setImmediate(resolve));
 }
 
 // A small cookie jar keeps each simulated browser independent and can replay a
@@ -340,6 +413,165 @@ test('registration enforces the eight-character password minimum', async () => {
   assert.equal(registered.status, 201);
   assert.equal(pool.data.accounts.length, 1);
   assert.equal(await argon2.verify(pool.data.accounts[0].password_hash, '12345678'), true);
+});
+
+test('password recovery is generic, single-use and invalidates existing sessions', async () => {
+  const mailer = fakeMailer();
+  const { pool, app } = setup(undefined, mailer);
+  const device = browser(app);
+  assert.equal((await register(device, { email: 'alice@example.com' })).status, 201);
+  const account = pool.data.accounts[0];
+  const oldToken = device.jar.get('sss_customer');
+  const genericMessage = 'If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.';
+
+  const unknown = await browser(app).post('/api/customer/password/forgot', { email: 'nobody@example.com' });
+  assert.equal(unknown.status, 200);
+  assert.deepEqual(unknown.body, { ok: true, message: genericMessage });
+  assert.equal(mailer.sent.length, 0);
+
+  const forgot = await browser(app).post('/api/customer/password/forgot', { email: ' ALICE@example.com ' });
+  await afterImmediate();
+  assert.equal(forgot.status, 200);
+  assert.deepEqual(forgot.body, { ok: true, message: genericMessage });
+  assert.equal(mailer.sent.length, 1);
+  assert.equal(mailer.sent[0].to, 'alice@example.com');
+  assert.equal(mailer.sent[0].expiresMinutes, PASSWORD_RESET_MINUTES);
+  const resetUrl = mailer.sent[0].resetUrl;
+  assert.match(resetUrl, /^http:\/\/localhost:3000\/reset-password\.html#token=/);
+  const secret = resetUrl.split('#token=')[1];
+  assert.match(secret, /^[A-Za-z0-9_-]{43}$/);
+  assert.equal(pool.data.passwordResets.length, 1);
+  assert.equal(pool.data.passwordResets[0].token_hash, digest(secret));
+  assert.equal(pool.data.passwordResets[0].customer_id, account.id);
+  assert.equal(pool.data.passwordResets[0].expires_at, pool.now + PASSWORD_RESET_MINUTES * 60 * 1000);
+  const scopedKey = `customer:password-forgot:email:alice@example.com:`;
+  assert.ok(pool.rateKeys.some((key) => key === digest(`${scopedKey}127.0.0.1`) ||
+    key === digest(`${scopedKey}::1`) || key === digest(`${scopedKey}::ffff:127.0.0.1`)));
+  assert.equal(pool.rateKeys.includes(digest('customer:password-forgot:email:alice@example.com')), false);
+
+  const resetter = browser(app);
+  assert.equal((await resetter.post('/api/customer/password/reset', { token: secret, password: 'short' })).status, 400);
+  const newPassword = 'A brand new secure password!';
+  assert.equal((await resetter.post('/api/customer/password/reset', { token: secret, password: newPassword })).status, 200);
+  assert.equal(pool.data.passwordResets.length, 0);
+  assert.equal(pool.data.sessions.length, 0);
+  assert.equal(await argon2.verify(account.password_hash, PASSWORD), false);
+  assert.equal(await argon2.verify(account.password_hash, newPassword), true);
+  assert.equal((await browser(app, { sss_customer: oldToken }).get('/api/customer/session')).body.authenticated, false);
+  assert.equal((await browser(app).post('/api/customer/login', { email: 'alice@example.com', password: PASSWORD })).status, 401);
+  assert.equal((await browser(app).post('/api/customer/login', { email: 'alice@example.com', password: newPassword })).status, 200);
+  assert.equal((await browser(app).post('/api/customer/password/reset', { token: secret, password: newPassword })).status, 400);
+});
+
+test('expired reset tokens and disabled accounts cannot change a password', async () => {
+  const mailer = fakeMailer();
+  const { pool, app } = setup(undefined, mailer);
+  assert.equal((await register(browser(app), { email: 'alice@example.com' })).status, 201);
+  const account = pool.data.accounts[0];
+
+  assert.equal((await browser(app).post('/api/customer/password/forgot', { email: 'alice@example.com' })).status, 200);
+  await afterImmediate();
+  const expiredSecret = mailer.sent[0].resetUrl.split('#token=')[1];
+  pool.data.passwordResets[0].expires_at = pool.now - 1;
+  assert.equal((await browser(app).post('/api/customer/password/reset', { token: expiredSecret, password: 'A different secure password!' })).status, 400);
+  assert.equal(await argon2.verify(account.password_hash, PASSWORD), true);
+
+  assert.equal((await browser(app).post('/api/customer/password/forgot', { email: 'alice@example.com' })).status, 200);
+  await afterImmediate();
+  assert.equal(mailer.sent.length, 2);
+  const disabledSecret = mailer.sent[1].resetUrl.split('#token=')[1];
+  account.disabled = 1;
+  assert.equal((await browser(app).post('/api/customer/password/reset', { token: disabledSecret, password: 'Another secure password!' })).status, 400);
+  assert.equal(await argon2.verify(account.password_hash, PASSWORD), true);
+  assert.equal((await browser(app).post('/api/customer/password/forgot', { email: 'alice@example.com' })).status, 200);
+  await afterImmediate();
+  assert.equal(mailer.sent.length, 2);
+});
+
+test('a new reset request replaces the previous reset link', async () => {
+  const mailer = fakeMailer();
+  const { pool, app } = setup(undefined, mailer);
+  assert.equal((await register(browser(app), { email: 'alice@example.com' })).status, 201);
+
+  assert.equal((await browser(app).post('/api/customer/password/forgot', { email: 'alice@example.com' })).status, 200);
+  await afterImmediate();
+  const first = mailer.sent[0].resetUrl.split('#token=')[1];
+  assert.equal((await browser(app).post('/api/customer/password/forgot', { email: 'alice@example.com' })).status, 200);
+  await afterImmediate();
+  const second = mailer.sent[1].resetUrl.split('#token=')[1];
+
+  assert.equal(pool.data.passwordResets.length, 1);
+  assert.equal(pool.data.passwordResets[0].token_hash, digest(second));
+  assert.equal((await browser(app).post('/api/customer/password/reset', {
+    token: first,
+    password: 'A replaced reset password!'
+  })).status, 400);
+  assert.equal((await browser(app).post('/api/customer/password/reset', {
+    token: second,
+    password: 'A replaced reset password!'
+  })).status, 200);
+});
+
+test('forgot-password responds before reset email delivery finishes', async () => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const sent = [];
+  const mailer = {
+    async sendPasswordReset(message) {
+      sent.push(message);
+      await gate;
+    }
+  };
+  const { pool, app } = setup(undefined, mailer);
+  assert.equal((await register(browser(app), { email: 'alice@example.com' })).status, 201);
+
+  let timer;
+  try {
+    const timeout = new Promise((resolve, reject) => {
+      timer = setTimeout(() => reject(new Error('forgot-password waited for SMTP')), 1000);
+    });
+    const response = await Promise.race([
+      browser(app).post('/api/customer/password/forgot', { email: 'alice@example.com' }),
+      timeout
+    ]);
+    clearTimeout(timer);
+    assert.equal(response.status, 200);
+    await afterImmediate();
+    assert.equal(sent.length, 1);
+    assert.equal(pool.data.passwordResets.length, 1);
+  } finally {
+    clearTimeout(timer);
+    release();
+  }
+});
+
+test('forgot-password keeps a generic response when reset email delivery fails', async () => {
+  const mailer = {
+    sent: [],
+    async sendPasswordReset(message) {
+      this.sent.push(message);
+      const error = new Error('SMTP unavailable');
+      error.code = 'ECONNECTION';
+      throw error;
+    }
+  };
+  const { pool, app } = setup(undefined, mailer);
+  assert.equal((await register(browser(app), { email: 'alice@example.com' })).status, 201);
+  const originalError = console.error;
+  console.error = () => {};
+  try {
+    const response = await browser(app).post('/api/customer/password/forgot', { email: 'alice@example.com' });
+    assert.equal(response.status, 200);
+    assert.deepEqual(response.body, {
+      ok: true,
+      message: 'If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.'
+    });
+    await afterImmediate();
+    assert.equal(mailer.sent.length, 1);
+    assert.equal(pool.data.passwordResets.length, 1);
+  } finally {
+    console.error = originalError;
+  }
 });
 
 test('legacy guest cookies expose only their own metadata and cannot authorize chat mutations', async () => {
@@ -903,4 +1135,15 @@ test('retention removes messages at the 30-day conversation boundary and keeps e
   assert.equal(detail.body.quotations[0].message, 'Please provide a quote.');
   assert.equal(detail.body.quotations[0].contact.name, 'Saved Contact');
   assert.equal(await purgeExpiredMessages(pool), 0);
+});
+
+test('retention removes expired password reset tokens', async () => {
+  const { pool } = setup();
+  pool.data.passwordResets.push(
+    { token_hash: 'a'.repeat(64), customer_id: 1, created_at: pool.now - DAY, expires_at: pool.now - 1 },
+    { token_hash: 'b'.repeat(64), customer_id: 2, created_at: pool.now, expires_at: pool.now + DAY }
+  );
+  assert.equal(await purgeExpiredPasswordResets(pool), 1);
+  assert.deepEqual(pool.data.passwordResets.map((reset) => reset.token_hash), ['b'.repeat(64)]);
+  assert.equal(await purgeExpiredPasswordResets(pool), 0);
 });
