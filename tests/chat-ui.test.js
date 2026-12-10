@@ -776,7 +776,7 @@ test('Shark Marine seed products match the page and published catalogue renderin
     '/contact.html?company=shark-marine&product=e-tac#enquiry');
 });
 
-test('company pages index products directly for small ranges and categories for large ones', async (t) => {
+test('company pages index categories when grouped and products when flat', async (t) => {
   const seed = require('../public/assets/data/products.json');
   for (const [companyId, profile] of Object.entries(seed.company_profiles)) {
     const products = seed.companies[companyId].map((product) => ({
@@ -791,38 +791,53 @@ test('company pages index products directly for small ranges and categories for 
     const dom = new JSDOM(html, { url: `https://example.test/${profile.url}`, runScripts: 'outside-only' });
     t.after(() => dom.window.close());
     const { document } = dom.window;
-    const categoryHrefs = profile.product_categories.map((_, index) => `#product-category-${index}`);
+    const categories = profile.product_categories || [];
+    const categoryHrefs = categories.map((_, index) => `#product-category-${index}`);
+    const hasCategories = categories.length > 0;
+    const expectedStaticNames = hasCategories
+      ? categories
+      : products.map((product) => product.name);
+    const expectedStaticHrefs = hasCategories
+      ? categoryHrefs
+      : products.map((product) => `#${product.key}`);
 
     const staticLinks = [...document.querySelectorAll('.company-product-index a')];
-    assert.deepEqual(staticLinks.map((link) => link.textContent), profile.product_categories, companyId);
-    assert.deepEqual(staticLinks.map((link) => link.getAttribute('href')), categoryHrefs, companyId);
+    assert.deepEqual(staticLinks.map((link) => link.textContent), expectedStaticNames, companyId);
+    assert.deepEqual(staticLinks.map((link) => link.getAttribute('href')), expectedStaticHrefs, companyId);
     // The static index stays hidden until hydration so its fallback anchors are never dead links.
     assert.equal(document.querySelector('.company-product-index').hidden, true, companyId);
 
     dom.window.fetch = async () => response({
       companies: [{
         key: companyId, name: profile.name, url: profile.url, productCount: products.length,
-        productCategories: profile.product_categories, products
+        productCategories: categories, products
       }],
       categories: [], totals: { categories: 0, companies: 1, products: products.length }
     });
     dom.window.eval(catalogueScript);
-    await waitFor(() => document.querySelectorAll('.product-category').length === profile.product_categories.length);
+    await waitFor(() => document.querySelector('.company-product-index').hidden === false
+      && document.querySelectorAll('.company-products-grid article').length === products.length);
 
-    const links = [...document.querySelectorAll('.company-product-index a')];
-    const grouped = profile.product_categories.flatMap((name) => products.filter((product) => product.category === name));
+    const nav = document.querySelector('.company-product-index');
+    const links = [...nav.querySelectorAll('.company-product-index-track a')];
+    const grouped = categories.flatMap((name) => products.filter((product) => product.category === name));
     const ordered = [...grouped, ...products.filter((product) => !grouped.includes(product))];
-    assert.equal(document.querySelector('.company-product-index').hidden, false, companyId);
-    if (products.length <= 12) {
-      assert.deepEqual(links.map((link) => link.textContent), ordered.map((product) => product.name), companyId);
-      assert.deepEqual(links.map((link) => link.getAttribute('href')), ordered.map((product) => `#${product.key}`), companyId);
-      assert.equal(document.querySelector('.company-product-index').getAttribute('aria-label'),
-        `${profile.name} products`, companyId);
-    } else {
-      assert.deepEqual(links.map((link) => link.textContent), profile.product_categories, companyId);
+    assert.equal(nav.hidden, false, companyId);
+    if (hasCategories) {
+      assert.deepEqual(links.map((link) => link.querySelector('.company-product-index-name').textContent),
+        categories, companyId);
       assert.deepEqual(links.map((link) => link.getAttribute('href')), categoryHrefs, companyId);
-      assert.equal(document.querySelector('.company-product-index').getAttribute('aria-label'),
-        `${profile.name} product categories`, companyId);
+      const menuLinks = [...nav.querySelectorAll('.company-product-index-menu-link')];
+      assert.deepEqual(menuLinks.map((link) => link.textContent), ordered.map((product) => product.name), companyId);
+      assert.deepEqual(menuLinks.map((link) => link.getAttribute('href')),
+        ordered.map((product) => `#${product.key}`), companyId);
+      assert.equal(nav.getAttribute('aria-label'), `${profile.name} product categories`, companyId);
+    } else {
+      assert.deepEqual(links.map((link) => link.querySelector('.company-product-index-name').textContent),
+        ordered.map((product) => product.name), companyId);
+      assert.deepEqual(links.map((link) => link.getAttribute('href')), ordered.map((product) => `#${product.key}`), companyId);
+      assert.equal(nav.querySelector('.company-product-index-jump'), null, companyId);
+      assert.equal(nav.getAttribute('aria-label'), `${profile.name} products`, companyId);
     }
   }
 });

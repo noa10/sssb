@@ -696,7 +696,6 @@
         "id": "tac1000",
         "name": "TAC1000",
         "type": "Military diver propulsion vehicle",
-        "category": "Military & Special",
         "image": "seacraft-tac1000.png",
         "summary": "A lightweight tow-behind DPV for military and special operations. The TAC1000 is designed for rapid deployment and can be supplied as a DPV on its own or as a set with the ENC3M navigation system and a dedicated aluminium transport box.",
         "specs": [
@@ -729,7 +728,6 @@
         "id": "tac2000",
         "name": "TAC2000",
         "type": "Long-range military diver propulsion vehicle",
-        "category": "Military & Special",
         "image": "seacraft-tac2000.png",
         "summary": "A high-endurance military DPV designed for demanding special operations. The TAC2000 combines more than 11 hours of runtime with a range of over 30 km and a depth rating exceeding 300 m.",
         "specs": [
@@ -762,7 +760,6 @@
         "id": "dpc",
         "name": "Diver Propulsion Craft",
         "type": "Surface and sub-surface diver transport craft",
-        "category": "Military & Special",
         "image": "seacraft-dpc.png",
         "summary": "A lightweight, long-range diver propulsion craft for surface and submerged transport. The DPC can carry up to six combat divers, tow cargo pods and operate as a small surface craft or as a fully submerged SDV.",
         "specs": [
@@ -796,7 +793,6 @@
         "id": "enc3-mil",
         "name": "ENC3-MIL",
         "type": "Military underwater navigation system",
-        "category": "Military & Special",
         "image": "seacraft-enc3m.png",
         "photo": true,
         "summary": "A compact military navigation system for route planning, dead-reckoning navigation and GPS-assisted position correction. It can be mounted on a DPV, used as a standalone console or operated handheld during the final approach.",
@@ -1701,7 +1697,6 @@
         "id": "tandem",
         "name": "Tandem Parachute System",
         "type": "Sport tandem parachute system",
-        "category": "Sport Parachute Systems",
         "image": "ballenger-tandem.jpg",
         "photo": true,
         "summary": "A sport tandem parachute package built around integrated main and reserve canopies and a harness/container system. Ballenger supplies the system through its partnership with Parachute Laboratories.",
@@ -1734,7 +1729,6 @@
         "id": "student",
         "name": "Student Parachute System",
         "type": "Sport student parachute system",
-        "category": "Sport Parachute Systems",
         "image": "ballenger-student.png",
         "photo": true,
         "summary": "A student parachute system for supervised skydiving progression, combining compatible main and reserve canopies with a harness/container arrangement.",
@@ -1767,7 +1761,6 @@
         "id": "accuracy",
         "name": "Accuracy Parachute System",
         "type": "Sport accuracy parachute system",
-        "category": "Sport Parachute Systems",
         "image": "ballenger-canopy.png",
         "photo": true,
         "summary": "A sport parachute system configured for accuracy landing, with compatible main and reserve canopies and harness/container equipment.",
@@ -1800,7 +1793,6 @@
         "id": "rw",
         "name": "RW Parachute System",
         "type": "Relative work sport parachute system",
-        "category": "Sport Parachute Systems",
         "image": "ballenger-rw.jpg",
         "photo": true,
         "summary": "A relative work parachute system for formation skydiving, bringing main, reserve and harness/container components together as an integrated package.",
@@ -1833,7 +1825,6 @@
         "id": "cfs",
         "name": "CFS Parachute System",
         "type": "Canopy formation sport parachute system",
-        "category": "Sport Parachute Systems",
         "image": "ballenger-canopy.png",
         "photo": true,
         "summary": "A canopy formation skydiving parachute system for coordinated canopy work, with matched main and reserve equipment and harness/container compatibility.",
@@ -3327,10 +3318,7 @@
       "url": "seacraft-military.html",
       "logo": "seacraft-military-logo.jpg",
       "summary": "Military and special-purpose diver propulsion, craft and navigation systems.",
-      "category": "diving",
-      "product_categories": [
-        "Military & Special"
-      ]
+      "category": "diving"
     },
     "shark-marine": {
       "name": "Shark Marine (Military)",
@@ -3361,10 +3349,7 @@
       "url": "ballenger-international.html",
       "logo": "ballenger-international-logo.png",
       "summary": "Sport parachute systems and integrated personnel parachute equipment.",
-      "category": "parachute",
-      "product_categories": [
-        "Sport Parachute Systems"
-      ]
+      "category": "parachute"
     },
     "zodiac-nautic": {
       "name": "Zodiac Nautic (IB & RHIB)",

@@ -116,8 +116,12 @@ test('catalogue conversion preserves product details and source attribution', ()
 
 test('every catalogue product is assigned to a company category', () => {
   for (const [companyId, products] of Object.entries(catalogue.companies)) {
-    const categories = catalogue.company_profiles[companyId].product_categories;
-    assert.ok(categories.length > 0, `${companyId} has no product categories`);
+    const categories = catalogue.company_profiles[companyId].product_categories || [];
+    if (!categories.length) {
+      assert.ok(products.every((product) => !product.category),
+        `${companyId} has products with categories but no product_categories list`);
+      continue;
+    }
     for (const product of products) {
       assert.ok(categories.includes(product.category), `${companyId}/${product.id} has no valid category`);
     }
