@@ -241,44 +241,161 @@
     });
   }
 
+  var revealObserver = null;
+  var revealObserved = new WeakSet();
+
   function initReveal() {
-    var elements = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    var autoRevealSelectors = [
+      ".section-head",
+      ".section-head-row",
+      ".company-section-heading",
+      ".catalogue-group-heading",
+      ".product-category-heading",
+      ".directory-heading",
+      ".catalogue-stat-grid",
+      ".catalogue-category-index",
+      ".company-product-index",
+      ".quote-shell",
+      ".manifesto",
+      ".cta-copy",
+      ".cta-contact",
+      ".policy-visual",
+      ".quality-note",
+      ".about-media",
+      ".about-copy",
+      ".anniversary-badge",
+      ".anniversary-copy",
+      ".nato-accreditation-copy",
+      ".nato-certificate",
+      ".cap-card",
+      ".feature-card",
+      ".company-card",
+      ".product-detail-card",
+      ".stat",
+      ".process-step",
+      ".support-item",
+      ".timeline-item",
+      ".value-item",
+      ".fact",
+      ".related-link",
+      ".partner-list li",
+      ".catalogue-brand-strip a",
+      ".catalogue-page-link-grid a"
+    ];
 
-    document.querySelectorAll("[data-stagger]").forEach(function (group) {
-      Array.prototype.slice.call(group.children).forEach(function (child, index) {
-        child.classList.add("reveal");
-        child.style.setProperty("--reveal-delay", Math.min(index, 5) * 45 + "ms");
-        elements.push(child);
-      });
-    });
+    var directionalReveals = [
+      [".page-hero-copy, .directory-hero-copy, .company-hero-grid > :first-child", "reveal--left"],
+      [".company-logo-panel", "reveal--scale"],
+      [".about-media, .anniversary-badge, .policy-visual, .nato-certificate", "reveal--left"],
+      [".about-copy, .anniversary-copy, .nato-accreditation-copy, .policy-grid > .reveal:last-child", "reveal--right"]
+    ];
 
-    if (!elements.length) return;
-
-    var unique = elements.filter(function (element, index) {
-      return elements.indexOf(element) === index;
-    });
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      unique.forEach(function (element) {
-        element.classList.add("is-visible");
-      });
-      return;
+    if (!revealObserver && !reduceMotion && "IntersectionObserver" in window) {
+      revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      );
+      // Arm the hidden reveal state only after the observer exists, so a failure
+      // earlier in this script can never leave .reveal content invisible.
+      document.documentElement.classList.add("reveal-armed");
     }
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
-    );
+    function addTarget(element, variant) {
+      if (!element || revealObserved.has(element)) return;
 
-    unique.forEach(function (element) {
-      observer.observe(element);
-    });
+      if (variant) element.classList.add(variant);
+      element.classList.add("reveal");
+
+      if (!element.style.getPropertyValue("--reveal-delay")) {
+        var parent = element.parentElement;
+        var index = parent ? Array.prototype.indexOf.call(parent.children, element) : 0;
+        if (index > 0) {
+          element.style.setProperty("--reveal-delay", Math.min(index, 6) * 55 + "ms");
+        }
+      }
+
+      revealObserved.add(element);
+
+      if (reduceMotion || !revealObserver) {
+        element.classList.add("is-visible");
+        return;
+      }
+
+      revealObserver.observe(element);
+    }
+
+    function refresh() {
+      document.querySelectorAll("[data-stagger]").forEach(function (group) {
+        Array.prototype.slice.call(group.children).forEach(function (child) {
+          addTarget(child);
+        });
+      });
+
+      directionalReveals.forEach(function (pair) {
+        document.querySelectorAll(pair[0]).forEach(function (element) {
+          addTarget(element, pair[1]);
+        });
+      });
+
+      autoRevealSelectors.forEach(function (selector) {
+        document.querySelectorAll(selector).forEach(function (element) {
+          addTarget(element);
+        });
+      });
+
+      document.querySelectorAll(".reveal").forEach(function (element) {
+        addTarget(element);
+      });
+    }
+
+    refresh();
+
+    document.addEventListener("sssb:catalogue", refresh);
+  }
+
+  function initScrollMotion() {
+    var header = document.querySelector(".site-header");
+    var ticking = false;
+
+    function revealSkipped() {
+      if (reduceMotion || !revealObserver) return;
+
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (element) {
+        if (element.getBoundingClientRect().bottom >= 0) return;
+        element.classList.add("is-visible");
+        revealObserver.unobserve(element);
+      });
+    }
+
+    function update() {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+      revealSkipped();
+
+      if (header) {
+        header.classList.toggle("is-scrolled", scrollTop > 12);
+        header.style.setProperty("--scroll-progress", progress.toFixed(4));
+      }
+      ticking = false;
+    }
+
+    function requestUpdate() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    update();
   }
 
   function initQuoteCarousel() {
@@ -431,7 +548,7 @@
       '        <p class="chat-help-lede">For a quotation, open a chat and select Request a quotation. For other help, contact our team.</p>',
       '        <div class="chat-help-links">',
       '          <a class="chat-help-link chat-email" href="mailto:info@semenanjungselatan.com">info@semenanjungselatan.com</a>',
-      '          <a class="chat-help-link chat-phone" href="tel:+6072352330">+60 7-235 2330</a>',
+      '          <a class="chat-help-link chat-phone" href="tel:+6072352330"><span class="contact-person">Siti Farina</span><span>+60 7-235 2330</span></a>',
       '          <a class="chat-help-link chat-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp <span class="chat-external">(opens a new tab)</span></a>',
       '          <a class="chat-help-link" href="contact.html">Contact page</a>',
       '        </div>',
@@ -619,45 +736,102 @@
     var quotationCatalogueLoading = false;
     var quotationCatalogueSequence = 0;
 
+    // Static fallback generated from public/assets/data/products.json: company and product
+    // enquiry names used before /api/catalogue responds. Replaced wholesale on sssb:catalogue.
     var catalogue = {
-      "jfd": "JFD products",
-      "jfd/shadow": "JFD Shadow",
-      "jfd/enforcer": "JFD Enforcer",
-      "jfd/stealth-multi-role": "JFD Stealth Multi-Role",
-      "jfd/stealth-sc": "JFD Stealth SC",
-      "jfd/tc650-transport-chamber": "JFD TC650 Transport Chamber",
-      "jfd/tc1000-transport-chamber": "JFD TC1000 Transport Chamber",
-      "jfd/tc1150-transport-chamber": "JFD TC1150 Transport Chamber",
-      "seacraft": "Seacraft products",
-      "seacraft/future-1000": "Seacraft FUTURE 1000",
-      "seacraft/ghost-2000": "Seacraft GHOST 2000",
-      "seacraft/go": "Seacraft GO!",
-      "seacraft/enc3-pro": "Seacraft ENC3-PRO",
-      "shark-marine": "Shark Marine products",
-      "shark-marine/e-tac": "Shark Marine E-TAC",
-      "shark-marine/navigator": "Shark Marine Navigator",
-      "shark-marine/dive-tablet-ii": "Shark Marine Dive Tablet II",
-      "shark-marine/navcam": "Shark Marine NavCam",
-      "shark-marine/doppler-navigation-system": "Shark Marine Doppler Navigation System (DNS)",
-      "shark-marine/floating-gps": "Shark Marine Floating GPS",
-      "shark-marine/underwater-head-mounted-display": "Shark Marine Underwater Head-Mounted Display (UHMD)",
-      "shark-marine/sub-net": "Shark Marine Sub-NET",
-      "shark-marine/divelog": "Shark Marine DiveLog",
-      "fxc": "FXC products",
-      "fxc/mc4": "FXC MC-4",
-      "fxc/t10d": "FXC T-10D (Modified)",
-      "fxc/model-12000": "FXC Model 12000",
-      "fxc/model-2101": "FXC Model 2101",
-      "zodiac-nautic": "Zodiac Nautic products",
-      "zodiac-nautic/open-55": "Zodiac Nautic OPEN 5.5",
-      "zodiac-nautic/open-65": "Zodiac Nautic OPEN 6.5",
-      "zodiac-nautic/pro-55": "Zodiac Nautic PRO 5.5",
-      "zodiac-nautic/medline-68": "Zodiac Nautic MEDLINE 6.8",
-      "safe-at-sea": "Safe at Sea products",
-      "safe-at-sea/rescuerunner": "Safe at Sea RescueRunner",
-      "safe-at-sea/guardrunner": "Safe at Sea GuardRunner",
-      "safe-at-sea/saferunner": "Safe at Sea SafeRunner",
-      "safe-at-sea/elecorunner": "Safe at Sea ElEcoRunner"
+      "jfd": "JFD (Military) products",
+      "jfd/enforcer": "JFD (Military) Enforcer",
+      "jfd/shadow": "JFD (Military) Shadow",
+      "jfd/excursion": "JFD (Military) Excursion",
+      "jfd/shadow-back-mount": "JFD (Military) Shadow Back Mount",
+      "jfd/stealth-sc": "JFD (Military) Stealth SC",
+      "jfd/xbs": "JFD (Military) External Breathing System (XBS)",
+      "jfd/stealth-multi-role": "JFD (Military) Stealth Multi-Role",
+      "jfd/tc650-transport-chamber": "JFD (Military) TC650 Transport Chamber",
+      "jfd/tc1000-transport-chamber": "JFD (Military) TC1000 Transport Chamber",
+      "jfd/tc1150-transport-chamber": "JFD (Military) TC1150 Transport Chamber",
+      "jfd/agile-4th-generation-srv": "JFD (Military) Agile 4th Generation Submarine Rescue System",
+      "jfd/carrier-seal": "JFD (Military) Carrier Seal",
+      "seacraft": "Seacraft (Recreational) products",
+      "seacraft/future-1000": "Seacraft (Recreational) FUTURE 1000",
+      "seacraft/ghost-2000": "Seacraft (Recreational) GHOST 2000",
+      "seacraft/go": "Seacraft (Recreational) GO!",
+      "seacraft/enc3-pro": "Seacraft (Recreational) ENC3-PRO",
+      "seacraft/enc3": "Seacraft (Recreational) ENC3",
+      "seacraft/surveyor": "Seacraft (Recreational) The Surveyor",
+      "seacraft-military": "Seacraft (Military) products",
+      "seacraft-military/tac1000": "Seacraft (Military) TAC1000",
+      "seacraft-military/tac2000": "Seacraft (Military) TAC2000",
+      "seacraft-military/dpc": "Seacraft (Military) Diver Propulsion Craft",
+      "seacraft-military/enc3-mil": "Seacraft (Military) ENC3-MIL",
+      "shark-marine": "Shark Marine (Military) products",
+      "shark-marine/e-tac": "Shark Marine (Military) E-TAC",
+      "shark-marine/navigator": "Shark Marine (Military) Navigator",
+      "shark-marine/dive-tablet-ii": "Shark Marine (Military) Dive Tablet II",
+      "shark-marine/navcam": "Shark Marine (Military) NavCam",
+      "shark-marine/doppler-navigation-system": "Shark Marine (Military) Doppler Navigation System (DNS)",
+      "shark-marine/floating-gps": "Shark Marine (Military) Floating GPS",
+      "shark-marine/underwater-head-mounted-display": "Shark Marine (Military) Underwater Head-Mounted Display (UHMD)",
+      "shark-marine/sub-net": "Shark Marine (Military) Sub-NET",
+      "shark-marine/divelog": "Shark Marine (Military) DiveLog",
+      "shark-marine/mako-dds": "Shark Marine (Military) MAKO DDS",
+      "shark-marine/hammerhead": "Shark Marine (Military) Hammerhead",
+      "fxc": "FXC (Military) products",
+      "fxc/mc4": "FXC (Military) MC-4",
+      "fxc/t10d": "FXC (Military) T-10D (Modified)",
+      "fxc/model-12000": "FXC (Military) Model 12000",
+      "fxc/model-2101": "FXC (Military) Model 2101",
+      "fxc/aces-ii-environmental-sensor": "FXC (Military) ACES II Environmental Sensor",
+      "fxc/cargo-release-2-5k": "FXC (Military) 2.5K Cargo Release",
+      "fxc/cargo-release-5k": "FXC (Military) 5K Cargo Release",
+      "fxc/cargo-release-146": "FXC (Military) 146 Cargo Release",
+      "fxc/extraction-parachute-jettison-system": "FXC (Military) Extraction Parachute Jettison System",
+      "fxc/dm-500": "FXC (Military) DM-500",
+      "fxc/model-2400": "FXC (Military) Model 2400",
+      "fxc/mach-v": "FXC (Military) MACH V",
+      "fxc/ba-22": "FXC (Military) BA-22",
+      "ballenger-international": "Ballenger International (Sports) products",
+      "ballenger-international/tandem": "Ballenger International (Sports) Tandem Parachute System",
+      "ballenger-international/student": "Ballenger International (Sports) Student Parachute System",
+      "ballenger-international/accuracy": "Ballenger International (Sports) Accuracy Parachute System",
+      "ballenger-international/rw": "Ballenger International (Sports) RW Parachute System",
+      "ballenger-international/cfs": "Ballenger International (Sports) CFS Parachute System",
+      "zodiac-nautic": "Zodiac Nautic (IB & RHIB) products",
+      "zodiac-nautic/open-55": "Zodiac Nautic (IB & RHIB) OPEN 5.5",
+      "zodiac-nautic/open-65": "Zodiac Nautic (IB & RHIB) OPEN 6.5",
+      "zodiac-nautic/pro-55": "Zodiac Nautic (IB & RHIB) PRO 5.5",
+      "zodiac-nautic/medline-68": "Zodiac Nautic (IB & RHIB) MEDLINE 6.8",
+      "zodiac-nautic/x10cc": "Zodiac Nautic (IB & RHIB) X10CC",
+      "zodiac-nautic/yachtline-4-0": "Zodiac Nautic (IB & RHIB) YACHTLINE 4.0",
+      "zodiac-nautic/cadet-rib-alu": "Zodiac Nautic (IB & RHIB) CADET RIB ALU",
+      "zodiac-nautic/x9cc": "Zodiac Nautic (IB & RHIB) X9CC",
+      "zodiac-nautic/medline-58": "Zodiac Nautic (IB & RHIB) MEDLINE 5.8",
+      "zodiac-nautic/medline-75": "Zodiac Nautic (IB & RHIB) MEDLINE 7.5",
+      "zodiac-nautic/medline-9": "Zodiac Nautic (IB & RHIB) MEDLINE 9",
+      "zodiac-nautic/open-42": "Zodiac Nautic (IB & RHIB) OPEN 4.2",
+      "zodiac-nautic/open-48": "Zodiac Nautic (IB & RHIB) OPEN 4.8",
+      "zodiac-nautic/pro-65": "Zodiac Nautic (IB & RHIB) PRO 6.5",
+      "zodiac-nautic/pro-7": "Zodiac Nautic (IB & RHIB) PRO 7",
+      "zodiac-nautic/pro-classic-750": "Zodiac Nautic (IB & RHIB) PRO Classic 750",
+      "zodiac-nautic/pro-850": "Zodiac Nautic (IB & RHIB) PRO 850",
+      "zodiac-nautic/yachtline-360": "Zodiac Nautic (IB & RHIB) YACHTLINE 360",
+      "zodiac-nautic/yachtline-400": "Zodiac Nautic (IB & RHIB) YACHTLINE 400",
+      "zodiac-nautic/yachtline-440": "Zodiac Nautic (IB & RHIB) YACHTLINE 440",
+      "zodiac-nautic/yachtline-490": "Zodiac Nautic (IB & RHIB) YACHTLINE 490",
+      "zodiac-nautic/cadet-aero": "Zodiac Nautic (IB & RHIB) CADET AERO",
+      "zodiac-nautic/cadet-alu": "Zodiac Nautic (IB & RHIB) CADET ALU",
+      "zodiac-nautic/nomad-rib-alu": "Zodiac Nautic (IB & RHIB) NOMAD RIB ALU",
+      "safe-at-sea": "Safe at Sea (TIC & TWC) products",
+      "safe-at-sea/rescuerunner": "Safe at Sea (TIC & TWC) RescueRunner",
+      "safe-at-sea/guardrunner": "Safe at Sea (TIC & TWC) GuardRunner",
+      "safe-at-sea/saferunner": "Safe at Sea (TIC & TWC) SafeRunner",
+      "safe-at-sea/elecorunner": "Safe at Sea (TIC & TWC) ElEcoRunner",
+      "safe-at-sea/grx": "Safe at Sea (TIC & TWC) GRX",
+      "safe-at-sea/searanger": "Safe at Sea (TIC & TWC) SeaRanger",
+      "safe-at-sea/rescuerunner-cradle": "Safe at Sea (TIC & TWC) RescueRunner Cradle",
+      "safe-at-sea/stern-rescuerunner-cradle": "Safe at Sea (TIC & TWC) Stern RescueRunner Cradle",
+      "safe-at-sea/rescuerunner-trailer": "Safe at Sea (TIC & TWC) Standard RescueRunner Trailer",
+      "safe-at-sea/quad-trailer": "Safe at Sea (TIC & TWC) Quad/ATV Trailer",
     };
 
     document.addEventListener("sssb:catalogue", function (event) {
@@ -2574,6 +2748,7 @@
   initDropdown();
   initMobileMenu();
   initReveal();
+  initScrollMotion();
   initQuoteCarousel();
   initChat();
 

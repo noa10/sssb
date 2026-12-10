@@ -589,14 +589,14 @@ test('quotation journey snapshots account details and safely handles simultaneou
   pool.data.knowledge.push({ id: '1', status: 'published' });
   pool.data.catalogueProducts.push({ id: '1', company_id: 'jfd', slug: 'shadow', name: 'Shadow', status: 'published', knowledge_id: '1' });
   const payload = {
-    conversationId, requestId: crypto.randomUUID(), companyId: 'jfd', productKey: 'shadow', productName: ' JFD Shadow ',
+    conversationId, requestId: crypto.randomUUID(), companyId: 'jfd', productKey: 'shadow', productName: ' JFD (Military) Shadow ',
     quantity: 2, requiredBy: '2028-02-29', deliveryLocation: ' Johor ', procurementRoute: 'government',
     message: ' Please quote ', enquiryType: 'defence-diving', country: { stale: true },
     contact: { name: 'Injected', email: 'attacker@example.com' }
   };
   const results = await Promise.all([
     mutate(customer, 'post', '/api/chat/quotation', payload),
-    mutate(customer, 'post', '/api/chat/quotation', { ...payload, requestId: payload.requestId.toUpperCase(), productName: 'JFD Shadow', message: 'Please quote' })
+    mutate(customer, 'post', '/api/chat/quotation', { ...payload, requestId: payload.requestId.toUpperCase(), productName: 'JFD (Military) Shadow', message: 'Please quote' })
   ]);
   assert.deepEqual(results.map((response) => response.status).sort(), [200, 201]);
   const created = results.find((response) => response.status === 201).body.quotation;
@@ -604,7 +604,7 @@ test('quotation journey snapshots account details and safely handles simultaneou
   assert.equal(duplicate.duplicate, true);
   assert.deepEqual(duplicate.quotation, created);
   assert.equal(created.productUrl, '/jfd.html#shadow');
-  assert.equal(created.productName, 'JFD Shadow');
+  assert.equal(created.productName, 'JFD (Military) Shadow');
   assert.equal(created.requiredBy, '2028-02-29');
   assert.equal(created.enquiryTypeLabel, 'Defence diving');
   assert.equal(created.country, '');
@@ -656,7 +656,7 @@ test('quotation requests use current published products and retain saved retries
   const started = await mutate(customer, 'post', '/api/chat/start', { consent: true });
   const product = { id: '1', company_id: 'jfd', slug: 'shadow', name: 'Shadow', status: 'published', knowledge_id: '1' };
   const knowledge = { id: '1', status: 'published' };
-  const payload = { conversationId: started.body.conversation.id, requestId: crypto.randomUUID(), companyId: 'jfd', productKey: 'shadow', productName: 'JFD Shadow', enquiryType: 'defence-diving', message: 'Please quote' };
+  const payload = { conversationId: started.body.conversation.id, requestId: crypto.randomUUID(), companyId: 'jfd', productKey: 'shadow', productName: 'JFD (Military) Shadow', enquiryType: 'defence-diving', message: 'Please quote' };
   pool.data.catalogueProducts = [{ ...product }];
   pool.data.knowledge = [{ ...knowledge }];
   const saved = await mutate(customer, 'post', '/api/chat/quotation', payload);
@@ -690,12 +690,12 @@ test('quotation requests use current published products and retain saved retries
 
   pool.data.catalogueProducts = [{ ...product, name: 'Shadow New' }];
   pool.data.knowledge = [{ ...knowledge }];
-  const renamed = await mutate(customer, 'post', '/api/chat/quotation', { ...payload, requestId: crypto.randomUUID(), productName: 'JFD Shadow New' });
+  const renamed = await mutate(customer, 'post', '/api/chat/quotation', { ...payload, requestId: crypto.randomUUID(), productName: 'JFD (Military) Shadow New' });
   assert.equal(renamed.status, 201);
   pool.data.failCatalogueRead = true;
   assert.equal((await mutate(customer, 'post', '/api/chat/quotation', payload)).status, 200);
   assert.equal((await mutate(customer, 'post', '/api/chat/quotation', { ...payload, quantity: 2 })).status, 409);
-  assert.equal((await mutate(customer, 'post', '/api/chat/quotation', { ...payload, requestId: crypto.randomUUID(), productKey: null, productName: 'JFD products' })).status, 201);
+  assert.equal((await mutate(customer, 'post', '/api/chat/quotation', { ...payload, requestId: crypto.randomUUID(), productKey: null, productName: 'JFD (Military) products' })).status, 201);
   assert.equal((await mutate(customer, 'post', '/api/chat/quotation', { conversationId: payload.conversationId, requestId: crypto.randomUUID(), productName: 'Other equipment' })).status, 201);
 });
 

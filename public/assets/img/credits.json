@@ -7,8 +7,16 @@
       "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/hero-sssb-web-profile_3.jpg"
     },
     {
+      "file": "hero-mission-2026.jpg",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/zodiac-pro55.webp, products/jfd-stealth-mr.jpg and products/fxc-mach-v.jpg"
+    },
+    {
+      "file": "hero-beach-insertion.jpg",
+      "source": "Client-supplied image"
+    },
+    {
       "file": "about-company.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/02/about-pic-1.jpg"
+      "source": "Client-supplied three-panel composite (paratroopers, rigid inflatable boat, combat diver)"
     },
     {
       "file": "about-team.jpg",
@@ -16,15 +24,15 @@
     },
     {
       "file": "card-parachute.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/02/home-pic-prod-8.jpg"
+      "source": "Provided by Semenanjung Selatan Sdn Bhd"
     },
     {
       "file": "card-diving.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/02/home-pic-prod-6.jpg"
+      "source": "Provided by Semenanjung Selatan Sdn Bhd"
     },
     {
       "file": "card-boats.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/02/home-pic-prod-7.jpg"
+      "source": "Provided by Semenanjung Selatan Sdn Bhd"
     },
     {
       "file": "card-trading.jpg",
@@ -80,11 +88,15 @@
     },
     {
       "file": "contact-office.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/02/contact-pic1-pg.jpg"
+      "source": "Client-supplied photograph of the SSSB equipment store"
+    },
+    {
+      "file": "policy-commitment.jpg",
+      "source": "Client-supplied photograph of a parachute rigger spreading a ram-air canopy along a long packing table in a hangar"
     },
     {
       "file": "policy-operations.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/photo_2021-03-25-21.46.03.jpeg"
+      "source": "Client-supplied photograph of two combat divers checking a rebreather harness at first light; right diver's hose reworked with openai/gpt-image-2-6-sunburst-edit via MartLLM"
     },
     {
       "file": "team-shuhaimi.jpg",
@@ -129,6 +141,10 @@
     {
       "file": "companies/seacraft-logo.png",
       "source": "https://www.semenanjungselatan.com/wp-content/uploads/2024/02/seacraft-logo-300x90.png"
+    },
+    {
+      "file": "companies/seacraft-military-logo.jpg",
+      "source": "https://seacraft.eu/products/military-and-special/"
     },
     {
       "file": "companies/fxc-logo.jpg",
@@ -269,6 +285,98 @@
     {
       "file": "products/shark-marine-divelog.png",
       "source": "https://static.wixstatic.com/media/a9f9bc_41d8319e827a43999a8f9d431ae79631~mv2.png"
+    },
+    {
+      "file": "companies/ballenger-international-logo.png",
+      "source": "http://www.ballenger-intl.com/image/79879345.png"
+    },
+    {
+      "file": "products/ballenger-tandem.jpg",
+      "source": "http://www.ballenger-intl.com/image/79846490_scaled_327x372.jpg"
+    },
+    {
+      "file": "products/ballenger-student.png",
+      "source": "http://www.ballenger-intl.com/image/79881050_scaled_477x373.png"
+    },
+    {
+      "file": "products/ballenger-canopy.png",
+      "source": "http://www.ballenger-intl.com/image/79847357_scaled_364x273.png"
+    },
+    {
+      "file": "products/ballenger-rw.jpg",
+      "source": "http://www.ballenger-intl.com/image/79846493.jpg"
+    },
+    {
+      "file": "products/seacraft-tac1000.png",
+      "source": "https://seacraft.eu/wp-content/uploads/2022/06/tac1000-enc3m.png"
+    },
+    {
+      "file": "products/seacraft-tac2000.png",
+      "source": "https://seacraft.eu/wp-content/uploads/2022/06/tac2000-enc3m.png"
+    },
+    {
+      "file": "products/seacraft-dpc.png",
+      "source": "https://seacraft.eu/wp-content/uploads/2022/06/dpc-23.png"
+    },
+    {
+      "file": "products/seacraft-enc3m.png",
+      "source": "https://seacraft.eu/products/military-and-special/enc3-mil/"
+    },
+    {
+      "file": "products/jfd-agile-srv.png",
+      "source": "https://preview-content.james-fisher.com/media/opzbsrcs/jfd_fourth_generation_submarine_rescue_system_agile_body_image.png"
+    },
+    {
+      "file": "products/shark-marine-mako-dds.png",
+      "source": "https://static.wixstatic.com/media/a9f9bc_a5e062d9747f45c29d4e38b054ac1c59~mv2.png"
+    },
+    {
+      "file": "products/fxc-aces-ii-sensor.jpg",
+      "source": "https://www.fxcguardian.com/wp-content/uploads/2020/03/IMG_7360-scaled-600x400.jpg"
+    },
+    {
+      "file": "products/fxc-cargo-release-25k.jpg",
+      "source": "https://www.fxcguardian.com/wp-content/uploads/2020/03/IMG_9889-scaled-600x400.jpg"
+    },
+    {
+      "file": "products/fxc-cargo-release-5k.jpg",
+      "source": "https://www.fxcguardian.com/wp-content/uploads/2020/03/IMG_3379-scaled-600x450.jpg.webp"
+    },
+    {
+      "file": "products/fxc-cargo-release-146.jpg",
+      "source": "https://www.fxcguardian.com/wp-content/uploads/2020/04/IMG_9853-scaled-600x400.jpg.webp"
+    },
+    {
+      "file": "products/zodiac-x10cc.webp",
+      "source": "https://www.zodiac-nautic.com/wp-content/uploads/2024/03/X10CC-Zodiac_Saint-Tropez-@Cedric-Manoukian-97-1-1366x517-c-center.webp"
+    },
+    {
+      "file": "products/zodiac-yachtline40.png",
+      "source": "https://www.zodiac-nautic.com/wp-content/uploads/2022/06/Yachtline-400-1-704x390-c-center.png"
+    },
+    {
+      "file": "products/zodiac-cadet-rib-alu.webp",
+      "source": "https://www.zodiac-nautic.com/wp-content/uploads/2022/06/BOAT-PAGE-CADET-RIB-ALU-1-1366x517-c-center.webp"
+    },
+    {
+      "file": "products/safe-at-sea-grx.jpg",
+      "source": "https://www.safeatsea.se/wp-content/uploads/GRX1.jpg"
+    },
+    {
+      "file": "products/safe-at-sea-searanger.jpg",
+      "source": "https://www.safeatsea.se/wp-content/uploads/Searanger-420R-Knysna.jpg"
+    },
+    {
+      "file": "category-banners/diving-systems-banner.webp",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/jfd-stealth-mr.jpg and products/seacraft-ghost.png; labels typeset in post"
+    },
+    {
+      "file": "category-banners/aerial-delivery-banner.webp",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; product references: products/fxc-mach-v.jpg and products/ballenger-tandem.jpg; labels typeset in post"
+    },
+    {
+      "file": "category-banners/inflatable-systems-banner.webp",
+      "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; left product reference: products/zodiac-pro55.webp; right product recreated from the supplied watercraft tender PDF with logos and text removed; labels typeset in post"
     }
   ]
 }

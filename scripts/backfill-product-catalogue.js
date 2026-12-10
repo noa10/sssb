@@ -1,5 +1,10 @@
 'use strict';
 
+// WARNING: --apply overwrites staff-edited product_category/sort_order on existing rows from
+// products.json and does not rebuild linked knowledge_items/knowledge_chunks. Preview with
+// --check first; re-check category/display order in Products afterwards and re-save affected
+// products there to refresh assistant knowledge. See the warning in DEPLOYMENT.md.
+
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const { createPool, databaseConfig } = require('../server/db');
@@ -19,6 +24,7 @@ function productRows(catalogue) {
       slug: item.id,
       name: item.name,
       productType: item.type,
+      category: item.category || '',
       summary: item.summary,
       specs: item.specs,
       specNote: item.spec_note || '',
@@ -53,7 +59,7 @@ async function knowledgeByTitle(pool) {
 }
 
 async function existingRows(pool) {
-  const [rows] = await pool.execute('SELECT company_id,slug,knowledge_id FROM catalogue_products');
+  const [rows] = await pool.execute('SELECT company_id,slug,knowledge_id,product_category,sort_order FROM catalogue_products');
   return new Map(rows.map((row) => [`${row.company_id}/${row.slug}`, row]));
 }
 
@@ -89,11 +95,32 @@ async function main() {
     let linked = 0;
     let linkedByTitle = 0;
     let already = 0;
+    let updated = 0;
     let inserted = 0;
 
     for (const row of rows) {
       const key = `${row.company.id}/${row.slug}`;
-      if (existing.has(key)) { already += 1; continue; }
+      if (existing.has(key)) {
+        const current = existing.get(key);
+        const changed = String(current.product_category || '') !== row.category
+          || Number(current.sort_order || 0) !== row.sortOrder;
+        if (!changed) { already += 1; continue; }
+        if (modes[0] === '--check') { updated += 1; continue; }
+        const conn = await pool.getConnection();
+        try {
+          await conn.beginTransaction();
+          await conn.execute(
+            'UPDATE catalogue_products SET product_category=?,sort_order=? WHERE company_id=? AND slug=?',
+            [row.category, row.sortOrder, row.company.id, row.slug]
+          );
+          await conn.commit();
+          updated += 1;
+        } catch (error) {
+          await conn.rollback();
+          throw error;
+        } finally { conn.release(); }
+        continue;
+      }
       let knowledgeId = mapped.get(row.sourceKey);
       if (knowledgeId) linked += 1;
       else {
@@ -107,11 +134,11 @@ async function main() {
         await conn.beginTransaction();
         await conn.execute(
           `INSERT INTO catalogue_products
-           (knowledge_id,company_id,slug,name,product_type,summary,description_html,specs,spec_note,features,image_name,image_source,photo,manufacturer_source,status,sort_order)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'published',?)`,
+           (knowledge_id,company_id,slug,name,product_type,summary,description_html,specs,spec_note,features,image_name,image_source,photo,manufacturer_source,status,sort_order,product_category)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'published',?,?)`,
           [knowledgeId, row.company.id, row.slug, row.name, row.productType, row.summary, '',
             JSON.stringify(row.specs.map((pair) => ({ label: pair[0], value: pair[1] }))), row.specNote,
-            JSON.stringify(row.features), row.imageName, 'asset', row.photo, row.manufacturerSource, row.sortOrder]
+            JSON.stringify(row.features), row.imageName, 'asset', row.photo, row.manufacturerSource, row.sortOrder, row.category]
         );
         await conn.commit();
         inserted += 1;
@@ -123,7 +150,7 @@ async function main() {
       } finally { conn.release(); }
     }
 
-    console.log(`Existing product rows: ${already}; knowledge links from import mapping: ${linked}; from title: ${linkedByTitle}; inserted: ${inserted}.`);
+    console.log(`Existing product rows unchanged: ${already}; category/order updates: ${updated}; knowledge links from import mapping: ${linked}; from title: ${linkedByTitle}; inserted: ${inserted}.`);
     if (missingKnowledge.length) {
       console.log(`No imported product knowledge found for: ${missingKnowledge.join(', ')}`);
       console.log('Run npm run catalogue -- --apply first, then re-run this command.');

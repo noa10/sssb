@@ -1,41 +1,10 @@
 {
-  "verified_on": "2026-11-04",
+  "verified_on": "2026-12-07",
   "companies": {
     "jfd": [
       {
-        "id": "shadow",
-        "name": "Shadow",
-        "type": "Tactical diving rebreather",
-        "image": "jfd-shadow.jpg",
-        "photo": true,
-        "summary": "An underwater life-support system for extended defence diving tasks. Its modular layout supports front mounting or a back-mount kit, with harness options for integrating other equipment.",
-        "specs": [
-          [
-            "System",
-            "Oxygen rebreather"
-          ],
-          [
-            "Mounting",
-            "Front or back-mount kit"
-          ],
-          [
-            "Role",
-            "Extended-duration diving"
-          ],
-          [
-            "Options",
-            "Excursion conversion"
-          ]
-        ],
-        "features": [
-          "Equipment-vest clip-on interface options",
-          "Back-mount and standalone harness configurations",
-          "Modular accessories for different requirements"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
-      },
-      {
         "id": "enforcer",
+        "category": "Rebreather",
         "name": "Enforcer",
         "type": "Compact tactical rebreather",
         "image": "jfd-enforcer.jpg",
@@ -67,39 +36,117 @@
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
       {
-        "id": "stealth-multi-role",
-        "name": "Stealth Multi-Role",
-        "type": "Modular life-support system",
-        "image": "jfd-stealth-mr.jpg",
+        "id": "shadow",
+        "category": "Rebreather",
+        "name": "Shadow",
+        "type": "Tactical diving rebreather",
+        "image": "jfd-shadow.jpg",
         "photo": true,
-        "summary": "A modular rebreather designed to accommodate different specialist diving configurations. It supports requirements spanning special operations and mine countermeasures, with integration for diver propulsion and delivery platforms.",
+        "summary": "An underwater life-support system for extended defence diving tasks. Its modular layout supports front mounting or a back-mount kit, with harness options for integrating other equipment.",
         "specs": [
           [
             "System",
-            "Multi-role rebreather"
+            "Oxygen rebreather"
           ],
           [
-            "Configuration",
-            "Modular"
+            "Mounting",
+            "Front or back-mount kit"
           ],
           [
-            "Applications",
-            "Specialist defence diving"
+            "Role",
+            "Extended-duration diving"
           ],
           [
-            "Integration",
-            "Diver delivery platforms"
+            "Options",
+            "Excursion conversion"
           ]
         ],
         "features": [
-          "Configurable for different diving roles",
-          "Designed for efficient maintenance",
-          "Supports integration with diver propulsion vehicles"
+          "Equipment-vest clip-on interface options",
+          "Back-mount and standalone harness configurations",
+          "Modular accessories for different requirements"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "excursion",
+        "category": "Rebreather",
+        "name": "Excursion",
+        "type": "Nitrox rebreather configuration",
+        "image": "jfd-excursion.jpg",
+        "photo": true,
+        "summary": "A Shadow-based rebreather configuration with a nitrox kit for greater depth capability. It is intended for extended-duration missions that require a wider operating depth envelope.",
+        "specs": [
+          [
+            "System",
+            "Rebreather with nitrox kit"
+          ],
+          [
+            "Base platform",
+            "JFD Shadow"
+          ],
+          [
+            "Role",
+            "Extended-duration diving"
+          ],
+          [
+            "Depth capability",
+            "Enhanced with nitrox"
+          ],
+          [
+            "Configuration",
+            "Front-mount tactical"
+          ]
+        ],
+        "features": [
+          "Nitrox kit for greater depth capability",
+          "Based on the Shadow tactical rebreather",
+          "Suited to extended-duration mission profiles",
+          "Modular JFD accessory and harness options"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "shadow-back-mount",
+        "category": "Rebreather",
+        "name": "Shadow Back Mount",
+        "type": "Back-mounted tactical rebreather configuration",
+        "image": "jfd-shadow-back-mount.jpg",
+        "photo": true,
+        "summary": "A back-mounted configuration of the Shadow tactical rebreather that keeps the chest clear for mission equipment. The kit converts the standard front-mount Shadow for back-worn use across a range of mission profiles.",
+        "specs": [
+          [
+            "System",
+            "Oxygen rebreather, back-mounted"
+          ],
+          [
+            "Base platform",
+            "JFD Shadow"
+          ],
+          [
+            "Mounting",
+            "Back-worn harness"
+          ],
+          [
+            "Role",
+            "Extended-duration tactical diving"
+          ],
+          [
+            "Access",
+            "Chest clear for mission equipment"
+          ]
+        ],
+        "features": [
+          "Converts the front-mount Shadow to back-mounted use",
+          "Keeps the chest clear for weapons and mission equipment",
+          "Supports a range of mission profiles",
+          "Retains the Shadow life-support platform"
         ],
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
       {
         "id": "stealth-sc",
+        "category": "Rebreather",
         "name": "Stealth SC",
         "type": "Semi-closed mixed-gas rebreather",
         "image": "jfd-stealth-sc.jpg",
@@ -131,7 +178,75 @@
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
       {
+        "id": "xbs",
+        "category": "Rebreather",
+        "name": "External Breathing System (XBS)",
+        "type": "External breathing system for mixed-gas rebreathers",
+        "image": "jfd-xbs.png",
+        "photo": true,
+        "summary": "An external breathing system used with the Stealth range of mixed-gas rebreathers. It provides a diver station during decompression in a similar way to a lazy shot.",
+        "specs": [
+          [
+            "System",
+            "External breathing system"
+          ],
+          [
+            "Compatibility",
+            "JFD Stealth mixed-gas rebreathers"
+          ],
+          [
+            "Function",
+            "Diver station during decompression"
+          ],
+          [
+            "Deployment",
+            "Lazy-shot style"
+          ]
+        ],
+        "features": [
+          "Provides an external breathing station during decompression",
+          "Designed for the Stealth rebreather range",
+          "Supports decompression management",
+          "Deploys in a similar manner to a lazy shot"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "stealth-multi-role",
+        "category": "Rebreather",
+        "name": "Stealth Multi-Role",
+        "type": "Modular life-support system",
+        "image": "jfd-stealth-mr.jpg",
+        "photo": true,
+        "summary": "A modular rebreather designed to accommodate different specialist diving configurations. It supports requirements spanning special operations and mine countermeasures, with integration for diver propulsion and delivery platforms.",
+        "specs": [
+          [
+            "System",
+            "Multi-role rebreather"
+          ],
+          [
+            "Configuration",
+            "Modular"
+          ],
+          [
+            "Applications",
+            "Specialist defence diving"
+          ],
+          [
+            "Integration",
+            "Diver delivery platforms"
+          ]
+        ],
+        "features": [
+          "Configurable for different diving roles",
+          "Designed for efficient maintenance",
+          "Supports integration with diver propulsion vehicles"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
         "id": "tc650-transport-chamber",
+        "category": "Cowan",
         "name": "TC650 Transport Chamber",
         "type": "JFD Cowan one-person transport chamber",
         "image": "jfd-tc650.jpg",
@@ -164,6 +279,7 @@
       },
       {
         "id": "tc1000-transport-chamber",
+        "category": "Cowan",
         "name": "TC1000 Transport Chamber",
         "type": "JFD Cowan two-person transport chamber",
         "image": "jfd-tc1000.jpg",
@@ -226,6 +342,7 @@
       },
       {
         "id": "tc1150-transport-chamber",
+        "category": "Cowan",
         "name": "TC1150 Transport Chamber",
         "type": "JFD Cowan two-person mobile transport chamber",
         "image": "jfd-tc1150.jpg",
@@ -286,11 +403,88 @@
           "Optional non-magnetic TC1150-MCM version for mine countermeasure vessels"
         ],
         "source": "https://www.jfdglobal.com/media/z0fkcjec/tc-mds-751_r1.pdf"
+      },
+      {
+        "id": "agile-4th-generation-srv",
+        "category": "Submarine Rescue Vehicle (SRV)",
+        "name": "Agile 4th Generation Submarine Rescue System",
+        "type": "Manned submarine rescue vehicle system",
+        "image": "jfd-agile-srv.png",
+        "summary": "A fourth-generation submarine rescue system centred on a manned rescue vehicle with transfer-under-pressure capability. Agile is designed for rapid, flexible mobilisation and full through-life support.",
+        "specs": [
+          [
+            "System generation",
+            "4th generation"
+          ],
+          [
+            "Role",
+            "Manned submarine rescue vehicle"
+          ],
+          [
+            "Mobilisation",
+            "Rapid and flexible"
+          ],
+          [
+            "Support",
+            "Full lifecycle support"
+          ]
+        ],
+        "features": [
+          "Manned rescue vehicle with transfer-under-pressure capability",
+          "Designed for rapid and flexible mobilisation",
+          "Integrates design, manufacture, installation and operation",
+          "Supported through maintenance, training and in-service support"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/submarine-escape-and-rescue/operation-of-submarine-rescue-systems/"
+      },
+      {
+        "id": "carrier-seal",
+        "category": "Tactical Delivery",
+        "name": "Carrier Seal",
+        "type": "Eight-person tactical delivery vehicle",
+        "image": "jfd-carrier-seal.jpg",
+        "photo": true,
+        "summary": "An eight-person tactical delivery vehicle for covert insertion and extraction of combat diver units. It operates on the surface, semi-submerged and submerged, with a two-crew plus six-diver payload.",
+        "specs": [
+          [
+            "Crew and capacity",
+            "2 crew + 6 divers"
+          ],
+          [
+            "Surface speed",
+            "Up to 30 knots"
+          ],
+          [
+            "Subsurface speed",
+            "Up to 5 knots"
+          ],
+          [
+            "Range",
+            "150 nm surface / 30 nm subsurface"
+          ],
+          [
+            "Maximum depth",
+            "30 m"
+          ],
+          [
+            "Modes",
+            "Surface, semi-submerged, submerged"
+          ]
+        ],
+        "features": [
+          "Covert insertion and extraction of combat diver units",
+          "3 operating modes for a discreet final approach",
+          "Accommodates communications equipment, ROVs and AUVs",
+          "Optional additional fuel and battery capacity",
+          "Integrated navigation and training support"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/tactical-delivery-vehicles/"
       }
     ],
     "seacraft": [
       {
         "id": "future-1000",
+        "category": "Scooters",
         "name": "FUTURE 1000",
         "type": "Diver propulsion vehicle",
         "image": "seacraft-future.png",
@@ -323,6 +517,7 @@
       },
       {
         "id": "ghost-2000",
+        "category": "Scooters",
         "name": "GHOST 2000",
         "type": "Diver propulsion vehicle",
         "image": "seacraft-ghost.png",
@@ -355,6 +550,7 @@
       },
       {
         "id": "go",
+        "category": "Scooters",
         "name": "GO!",
         "type": "Compact diver propulsion vehicle",
         "image": "seacraft-go.png",
@@ -387,6 +583,7 @@
       },
       {
         "id": "enc3-pro",
+        "category": "Navigation",
         "name": "ENC3-PRO",
         "type": "Electronic navigation console",
         "image": "seacraft-enc3-pro.png",
@@ -415,11 +612,221 @@
           "Mounting kits for different DPV models"
         ],
         "source": "https://seacraft.eu/products/accessories-and-spares/enc3-pro/"
+      },
+      {
+        "id": "enc3",
+        "category": "Navigation",
+        "name": "ENC3",
+        "type": "Electronic navigation console",
+        "image": "seacraft-enc3.png",
+        "photo": true,
+        "summary": "An underwater navigation console for route planning, dead-reckoning and return-to-entry navigation. It displays distance, heading, speed, depth and time data in the diver's field of view.",
+        "specs": [
+          [
+            "Maximum depth",
+            "300 m"
+          ],
+          [
+            "Tested depth",
+            "350 m"
+          ],
+          [
+            "Working time",
+            "20–35 h"
+          ],
+          [
+            "Size",
+            "95 × 71 × 31 mm"
+          ],
+          [
+            "Weight",
+            "290 g"
+          ],
+          [
+            "Charging time",
+            "< 2 h"
+          ]
+        ],
+        "features": [
+          "Route planning and underwater waypoint navigation",
+          "Live distance, heading, speed and depth data",
+          "Records route, depth profile and points of interest",
+          "Can be used with or without a DPV",
+          "USB data connection"
+        ],
+        "source": "https://seacraft.eu/products/navigation-console/electronic-navigation-console-enc3/"
+      },
+      {
+        "id": "surveyor",
+        "category": "Navigation",
+        "name": "The Surveyor",
+        "type": "Line-measurement accessory for ENC navigation consoles",
+        "image": "seacraft-surveyor.png",
+        "photo": true,
+        "summary": "An accessory for Seacraft ENC navigation consoles that measures tensioned reference lines. It supports cave and archaeological survey work where a physical baseline is more practical than DPV-mounted navigation.",
+        "specs": [
+          [
+            "Compatibility",
+            "Seacraft ENC navigation consoles"
+          ],
+          [
+            "Function",
+            "Tensioned-line measurement"
+          ],
+          [
+            "Applications",
+            "Cave and archaeological survey"
+          ],
+          [
+            "Mounting",
+            "ENC console accessory"
+          ]
+        ],
+        "features": [
+          "Measures tensioned reference lines",
+          "Supports cave and archaeological survey",
+          "Useful in restricted passages and variable current",
+          "Integrates with Seacraft ENC consoles"
+        ],
+        "source": "https://seacraft.eu/products/navigation-console/surveyor/"
+      }
+    ],
+    "seacraft-military": [
+      {
+        "id": "tac1000",
+        "name": "TAC1000",
+        "type": "Military diver propulsion vehicle",
+        "image": "seacraft-tac1000.png",
+        "summary": "A lightweight tow-behind DPV for military and special operations. The TAC1000 is designed for rapid deployment and can be supplied as a DPV on its own or as a set with the ENC3M navigation system and a dedicated aluminium transport box.",
+        "specs": [
+          [
+            "Configuration",
+            "Tow-behind DPV"
+          ],
+          [
+            "Weight",
+            "15.75 kg"
+          ],
+          [
+            "Deployment",
+            "DPV only or ENC3M set"
+          ],
+          [
+            "Transport",
+            "Aluminium transport box option"
+          ]
+        ],
+        "features": [
+          "Magnetic propulsion without a drive shaft",
+          "Silent, transmission-less drive",
+          "Lightweight package for rapid deployment",
+          "Available as a standalone DPV or integrated ENC3M set"
+        ],
+        "source": "https://seacraft.eu/products/military-and-special/scooter-tac1000/"
+      },
+      {
+        "id": "tac2000",
+        "name": "TAC2000",
+        "type": "Long-range military diver propulsion vehicle",
+        "image": "seacraft-tac2000.png",
+        "summary": "A high-endurance military DPV designed for demanding special operations. The TAC2000 combines more than 11 hours of runtime with a range of over 30 km and a depth rating exceeding 300 m.",
+        "specs": [
+          [
+            "Runtime",
+            "Over 11 hours"
+          ],
+          [
+            "Range",
+            "Over 30 km"
+          ],
+          [
+            "Depth rating",
+            "Over 300 m"
+          ],
+          [
+            "Weight",
+            "22.75 kg"
+          ]
+        ],
+        "features": [
+          "High-capacity battery for extended missions",
+          "Designed for depths beyond 300 m",
+          "Can be carried by a single operator",
+          "Available as a DPV or integrated ENC3M set"
+        ],
+        "source": "https://seacraft.eu/products/military-and-special/scooter-tac2000/"
+      },
+      {
+        "id": "dpc",
+        "name": "Diver Propulsion Craft",
+        "type": "Surface and sub-surface diver transport craft",
+        "image": "seacraft-dpc.png",
+        "summary": "A lightweight, long-range diver propulsion craft for surface and submerged transport. The DPC can carry up to six combat divers, tow cargo pods and operate as a small surface craft or as a fully submerged SDV.",
+        "specs": [
+          [
+            "Maximum depth",
+            "80 m"
+          ],
+          [
+            "Static thrust",
+            "1250 N (127 kg)"
+          ],
+          [
+            "Underwater speed",
+            "180 m/min"
+          ],
+          [
+            "Diver capacity",
+            "Up to six combat divers"
+          ]
+        ],
+        "features": [
+          "Hydrodynamic shielded hull in lightweight composites",
+          "Twin independent thrusters that can also be used as DPVs",
+          "Integrated ENC3M navigation and Direction Hold assistance",
+          "Tool-free modular assembly and disassembly",
+          "Designed for surface use and submerged operations to 80 m"
+        ],
+        "source": "https://seacraft.eu/products/military-and-special/diver-propulsion-craft/"
+      },
+      {
+        "id": "enc3-mil",
+        "name": "ENC3-MIL",
+        "type": "Military underwater navigation system",
+        "image": "seacraft-enc3m.png",
+        "photo": true,
+        "summary": "A compact military navigation system for route planning, dead-reckoning navigation and GPS-assisted position correction. It can be mounted on a DPV, used as a standalone console or operated handheld during the final approach.",
+        "specs": [
+          [
+            "Navigation",
+            "Multi-point route planning and dead reckoning"
+          ],
+          [
+            "Position correction",
+            "GPS buoy or rigid mast"
+          ],
+          [
+            "Mounting",
+            "DPV, standalone or handheld"
+          ],
+          [
+            "Role",
+            "Military and special operations"
+          ]
+        ],
+        "features": [
+          "Route planning by track, azimuth and distance, or GPS point",
+          "Real-time position recalculation when a fix is available",
+          "Modular GPS receiver, buoy and rigid-mast options",
+          "Mounting sets for TAC1000, TAC2000 and other DPVs"
+        ],
+        "source": "https://seacraft.eu/products/military-and-special/enc3-mil/"
       }
     ],
     "shark-marine": [
       {
         "id": "e-tac",
+        "category": "Handheld",
         "name": "E-TAC",
         "type": "Portable diver navigation system",
         "image": "shark-marine-e-tac.png",
@@ -444,7 +851,7 @@
           ]
         ],
         "features": [
-          "Three-axis gyroscope, accelerometer and magnetometer",
+          "3-axis gyroscope, accelerometer and magnetometer",
           "Depth sensor and GPS receiver",
           "Still and video camera"
         ],
@@ -452,6 +859,7 @@
       },
       {
         "id": "navigator",
+        "category": "Handheld",
         "name": "Navigator",
         "type": "Diver navigation and sonar system",
         "image": "shark-marine-navigator.png",
@@ -485,6 +893,7 @@
       },
       {
         "id": "dive-tablet-ii",
+        "category": "Handheld",
         "name": "Dive Tablet II",
         "type": "Underwater navigation tablet",
         "image": "shark-marine-dive-tablet-ii.png",
@@ -518,6 +927,7 @@
       },
       {
         "id": "navcam",
+        "category": "Handheld",
         "name": "NavCam",
         "type": "Navigator camera accessory",
         "image": "shark-marine-navcam.png",
@@ -551,6 +961,7 @@
       },
       {
         "id": "doppler-navigation-system",
+        "category": "Handheld",
         "name": "Doppler Navigation System (DNS)",
         "type": "Underwater navigation accessory",
         "image": "shark-marine-dns.png",
@@ -583,6 +994,7 @@
       },
       {
         "id": "floating-gps",
+        "category": "Handheld",
         "name": "Floating GPS",
         "type": "Surface positioning accessory",
         "image": "shark-marine-floating-gps.png",
@@ -616,6 +1028,7 @@
       },
       {
         "id": "underwater-head-mounted-display",
+        "category": "Handheld",
         "name": "Underwater Head-Mounted Display (UHMD)",
         "type": "Diver display accessory",
         "image": "shark-marine-uhmd.png",
@@ -648,6 +1061,7 @@
       },
       {
         "id": "sub-net",
+        "category": "Handheld",
         "name": "Sub-NET",
         "type": "Underwater communications system",
         "image": "shark-marine-sub-net.jpg",
@@ -680,6 +1094,7 @@
       },
       {
         "id": "divelog",
+        "category": "Handheld",
         "name": "DiveLog",
         "type": "Mission planning and navigation software",
         "image": "shark-marine-divelog.png",
@@ -709,11 +1124,103 @@
           "Replay project data and produce reports"
         ],
         "source": "https://www.sharkmarine.com/divelog"
+      },
+      {
+        "id": "mako-dds",
+        "category": "Diver delivery",
+        "name": "MAKO DDS",
+        "type": "Diver delivery system",
+        "image": "shark-marine-mako-dds.png",
+        "summary": "A five-axis diver delivery system that can carry one or two divers onboard and tow up to four more. MAKO combines manual, semi-autonomous and fully autonomous operation with integrated Shark Marine navigation and sonar.",
+        "specs": [
+          [
+            "Divers",
+            "1–2 onboard; up to 4 towed"
+          ],
+          [
+            "Axes of movement",
+            "5"
+          ],
+          [
+            "Depth rating",
+            "50 m / 164 ft"
+          ],
+          [
+            "Operating modes",
+            "Manual, semi-autonomous and autonomous"
+          ],
+          [
+            "Dry weight",
+            "87 kg / 192 lb"
+          ],
+          [
+            "Dimensions",
+            "1.86 × 1.25 × 0.72 m"
+          ],
+          [
+            "Maximum speed",
+            "2 kt"
+          ],
+          [
+            "Range at full power",
+            "14 km"
+          ]
+        ],
+        "spec_note": "Dry weight excludes batteries and the Navigator. Battery endurance is up to 70 minutes at 2 kt.",
+        "features": [
+          "Integrated Shark Marine Navigator navigation and sonar",
+          "Vertical thrusters support pitch, roll and station keeping",
+          "Automated flight paths and survey routes",
+          "Folding GPS mast and LED lighting",
+          "Hot-swappable 48 VDC NiMH battery pods",
+          "Shipping-container options"
+        ],
+        "source": "https://www.sharkmarine.com/diverdelivery"
+      },
+      {
+        "id": "hammerhead",
+        "category": "Diver delivery",
+        "name": "Hammerhead",
+        "type": "Modular subsurface multi-mission vehicle",
+        "image": "shark-marine-hammerhead.jpg",
+        "photo": true,
+        "summary": "A modular diver delivery system that can operate autonomously or under manual control. Its navigation can be provided by Shark Marine's Navigator Delta 2, Dive Tablet II or E-TAC, and mission modules can be added for equipment, air or battery capacity.",
+        "specs": [
+          [
+            "Vehicle",
+            "Patriot3 Hammerhead SMV"
+          ],
+          [
+            "Control",
+            "Autonomous or manual"
+          ],
+          [
+            "Navigation",
+            "Navigator Delta 2, Dive Tablet II or E-TAC"
+          ],
+          [
+            "Modules",
+            "Storage, air, battery and speciality"
+          ],
+          [
+            "Role",
+            "Manned and unmanned missions"
+          ]
+        ],
+        "features": [
+          "Fully autonomous or manual control",
+          "Modular mission payload and battery modules",
+          "Detachable Shark Marine navigation system",
+          "Supports manned and unmanned mission profiles",
+          "Designed for harsh maritime environments"
+        ],
+        "source": "https://www.sharkmarine.com/hammerhead"
       }
     ],
     "fxc": [
       {
         "id": "mc4",
+        "category": "Parachute systems",
         "name": "MC-4",
         "type": "Ram-air personnel parachute system",
         "image": "fxc-mc4.jpg",
@@ -746,6 +1253,7 @@
       },
       {
         "id": "t10d",
+        "category": "Parachute systems",
         "name": "T-10D (Modified)",
         "type": "Troop back personnel parachute",
         "image": "fxc-t10d.webp",
@@ -778,6 +1286,7 @@
       },
       {
         "id": "model-12000",
+        "category": "Automatic activation devices",
         "name": "Model 12000",
         "type": "Automatic parachute ripcord release",
         "image": "fxc-model-12000.jpg",
@@ -809,6 +1318,7 @@
       },
       {
         "id": "model-2101",
+        "category": "Automatic activation devices",
         "name": "Model 2101",
         "type": "Automatic parachute ripcord release",
         "image": "fxc-model-2101.jpg",
@@ -837,11 +1347,517 @@
           "Applications include escape and personnel systems"
         ],
         "source": "https://www.fxcguardian.com/product/model-2101/"
+      },
+      {
+        "id": "aces-ii-environmental-sensor",
+        "category": "ACES II",
+        "name": "ACES II Environmental Sensor",
+        "type": "Ejection-seat environmental sensor",
+        "image": "fxc-aces-ii-sensor.jpg",
+        "summary": "An environmental sensor for ACES II ejection-seat applications. Pitot and static pressure inputs act on speed and altitude transducers during seat operation.",
+        "specs": [
+          [
+            "Sensing",
+            "Pitot and static pressure"
+          ],
+          [
+            "Function",
+            "Speed and altitude transducers"
+          ],
+          [
+            "Application",
+            "Ejection-seat environmental sensing"
+          ],
+          [
+            "NSN",
+            "1680-01-100-6631; 1680-01-224-5696"
+          ]
+        ],
+        "features": [
+          "Uses pitot and static pressure inputs during ejection-seat operation",
+          "Inputs act on speed and altitude transducers",
+          "Listed under two NSNs for ACES II applications"
+        ],
+        "source": "https://www.fxcguardian.com/product/aces-ii-environmental-sensor/"
+      },
+      {
+        "id": "cargo-release-2-5k",
+        "category": "Cargo release and payload/UAV",
+        "name": "2.5K Cargo Release",
+        "type": "Automatic cargo release",
+        "image": "fxc-cargo-release-25k.jpg",
+        "summary": "A cargo release for loads up to 2,500 lb, with automatic hydraulic arming delay and a timed release at lower loads. It can disconnect a UAV or recovery parachute after impact.",
+        "specs": [
+          [
+            "Weight",
+            "2.33 lb"
+          ],
+          [
+            "Dimensions",
+            "8.85 × 1.66 in"
+          ],
+          [
+            "Load range",
+            "250–2,500 lb"
+          ],
+          [
+            "Proof load",
+            "10,000 lb"
+          ],
+          [
+            "Time delay",
+            "10–16 s at 200 lb"
+          ],
+          [
+            "Part number",
+            "811-00158"
+          ],
+          [
+            "NSN",
+            "1670-01-310-2875"
+          ]
+        ],
+        "features": [
+          "Automatic hydraulic arming delay",
+          "Disconnects a UAV or recovery parachute after impact",
+          "Timed release for lighter loads"
+        ],
+        "source": "https://www.fxcguardian.com/product/158-cargo-release/"
+      },
+      {
+        "id": "cargo-release-5k",
+        "category": "Cargo release and payload/UAV",
+        "name": "5K Cargo Release",
+        "type": "Automatic cargo release",
+        "image": "fxc-cargo-release-5k.jpg",
+        "summary": "A heavy-duty automatic cargo release for loads from 2,000 to 5,000 lb. The unit uses a fully automatic hydraulic arming delay and has a 20,000 lb proof load.",
+        "specs": [
+          [
+            "Weight",
+            "10.5 lb"
+          ],
+          [
+            "Dimensions",
+            "2.75 × 2.38 × 14.63 in"
+          ],
+          [
+            "Load range",
+            "2,000–5,000 lb"
+          ],
+          [
+            "Proof load",
+            "20,000 lb"
+          ],
+          [
+            "NSN",
+            "1670-01-337-4366"
+          ]
+        ],
+        "features": [
+          "Fully automatic operation",
+          "Hydraulic arming delay",
+          "Heavy-duty cargo and payload release"
+        ],
+        "source": "https://www.fxcguardian.com/product/5k-cargo-release/"
+      },
+      {
+        "id": "cargo-release-146",
+        "category": "Cargo release and payload/UAV",
+        "name": "146 Cargo Release",
+        "type": "Load-relief actuated cargo release",
+        "image": "fxc-cargo-release-146.jpg",
+        "summary": "A compact stainless-steel cargo release actuated by load relief. The sealed design is intended for automatic release in moisture, dirt and sand environments.",
+        "specs": [
+          [
+            "Weight",
+            "0.6875 lb"
+          ],
+          [
+            "Dimensions",
+            "4.92 × 1.13 in"
+          ],
+          [
+            "NSN",
+            "1670-01-506-3973"
+          ],
+          [
+            "SKU",
+            "811-00146"
+          ]
+        ],
+        "features": [
+          "Load-relief actuated",
+          "Stainless-steel construction",
+          "Sealed against moisture, dirt and sand",
+          "Fully automatic operation"
+        ],
+        "source": "https://www.fxcguardian.com/product/146-cargo-release/"
+      },
+      {
+        "id": "extraction-parachute-jettison-system",
+        "category": "Cargo release and payload/UAV",
+        "name": "Extraction Parachute Jettison System",
+        "type": "Remote extraction parachute jettison system",
+        "image": "fxc-extraction-jettison.jpg",
+        "photo": true,
+        "summary": "A remotely operated system for jettisoning a malfunctioning extraction parachute during cargo aerial delivery. It allows the loadmaster to clear the parachute without moving between the cargo pallet and the extraction lines.",
+        "specs": [
+          [
+            "System",
+            "Extraction Parachute Jettison System (EPJS)"
+          ],
+          [
+            "Power",
+            "28 VAC"
+          ],
+          [
+            "Aircraft modification",
+            "None required"
+          ],
+          [
+            "Quantity",
+            "One per cargo pallet"
+          ],
+          [
+            "Operation",
+            "Remote"
+          ]
+        ],
+        "features": [
+          "Remote jettison of malfunctioning extraction parachutes",
+          "Keeps the loadmaster away from the ramp and main lines",
+          "No aircraft modification required",
+          "One unit per cargo pallet",
+          "Designed for rapid, safe cargo delivery recovery"
+        ],
+        "source": "https://www.fxcguardian.com/product/extraction-parachute-jettison-system/"
+      },
+      {
+        "id": "dm-500",
+        "category": "Cargo release and payload/UAV",
+        "name": "DM-500",
+        "type": "Mechanical cargo parachute dereefer",
+        "image": "fxc-dm-500.jpg",
+        "photo": true,
+        "summary": "A reusable mechanical cargo parachute dereefer designed as an alternative to the single-use M-21 pyrotechnic cutter. It fits the existing M-21 mounting bracket and offers preset 2- or 4-second delays.",
+        "specs": [
+          [
+            "Part number",
+            "811-00289"
+          ],
+          [
+            "Weight",
+            "0.75 lb"
+          ],
+          [
+            "Dimensions",
+            "4.25 × 1.75 × 1 in"
+          ],
+          [
+            "Service life",
+            "100 uses with 100 lb load"
+          ],
+          [
+            "Operating temperature",
+            "-40 °F to +160 °F"
+          ],
+          [
+            "Timing delay",
+            "2 or 4 seconds, ±20%"
+          ]
+        ],
+        "features": [
+          "Reusable mechanical mechanism",
+          "Alternative to the single-use M-21 pyrotechnic cutter",
+          "Fits the existing M-21 mounting bracket",
+          "Externally accessible timing screw",
+          "Sealed, corrosion-resistant construction"
+        ],
+        "source": "https://www.fxcguardian.com/product/dm-500/"
+      },
+      {
+        "id": "model-2400",
+        "category": "Automatic activation devices",
+        "name": "Model 2400",
+        "type": "Automatic parachute ripcord release",
+        "image": "fxc-model-2400.jpg",
+        "photo": true,
+        "summary": "A mechanical automatic ripcord release for emergency egress and premeditated parachute jumps. It activates after a two-second delay when the jumper is at or below the factory-set 14,000-foot altitude.",
+        "specs": [
+          [
+            "Activation altitude",
+            "14,000 ft above sea level"
+          ],
+          [
+            "Delay",
+            "2 seconds"
+          ],
+          [
+            "Operation",
+            "Fully mechanical"
+          ],
+          [
+            "Power",
+            "No batteries or pyrotechnics"
+          ],
+          [
+            "Indicators",
+            "Arm and leak windows"
+          ]
+        ],
+        "features": [
+          "Automatic ripcord pin withdrawal",
+          "Factory-set altitude threshold",
+          "Two-second time delay",
+          "No batteries, squibs or pyrotechnic devices",
+          "Arm and leak indicator windows"
+        ],
+        "source": "https://www.fxcguardian.com/product/model-2400/"
+      },
+      {
+        "id": "mach-v",
+        "category": "Parachute systems",
+        "name": "MACH V",
+        "type": "Military freefall parachute system",
+        "image": "fxc-mach-v.jpg",
+        "photo": true,
+        "summary": "A military freefall parachute system rated for use up to 25,000 ft above mean sea level and an all-up weight of 360 lb. Its main and reserve canopies use an efficient airfoil with a glide ratio greater than 3.5:1.",
+        "specs": [
+          [
+            "Maximum altitude",
+            "25,000 ft AMSL"
+          ],
+          [
+            "All-up weight",
+            "360 lb"
+          ],
+          [
+            "Glide ratio",
+            "> 3.5:1"
+          ],
+          [
+            "System weight",
+            "37.5 lb"
+          ],
+          [
+            "Harness",
+            "Mission-equipment compatible"
+          ]
+        ],
+        "features": [
+          "High-performance main and reserve airfoils",
+          "Stall-resistant canopy design",
+          "Accommodates weapon, radio and oxygen equipment",
+          "Adjustable harness for a wide range of users",
+          "Designed for military freefall operations"
+        ],
+        "source": "https://www.fxcguardian.com/product/mach-v-military-freefall-parachute-system/"
+      },
+      {
+        "id": "ba-22",
+        "category": "Parachute systems",
+        "name": "BA-22",
+        "type": "Automatic personnel back parachute assembly",
+        "image": "fxc-ba-22.jpg",
+        "photo": true,
+        "summary": "An automatic personnel back parachute assembly for military aircrew and personnel emergency egress. The back-mounted pack is designed for automatic ripcord deployment.",
+        "specs": [
+          [
+            "Assembly",
+            "Personnel back parachute"
+          ],
+          [
+            "Activation",
+            "Automatic"
+          ],
+          [
+            "Mounting",
+            "Back"
+          ],
+          [
+            "Application",
+            "Personnel emergency egress"
+          ],
+          [
+            "Category",
+            "Parachute systems"
+          ]
+        ],
+        "features": [
+          "Automatic parachute deployment",
+          "Back-mounted personnel assembly",
+          "Designed for military aircrew and personnel",
+          "Supported by FXC product information and service"
+        ],
+        "source": "https://www.fxcguardian.com/product/ba-22-parachute-assembly/"
+      }
+    ],
+    "ballenger-international": [
+      {
+        "id": "tandem",
+        "name": "Tandem Parachute System",
+        "type": "Sport tandem parachute system",
+        "image": "ballenger-tandem.jpg",
+        "photo": true,
+        "summary": "A sport tandem parachute package built around integrated main and reserve canopies and a harness/container system. Ballenger supplies the system through its partnership with Parachute Laboratories.",
+        "specs": [
+          [
+            "System",
+            "Tandem personnel parachute"
+          ],
+          [
+            "Components",
+            "Main, reserve and harness/container"
+          ],
+          [
+            "Application",
+            "Sport tandem skydiving"
+          ],
+          [
+            "Integration",
+            "Parachute Labs equipment"
+          ]
+        ],
+        "features": [
+          "Integrated main, reserve and harness/container design",
+          "Components selected for compatibility",
+          "Supported by Ballenger's Parachute Labs partnership"
+        ],
+        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+      },
+      {
+        "id": "student",
+        "name": "Student Parachute System",
+        "type": "Sport student parachute system",
+        "image": "ballenger-student.png",
+        "photo": true,
+        "summary": "A student parachute system for supervised skydiving progression, combining compatible main and reserve canopies with a harness/container arrangement.",
+        "specs": [
+          [
+            "System",
+            "Student personnel parachute"
+          ],
+          [
+            "Components",
+            "Main, reserve and harness/container"
+          ],
+          [
+            "Application",
+            "Student skydiving progression"
+          ],
+          [
+            "Integration",
+            "Parachute Labs equipment"
+          ]
+        ],
+        "features": [
+          "Main and reserve canopies supplied as a compatible system",
+          "Harness/container arrangement for student use",
+          "Supported by Ballenger's Parachute Labs partnership"
+        ],
+        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+      },
+      {
+        "id": "accuracy",
+        "name": "Accuracy Parachute System",
+        "type": "Sport accuracy parachute system",
+        "image": "ballenger-canopy.png",
+        "photo": true,
+        "summary": "A sport parachute system configured for accuracy landing, with compatible main and reserve canopies and harness/container equipment.",
+        "specs": [
+          [
+            "System",
+            "Accuracy personnel parachute"
+          ],
+          [
+            "Components",
+            "Main, reserve and harness/container"
+          ],
+          [
+            "Application",
+            "Accuracy landing"
+          ],
+          [
+            "Integration",
+            "Parachute Labs equipment"
+          ]
+        ],
+        "features": [
+          "Canopy and harness components selected as a system",
+          "Configured for accuracy landing disciplines",
+          "Supported by Ballenger's Parachute Labs partnership"
+        ],
+        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+      },
+      {
+        "id": "rw",
+        "name": "RW Parachute System",
+        "type": "Relative work sport parachute system",
+        "image": "ballenger-rw.jpg",
+        "photo": true,
+        "summary": "A relative work parachute system for formation skydiving, bringing main, reserve and harness/container components together as an integrated package.",
+        "specs": [
+          [
+            "System",
+            "Relative work personnel parachute"
+          ],
+          [
+            "Components",
+            "Main, reserve and harness/container"
+          ],
+          [
+            "Application",
+            "Formation skydiving"
+          ],
+          [
+            "Integration",
+            "Parachute Labs equipment"
+          ]
+        ],
+        "features": [
+          "System components selected for formation skydiving",
+          "Integrated main and reserve canopy package",
+          "Supported by Ballenger's Parachute Labs partnership"
+        ],
+        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+      },
+      {
+        "id": "cfs",
+        "name": "CFS Parachute System",
+        "type": "Canopy formation sport parachute system",
+        "image": "ballenger-canopy.png",
+        "photo": true,
+        "summary": "A canopy formation skydiving parachute system for coordinated canopy work, with matched main and reserve equipment and harness/container compatibility.",
+        "specs": [
+          [
+            "System",
+            "Canopy formation personnel parachute"
+          ],
+          [
+            "Components",
+            "Main, reserve and harness/container"
+          ],
+          [
+            "Application",
+            "Canopy formation skydiving"
+          ],
+          [
+            "Integration",
+            "Parachute Labs equipment"
+          ]
+        ],
+        "features": [
+          "Matched canopy and harness/container components",
+          "Configured for canopy formation skydiving",
+          "Supported by Ballenger's Parachute Labs partnership"
+        ],
+        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
       }
     ],
     "zodiac-nautic": [
       {
         "id": "open-55",
+        "category": "Open",
         "name": "OPEN 5.5",
         "type": "Multi-activity rigid inflatable boat",
         "image": "zodiac-open55.webp",
@@ -874,6 +1890,7 @@
       },
       {
         "id": "open-65",
+        "category": "Open",
         "name": "OPEN 6.5",
         "type": "Multi-activity rigid inflatable boat",
         "image": "zodiac-open65.webp",
@@ -906,6 +1923,7 @@
       },
       {
         "id": "pro-55",
+        "category": "Pro",
         "name": "PRO 5.5",
         "type": "Modular rigid inflatable boat",
         "image": "zodiac-pro55.webp",
@@ -938,6 +1956,7 @@
       },
       {
         "id": "medline-68",
+        "category": "Medline",
         "name": "MEDLINE 6.8",
         "type": "Leisure rigid inflatable boat",
         "image": "zodiac-medline68.webp",
@@ -967,11 +1986,874 @@
           "Rear platforms with boarding access"
         ],
         "source": "https://www.zodiac-nautic.com/en/boats/medline-6-8/"
+      },
+      {
+        "id": "x10cc",
+        "category": "XCC",
+        "name": "X10CC",
+        "type": "Premium rigid inflatable powerboat",
+        "image": "zodiac-x10cc.webp",
+        "photo": true,
+        "summary": "The largest boat built by Zodiac, combining a 20-person maximum capacity with a double saloon, cabin berth and bathroom. Twin Mercury outboards of up to 2 × 450 HP give a top speed of 57 knots with seven people and a range of around 250 nautical miles.",
+        "specs": [
+          [
+            "Length",
+            "9.99 m"
+          ],
+          [
+            "Beam",
+            "3.80 m"
+          ],
+          [
+            "Weight",
+            "3,500 kg"
+          ],
+          [
+            "Maximum power",
+            "2 × 450 HP"
+          ],
+          [
+            "Fuel tank",
+            "760 L"
+          ],
+          [
+            "Maximum capacity",
+            "20 persons"
+          ]
+        ],
+        "features": [
+          "Seating for 10–13 with a 20-person maximum capacity",
+          "Double saloon convertible to a double sundeck",
+          "Cabin with berth and bathroom",
+          "Twin Mercury outboard configurations",
+          "Top speed of 57 knots with seven people on board",
+          "Range of around 250 nautical miles"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/x-10cc/"
+      },
+      {
+        "id": "yachtline-4-0",
+        "category": "Yachtline",
+        "name": "YACHTLINE 4.0",
+        "type": "Yacht tender and dinghy",
+        "image": "zodiac-yachtline40.png",
+        "summary": "A 4 m yacht tender with a stable polyester hull, ergonomic console and integrated navigation layout. Its compact dimensions and six-person capacity suit service as a yacht dinghy or general tender.",
+        "specs": [
+          [
+            "Length",
+            "4.00 m"
+          ],
+          [
+            "Beam",
+            "1.96 m"
+          ],
+          [
+            "Weight",
+            "288 kg"
+          ],
+          [
+            "Maximum power",
+            "50 HP"
+          ],
+          [
+            "Fuel tank",
+            "35 L"
+          ],
+          [
+            "Maximum capacity",
+            "6 persons"
+          ]
+        ],
+        "features": [
+          "Ergonomic console with integrated navigation layout",
+          "Stable polyester hull",
+          "Neoprene/Hypalon tube",
+          "Four colour schemes",
+          "Single outboard engine",
+          "Yacht tender and dinghy applications"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/yachtline-4/"
+      },
+      {
+        "id": "cadet-rib-alu",
+        "category": "Tender",
+        "name": "CADET RIB ALU",
+        "type": "Aluminium-hull inflatable tender",
+        "image": "zodiac-cadet-rib-alu.webp",
+        "photo": true,
+        "summary": "A lightweight RIB tender with an aluminium hull and large-diameter inflatable tubes. The range covers 2.4 m to 3.6 m models with 3 to six places and outboard power from 6 to 30 HP.",
+        "specs": [
+          [
+            "Model range",
+            "240–360"
+          ],
+          [
+            "Weight",
+            "38–56 kg"
+          ],
+          [
+            "Maximum power",
+            "6–30 HP"
+          ],
+          [
+            "Maximum capacity",
+            "3–6 persons"
+          ],
+          [
+            "Hull",
+            "Aluminium"
+          ],
+          [
+            "Tube",
+            "PVC/Strongan"
+          ]
+        ],
+        "features": [
+          "Aluminium hull for buoyancy and security onboard",
+          "Large-diameter tubes for stability",
+          "Quick planing for a dry ride",
+          "Low impact on davits",
+          "One seat bag and one dry bag included",
+          "Five models from 2.4 m to 3.6 m"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/tenders/cadet-rib-alu/"
+      },
+      {
+        "id": "x9cc",
+        "category": "XCC",
+        "name": "X9CC",
+        "type": "Premium rigid inflatable powerboat",
+        "image": "zodiac-x9cc.png",
+        "photo": true,
+        "summary": "A new-generation centre-console RIB in the XCC range, positioned below the X10CC. It combines a deep-V hull with a protected console and generous deck space for coastal cruising and day boating.",
+        "specs": [
+          [
+            "Length",
+            "8.72 m"
+          ],
+          [
+            "Beam",
+            "3.37 m"
+          ],
+          [
+            "Weight",
+            "2,372 kg"
+          ],
+          [
+            "Maximum power",
+            "2 × 250 HP"
+          ],
+          [
+            "Fuel tank",
+            "730 l"
+          ],
+          [
+            "Maximum persons",
+            "20"
+          ]
+        ],
+        "features": [
+          "Centre-console layout",
+          "Deep-V hull for offshore comfort",
+          "Large fuel capacity",
+          "High person capacity",
+          "Zodiac XCC finish and equipment"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/x9cc/"
+      },
+      {
+        "id": "medline-58",
+        "category": "Medline",
+        "name": "MEDLINE 5.8",
+        "type": "Leisure rigid inflatable boat",
+        "image": "zodiac-medline58.webp",
+        "photo": true,
+        "summary": "A premium 5.8-metre RIB with bow and rear sundecks, seating for eight and a maximum capacity of 11 people. It is suited to cruising and mixed water activities.",
+        "specs": [
+          [
+            "Length",
+            "5.8 m"
+          ],
+          [
+            "Beam",
+            "2.44 m"
+          ],
+          [
+            "Weight",
+            "673 kg"
+          ],
+          [
+            "Maximum power",
+            "130 HP"
+          ],
+          [
+            "Fuel tank",
+            "100 l"
+          ],
+          [
+            "Maximum persons",
+            "11"
+          ]
+        ],
+        "features": [
+          "Bow and rear sundecks",
+          "Seating for eight",
+          "Hydraulic steering",
+          "Boarding ladder with handle",
+          "Removable tube"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/medline-5-8/"
+      },
+      {
+        "id": "medline-75",
+        "category": "Medline",
+        "name": "MEDLINE 7.5",
+        "type": "Leisure rigid inflatable boat",
+        "image": "zodiac-medline75.webp",
+        "photo": true,
+        "summary": "A 7.34-metre Medline RIB with seating for 16 and a 300 HP maximum power rating. Its convertible sunbathing areas and high-end finish suit long coastal excursions.",
+        "specs": [
+          [
+            "Length",
+            "7.34 m"
+          ],
+          [
+            "Beam",
+            "2.90 m"
+          ],
+          [
+            "Weight",
+            "1,150 kg"
+          ],
+          [
+            "Maximum power",
+            "300 HP"
+          ],
+          [
+            "Fuel tank",
+            "300 l"
+          ],
+          [
+            "Maximum persons",
+            "16"
+          ]
+        ],
+        "features": [
+          "Convertible sunbathing areas",
+          "High-end leisure layout",
+          "Large fuel capacity",
+          "Seating for 16",
+          "Zodiac Medline finish"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/medline-7-5/"
+      },
+      {
+        "id": "medline-9",
+        "category": "Medline",
+        "name": "MEDLINE 9",
+        "type": "Leisure rigid inflatable boat",
+        "image": "zodiac-medline9.webp",
+        "photo": true,
+        "summary": "The flagship Medline RIB at 8.90 metres, with capacity for 20 people and twin 350 HP engines. It features front and rear saloons that convert to sunbathing areas, a kitchen and a cabin with toilet.",
+        "specs": [
+          [
+            "Length",
+            "8.90 m"
+          ],
+          [
+            "Beam",
+            "3.06 m"
+          ],
+          [
+            "Weight",
+            "1,850 kg"
+          ],
+          [
+            "Maximum power",
+            "2 × 350 HP"
+          ],
+          [
+            "Fuel tank",
+            "400 l"
+          ],
+          [
+            "Maximum persons",
+            "20"
+          ]
+        ],
+        "features": [
+          "Front and rear convertible saloons",
+          "Kitchen with sink",
+          "Cabin with toilet",
+          "Twin-engine capability",
+          "High-capacity leisure layout"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/medline-9/"
+      },
+      {
+        "id": "open-42",
+        "category": "Open",
+        "name": "OPEN 4.2",
+        "type": "Multi-activity rigid inflatable boat",
+        "image": "zodiac-open42.webp",
+        "photo": true,
+        "summary": "A compact 4.2-metre open RIB with a 50 HP maximum rating and seating for four. It is designed for sporty, safe day boating, fishing and short coastal trips.",
+        "specs": [
+          [
+            "Length",
+            "4.20 m"
+          ],
+          [
+            "Beam",
+            "1.90 m"
+          ],
+          [
+            "Weight",
+            "270 kg"
+          ],
+          [
+            "Maximum power",
+            "50 HP"
+          ],
+          [
+            "Fuel tank",
+            "46 l"
+          ],
+          [
+            "Maximum persons",
+            "6"
+          ]
+        ],
+        "features": [
+          "Compact open layout",
+          "Storage under the console",
+          "Sporty handling",
+          "Easy to launch and tow",
+          "Suited to fishing and day trips"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/open-4-2/"
+      },
+      {
+        "id": "open-48",
+        "category": "Open",
+        "name": "OPEN 4.8",
+        "type": "Multi-activity rigid inflatable boat",
+        "image": "zodiac-open48.webp",
+        "photo": true,
+        "summary": "A 4.8-metre open RIB with an 80 HP maximum rating and comfortable seating for six. It offers more room than the OPEN 4.2 for day rides and coastal exploring.",
+        "specs": [
+          [
+            "Length",
+            "4.70 m"
+          ],
+          [
+            "Beam",
+            "2.05 m"
+          ],
+          [
+            "Weight",
+            "305 kg"
+          ],
+          [
+            "Maximum power",
+            "80 HP"
+          ],
+          [
+            "Fuel tank",
+            "46 l"
+          ],
+          [
+            "Maximum persons",
+            "6"
+          ]
+        ],
+        "features": [
+          "Open deck with comfortable seating",
+          "80 HP maximum power",
+          "Easy movement around the boat",
+          "Compact towing and storage footprint",
+          "Suited to day boating and fishing"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/open-4-8/"
+      },
+      {
+        "id": "pro-65",
+        "category": "Pro",
+        "name": "PRO 6.5",
+        "type": "Modular rigid inflatable boat",
+        "image": "zodiac-pro65.webp",
+        "photo": true,
+        "summary": "A 6.1-metre Pro RIB with a 150 HP maximum rating and capacity for 15 people. The modular layout can be configured with or without seats, console and other professional equipment.",
+        "specs": [
+          [
+            "Length",
+            "6.1 m"
+          ],
+          [
+            "Beam",
+            "2.54 m"
+          ],
+          [
+            "Weight",
+            "610 kg"
+          ],
+          [
+            "Maximum power",
+            "150 HP"
+          ],
+          [
+            "Fuel tank",
+            "200 l"
+          ],
+          [
+            "Maximum persons",
+            "15"
+          ]
+        ],
+        "features": [
+          "Modular professional layout",
+          "Configurable seating and console",
+          "Large fuel capacity",
+          "High person capacity",
+          "Zodiac Pro commercial heritage"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/pro-6-5/"
+      },
+      {
+        "id": "pro-7",
+        "category": "Pro",
+        "name": "PRO 7",
+        "type": "Modular rigid inflatable boat",
+        "image": "zodiac-pro7.webp",
+        "photo": true,
+        "summary": "A 6.90-metre Pro RIB with twin 130 HP engine capability and capacity for 16 people. It is a configurable platform for professional, patrol and utility use.",
+        "specs": [
+          [
+            "Length",
+            "6.90 m"
+          ],
+          [
+            "Beam",
+            "2.54 m"
+          ],
+          [
+            "Weight",
+            "790 kg"
+          ],
+          [
+            "Maximum power",
+            "2 × 130 HP"
+          ],
+          [
+            "Fuel tank",
+            "200 l"
+          ],
+          [
+            "Maximum persons",
+            "16"
+          ]
+        ],
+        "features": [
+          "Twin-engine capability",
+          "Modular deck and console configurations",
+          "Professional utility platform",
+          "Large fuel capacity",
+          "High person capacity"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/pro-7/"
+      },
+      {
+        "id": "pro-classic-750",
+        "category": "Pro",
+        "name": "PRO Classic 750",
+        "type": "Modular rigid inflatable boat",
+        "image": "zodiac-proclassic750.webp",
+        "photo": true,
+        "summary": "A 7.5-metre Pro Classic RIB with twin 150 HP engine capability and capacity for 20 people. The classic professional layout is configurable for different operational requirements.",
+        "specs": [
+          [
+            "Length",
+            "7.5 m"
+          ],
+          [
+            "Beam",
+            "2.9 m"
+          ],
+          [
+            "Weight",
+            "860 kg"
+          ],
+          [
+            "Maximum power",
+            "2 × 150 HP"
+          ],
+          [
+            "Fuel tank",
+            "Without integrated tank"
+          ],
+          [
+            "Maximum persons",
+            "20"
+          ]
+        ],
+        "features": [
+          "Classic professional RIB layout",
+          "Twin-engine capability",
+          "Configurable seating and console",
+          "High person capacity",
+          "Proven Zodiac Pro platform"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/pro-classic-750/"
+      },
+      {
+        "id": "pro-850",
+        "category": "Pro",
+        "name": "PRO 850",
+        "type": "Modular rigid inflatable boat",
+        "image": "zodiac-pro850.webp",
+        "photo": true,
+        "summary": "An 8.5-metre Pro RIB with twin 250 HP engine capability and capacity for 25 people. It is the largest model in the Pro range and is intended for demanding professional duties.",
+        "specs": [
+          [
+            "Length",
+            "8.5 m"
+          ],
+          [
+            "Beam",
+            "3 m"
+          ],
+          [
+            "Weight",
+            "1,450 kg"
+          ],
+          [
+            "Maximum power",
+            "2 × 250 HP"
+          ],
+          [
+            "Fuel tank",
+            "400 l"
+          ],
+          [
+            "Maximum persons",
+            "25"
+          ]
+        ],
+        "features": [
+          "Largest Pro model",
+          "Twin 250 HP engine capability",
+          "Large fuel capacity",
+          "Modular professional deck",
+          "High person and payload capacity"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/pro-850/"
+      },
+      {
+        "id": "yachtline-360",
+        "category": "Yachtline",
+        "name": "YACHTLINE 360",
+        "type": "Yacht tender and dinghy",
+        "image": "zodiac-yachtline360.webp",
+        "photo": true,
+        "summary": "A 3.6-metre Yachtline tender with a 40 HP maximum rating and seating for four. It is designed as a comfortable, well-equipped tender for yachts and sailboats.",
+        "specs": [
+          [
+            "Length",
+            "3.6 m"
+          ],
+          [
+            "Beam",
+            "1.77 m"
+          ],
+          [
+            "Weight",
+            "200 kg"
+          ],
+          [
+            "Maximum power",
+            "40 HP"
+          ],
+          [
+            "Fuel tank",
+            "35 l"
+          ],
+          [
+            "Maximum persons",
+            "4"
+          ]
+        ],
+        "features": [
+          "Comfortable bench seating",
+          "Yacht-quality finish",
+          "Compact tender footprint",
+          "Easy stowage and launching",
+          "Suited to yacht and sailboat use"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/yachtline-360/"
+      },
+      {
+        "id": "yachtline-400",
+        "category": "Yachtline",
+        "name": "YACHTLINE 400",
+        "type": "Yacht tender and dinghy",
+        "image": "zodiac-yachtline400.webp",
+        "photo": true,
+        "summary": "A 3.99-metre Yachtline tender with a 50 HP maximum rating and seating for five. It combines a comfortable, stable hull with the equipment expected of a premium yacht tender.",
+        "specs": [
+          [
+            "Length",
+            "3.99 m"
+          ],
+          [
+            "Beam",
+            "1.77 m"
+          ],
+          [
+            "Weight",
+            "218 kg"
+          ],
+          [
+            "Maximum power",
+            "50 HP"
+          ],
+          [
+            "Fuel tank",
+            "35 l"
+          ],
+          [
+            "Maximum persons",
+            "5"
+          ]
+        ],
+        "features": [
+          "Premium yacht tender layout",
+          "Comfortable seating for five",
+          "Stable inflatable collar",
+          "Compact storage footprint",
+          "Zodiac Yachtline equipment"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/yachtline-400/"
+      },
+      {
+        "id": "yachtline-440",
+        "category": "Yachtline",
+        "name": "YACHTLINE 440",
+        "type": "Yacht tender and dinghy",
+        "image": "zodiac-yachtline440.webp",
+        "photo": true,
+        "summary": "A 4.42-metre Yachtline tender with a 60 HP maximum rating and seating for six. It offers sporty handling and comfortable seating for coastal trips and yacht support.",
+        "specs": [
+          [
+            "Length",
+            "4.42 m"
+          ],
+          [
+            "Beam",
+            "1.86 m"
+          ],
+          [
+            "Weight",
+            "273 kg"
+          ],
+          [
+            "Maximum power",
+            "60 HP"
+          ],
+          [
+            "Fuel tank",
+            "57 l"
+          ],
+          [
+            "Maximum persons",
+            "6"
+          ]
+        ],
+        "features": [
+          "Sporty handling",
+          "Seating for six",
+          "Comfortable yacht tender layout",
+          "Suited to coves and coastal trips",
+          "Premium Zodiac finish"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/yachtline-440/"
+      },
+      {
+        "id": "yachtline-490",
+        "category": "Yachtline",
+        "name": "YACHTLINE 490",
+        "type": "Yacht tender and dinghy",
+        "image": "zodiac-yachtline490.webp",
+        "photo": true,
+        "summary": "A 4.91-metre Yachtline tender with a 90 HP maximum rating and seating for nine. It has the power and space to tow skiers and wakeboarders while remaining a practical yacht tender.",
+        "specs": [
+          [
+            "Length",
+            "4.91 m"
+          ],
+          [
+            "Beam",
+            "2.05 m"
+          ],
+          [
+            "Weight",
+            "390 kg"
+          ],
+          [
+            "Maximum power",
+            "90 HP"
+          ],
+          [
+            "Fuel tank",
+            "85 l"
+          ],
+          [
+            "Maximum persons",
+            "9"
+          ]
+        ],
+        "features": [
+          "Seating for nine",
+          "90 HP maximum power",
+          "Ski and wakeboard towing capability",
+          "Large fuel capacity for its class",
+          "Premium Yachtline equipment"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/boats/yachtline-490/"
+      },
+      {
+        "id": "cadet-aero",
+        "category": "Tender",
+        "name": "CADET AERO",
+        "type": "Inflatable tender with inflatable floor",
+        "image": "zodiac-cadet-aero.webp",
+        "photo": true,
+        "summary": "A high-end inflatable tender with an inflatable floor, available in sizes from 6 to 13 feet. It offers seating for four to six and outboard power from 3 to 15 HP.",
+        "specs": [
+          [
+            "Length",
+            "Up to 3.50 m"
+          ],
+          [
+            "Beam",
+            "1.34–1.72 m"
+          ],
+          [
+            "Weight",
+            "24–47 kg"
+          ],
+          [
+            "Maximum power",
+            "3–15 HP"
+          ],
+          [
+            "Maximum persons",
+            "2–6"
+          ],
+          [
+            "Floor",
+            "Inflatable"
+          ]
+        ],
+        "features": [
+          "Inflatable floor for light weight",
+          "Multiple sizes from 6 to 13 ft",
+          "Easy stowage on yachts and sailboats",
+          "Stable inflatable collar",
+          "Outboard power from 3 to 15 HP"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/tenders/cadet-aero/"
+      },
+      {
+        "id": "cadet-alu",
+        "category": "Tender",
+        "name": "CADET ALU",
+        "type": "Inflatable tender with aluminium floor",
+        "image": "zodiac-cadet-alu.webp",
+        "photo": true,
+        "summary": "A high-end inflatable tender with an aluminium floor, available in sizes from 2.70 to 3.50 metres. It offers seating for four to six and outboard power from 8 to 20 HP.",
+        "specs": [
+          [
+            "Length",
+            "Up to 3.50 m"
+          ],
+          [
+            "Beam",
+            "1.53–1.72 m"
+          ],
+          [
+            "Weight",
+            "46–65 kg"
+          ],
+          [
+            "Maximum power",
+            "8–20 HP"
+          ],
+          [
+            "Maximum persons",
+            "4–6"
+          ],
+          [
+            "Floor",
+            "Aluminium"
+          ]
+        ],
+        "features": [
+          "Aluminium floor for rigidity",
+          "Multiple sizes from 2.70 to 3.50 m",
+          "Easy stowage on yachts and sailboats",
+          "Stable inflatable collar",
+          "Outboard power from 8 to 20 HP"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/tenders/cadet-alu/"
+      },
+      {
+        "id": "nomad-rib-alu",
+        "category": "Tender",
+        "name": "NOMAD RIB ALU",
+        "type": "Aluminium-hull inflatable tender",
+        "image": "zodiac-nomad-rib-alu.webp",
+        "photo": true,
+        "summary": "A high-end inflatable tender with an aluminium hull and inflatable collar, available from 2.7 to 3.9 metres. It offers seating for 3 to 7 and outboard power from 10 to 30 HP.",
+        "specs": [
+          [
+            "Length",
+            "2.7–3.9 m"
+          ],
+          [
+            "Beam",
+            "1.68–1.70 m"
+          ],
+          [
+            "Weight",
+            "55–80 kg"
+          ],
+          [
+            "Maximum power",
+            "10–30 HP"
+          ],
+          [
+            "Maximum persons",
+            "3–7"
+          ],
+          [
+            "Hull",
+            "Aluminium"
+          ]
+        ],
+        "features": [
+          "Aluminium hull with inflatable collar",
+          "Compact and light for its size",
+          "Stable tender platform",
+          "Multiple sizes from 2.7 to 3.9 m",
+          "Outboard power from 10 to 30 HP"
+        ],
+        "source": "https://www.zodiac-nautic.com/en/tenders/nomad-rib-alu/"
       }
     ],
     "safe-at-sea": [
       {
         "id": "rescuerunner",
+        "category": "RescueRunner",
         "name": "RescueRunner",
         "type": "Professional search-and-rescue craft",
         "image": "safe-at-sea-rescuerunner.png",
@@ -1003,6 +2885,7 @@
       },
       {
         "id": "guardrunner",
+        "category": "GuardRunner",
         "name": "GuardRunner",
         "type": "Patrol and professional rescue craft",
         "image": "safe-at-sea-guardrunner.png",
@@ -1034,6 +2917,7 @@
       },
       {
         "id": "saferunner",
+        "category": "SafeRunner",
         "name": "SafeRunner",
         "type": "Beach and coastal rescue craft",
         "image": "safe-at-sea-saferunner.png",
@@ -1065,6 +2949,7 @@
       },
       {
         "id": "elecorunner",
+        "category": "ElEcoRunner",
         "name": "ElEcoRunner",
         "type": "Electric search-and-rescue craft",
         "image": "safe-at-sea-elecorunner.jpeg",
@@ -1094,43 +2979,296 @@
           "Six watertight hull sections"
         ],
         "source": "https://www.safeatsea.se/elecorunner/"
+      },
+      {
+        "id": "grx",
+        "category": "GRX",
+        "name": "GRX",
+        "type": "High-performance search-and-rescue craft",
+        "image": "safe-at-sea-grx.jpg",
+        "photo": true,
+        "summary": "A fast, stable rescue craft designed for brown-water, coastal and helicopter-supported operations. The Polyurea-protected hull and sponson arrangement provide high stability and reserve buoyancy.",
+        "specs": [
+          [
+            "Length",
+            "3.75 m"
+          ],
+          [
+            "Beam",
+            "1.53 m"
+          ],
+          [
+            "Weight",
+            "Approx. 395 kg"
+          ],
+          [
+            "Speed",
+            "Approx. 50 knots"
+          ],
+          [
+            "Fuel capacity",
+            "70 L + 37 L"
+          ],
+          [
+            "Range",
+            "Approx. 119 NM"
+          ],
+          [
+            "Operators",
+            "1–3"
+          ],
+          [
+            "Engine",
+            "1.9 L four-cylinder four-stroke"
+          ]
+        ],
+        "features": [
+          "Rigid or inflatable Polyurea-protected sponson",
+          "Virtually unsinkable hull and sponson arrangement",
+          "Integrated extra fuel tank for extended range",
+          "Lifting eyes for crane or helicopter handling",
+          "Aft work and loading platform",
+          "NVG and night-operation installations",
+          "Reduced infrared, noise and reflection signature",
+          "Separated auxiliary electrical and battery circuits"
+        ],
+        "source": "https://www.safeatsea.se/grx/"
+      },
+      {
+        "id": "searanger",
+        "category": "SeaRanger",
+        "name": "SeaRanger",
+        "type": "Shallow-water search-and-rescue boat",
+        "image": "safe-at-sea-searanger.jpg",
+        "photo": true,
+        "summary": "A search-and-rescue boat developed with South Africa's National Sea Rescue Institute for extreme operations in shallow and rough water. The large sponson and low aft platform support recovery work with one to 3 crew and up to four rescued persons.",
+        "specs": [
+          [
+            "Crew",
+            "1–3"
+          ],
+          [
+            "Rescued persons",
+            "1–4"
+          ],
+          [
+            "Carrying capacity",
+            "546 kg"
+          ],
+          [
+            "Hull",
+            "Fibreglass below the waterline"
+          ],
+          [
+            "Platform",
+            "Low-profile aft work and rescue platform"
+          ]
+        ],
+        "features": [
+          "Large sponson for stability in rough water",
+          "Shallow-water and extreme-operation capability",
+          "Low-profile aft work and rescue platform",
+          "Extra non-slip mat",
+          "High carrying capacity",
+          "Developed with the National Sea Rescue Institute"
+        ],
+        "source": "https://www.safeatsea.se/searanger/"
+      },
+      {
+        "id": "rescuerunner-cradle",
+        "category": "Launch & Recovery",
+        "name": "RescueRunner Cradle",
+        "type": "Floating launch and recovery cradle",
+        "image": "safe-at-sea-rescuerunner-cradle.jpg",
+        "photo": true,
+        "summary": "A floating cradle that enables safe launch and recovery of a RescueRunner or GuardRunner from a mother vessel. It is proven in significant wave heights up to 3 metres and doubles as onboard storage.",
+        "specs": [
+          [
+            "Compatibility",
+            "RescueRunner and GuardRunner"
+          ],
+          [
+            "Material",
+            "Polyethylene"
+          ],
+          [
+            "Operation",
+            "Drive-through launch and recovery"
+          ],
+          [
+            "Sea state",
+            "Tested up to 3 m significant wave height"
+          ],
+          [
+            "Installation",
+            "Mother vessel or ferry"
+          ]
+        ],
+        "features": [
+          "Floating polyethylene cradle",
+          "Drive-through launch and recovery",
+          "Tested in up to 3 m significant wave height",
+          "Provides onboard storage",
+          "Lightweight compared with a fast rescue boat"
+        ],
+        "source": "https://www.safeatsea.se/equipment/rescuerunner-cradle/"
+      },
+      {
+        "id": "stern-rescuerunner-cradle",
+        "category": "Launch & Recovery",
+        "name": "Stern RescueRunner Cradle",
+        "type": "Stern-mounted launch and recovery cradle",
+        "image": "safe-at-sea-stern-rescuerunner-cradle.jpg",
+        "photo": true,
+        "summary": "A compact cradle for launching and recovering a RescueRunner from the stern of a mother vessel, including at speed. It converts an existing patrol vessel for RescueRunner operations.",
+        "specs": [
+          [
+            "Compatibility",
+            "RescueRunner"
+          ],
+          [
+            "Mounting",
+            "Mother vessel stern"
+          ],
+          [
+            "Material",
+            "Polyethylene"
+          ],
+          [
+            "Operation",
+            "Launch and recovery underway"
+          ],
+          [
+            "Maintenance",
+            "Low"
+          ]
+        ],
+        "features": [
+          "Stern-mounted installation",
+          "Launch and recovery while the mother vessel is underway",
+          "Lightweight polyethylene construction",
+          "Low maintenance",
+          "Provides secure onboard storage"
+        ],
+        "source": "https://www.safeatsea.se/equipment/small-rescuerunner-cradle/"
+      },
+      {
+        "id": "rescuerunner-trailer",
+        "category": "Launch & Recovery",
+        "name": "Standard RescueRunner Trailer",
+        "type": "Road trailer for RescueRunner",
+        "image": "safe-at-sea-rescuerunner-trailer.jpg",
+        "photo": true,
+        "summary": "A galvanized road trailer that lets one person launch and recover a RescueRunner. It was developed with the Swedish Sea Rescue Society and has a tiltable cradle and sealed wheel bearings.",
+        "specs": [
+          [
+            "Compatibility",
+            "RescueRunner"
+          ],
+          [
+            "Construction",
+            "Galvanized chassis"
+          ],
+          [
+            "Launch",
+            "One-person operation"
+          ],
+          [
+            "Cradle",
+            "Tiltable"
+          ],
+          [
+            "Compliance",
+            "EU regulations"
+          ],
+          [
+            "Options",
+            "Polyethylene utility boxes"
+          ]
+        ],
+        "features": [
+          "One-person launch and recovery",
+          "Tiltable cradle",
+          "Galvanized chassis for harsh conditions",
+          "Water-sealed wheel bearings",
+          "EU-compliant design",
+          "Optional storage boxes"
+        ],
+        "source": "https://www.safeatsea.se/equipment/rescuerunner-trailer/"
+      },
+      {
+        "id": "quad-trailer",
+        "category": "Launch & Recovery",
+        "name": "Quad/ATV Trailer",
+        "type": "Off-road trailer for RescueRunner",
+        "image": "safe-at-sea-quad-trailer.png",
+        "photo": true,
+        "summary": "An off-road trailer that allows a RescueRunner to be towed by a quad bike or ATV close to the launch site. It supports beach and remote-area operations where a road vehicle cannot reach the water.",
+        "specs": [
+          [
+            "Compatibility",
+            "RescueRunner"
+          ],
+          [
+            "Towing",
+            "Quad bike or ATV"
+          ],
+          [
+            "Use",
+            "Off-road and beach launch"
+          ],
+          [
+            "Application",
+            "Remote search-and-rescue operations"
+          ]
+        ],
+        "features": [
+          "Off-road towing with a quad or ATV",
+          "Launch closer to the mission area",
+          "Suited to beach and remote operations",
+          "Compact and manoeuvrable",
+          "Designed for RescueRunner transport"
+        ],
+        "source": "https://www.safeatsea.se/equipment/quad-trailer/"
       }
     ]
   },
   "categories": [
     {
       "id": "diving",
-      "name": "Diving Equipment",
+      "name": "Diving Systems",
       "url": "diving-equipments.html",
       "companies": [
         "jfd",
-        "seacraft",
-        "shark-marine"
+        "shark-marine",
+        "seacraft-military",
+        "seacraft"
       ],
-      "summary": "Explore JFD life-support systems, Seacraft diver propulsion vehicles and Shark Marine underwater navigation equipment.",
+      "summary": "Explore military and recreational diving systems from JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational).",
       "image": "seacraft-future.png",
       "tags": [
         "Rebreathers",
         "DPVs",
         "Navigation"
       ],
-      "product_count": 20
+      "product_count": 33
     },
     {
       "id": "parachute",
-      "name": "Parachute Systems",
+      "name": "Aerial Delivery Systems",
       "url": "parachute-systems.html",
       "companies": [
-        "fxc"
+        "fxc",
+        "ballenger-international"
       ],
-      "summary": "Explore FXC personnel parachutes and automatic activation devices, with individual specifications and key features.",
+      "summary": "Explore military aerial delivery systems from FXC (Military) and sport parachute systems from Ballenger International (Sports).",
       "image": "fxc-mc4.jpg",
       "tags": [
-        "MC-4",
-        "T-10D",
-        "Activation devices"
+        "Personnel parachutes",
+        "Cargo airdrop",
+        "Sport systems"
       ],
-      "product_count": 4
+      "product_count": 18
     },
     {
       "id": "boats",
@@ -1140,58 +3278,109 @@
         "zodiac-nautic",
         "safe-at-sea"
       ],
-      "summary": "Explore Zodiac Nautic inflatable boats and RIBs, alongside Safe at Sea rescue craft and support systems.",
+      "summary": "Explore inflatable boats and rigid inflatable boats from Zodiac Nautic (IB & RHIB) and rescue craft from Safe at Sea (TIC & TWC).",
       "image": "zodiac-open55.webp",
       "tags": [
         "Inflatable boats",
         "RIBs",
         "Rescue craft"
       ],
-      "product_count": 8
+      "product_count": 34
     }
   ],
   "company_profiles": {
     "jfd": {
-      "name": "JFD",
+      "name": "JFD (Military)",
       "url": "jfd.html",
       "logo": "jfd-logo.jpg",
       "summary": "Diving rebreathers and underwater life-support systems.",
-      "category": "diving"
+      "category": "diving",
+      "product_categories": [
+        "Rebreather",
+        "Cowan",
+        "Submarine Rescue Vehicle (SRV)",
+        "Tactical Delivery"
+      ]
     },
     "seacraft": {
-      "name": "Seacraft",
+      "name": "Seacraft (Recreational)",
       "url": "seacraft.html",
       "logo": "seacraft-logo.png",
-      "summary": "Diver propulsion vehicles and underwater navigation.",
+      "summary": "Recreational and technical diver propulsion vehicles and underwater navigation.",
+      "category": "diving",
+      "product_categories": [
+        "Scooters",
+        "Navigation"
+      ]
+    },
+    "seacraft-military": {
+      "name": "Seacraft (Military)",
+      "url": "seacraft-military.html",
+      "logo": "seacraft-military-logo.jpg",
+      "summary": "Military and special-purpose diver propulsion, craft and navigation systems.",
       "category": "diving"
     },
     "shark-marine": {
-      "name": "Shark Marine",
+      "name": "Shark Marine (Military)",
       "url": "shark-marine.html",
       "logo": "shark-marine-logo.png",
       "summary": "Underwater navigation systems, sonar imaging and diver communications.",
-      "category": "diving"
+      "category": "diving",
+      "product_categories": [
+        "Handheld",
+        "Diver delivery"
+      ]
     },
     "fxc": {
-      "name": "FXC",
+      "name": "FXC (Military)",
       "url": "fxc.html",
       "logo": "fxc-logo.jpg",
       "summary": "Personnel parachutes and automatic activation devices.",
+      "category": "parachute",
+      "product_categories": [
+        "ACES II",
+        "Automatic activation devices",
+        "Cargo release and payload/UAV",
+        "Parachute systems"
+      ]
+    },
+    "ballenger-international": {
+      "name": "Ballenger International (Sports)",
+      "url": "ballenger-international.html",
+      "logo": "ballenger-international-logo.png",
+      "summary": "Sport parachute systems and integrated personnel parachute equipment.",
       "category": "parachute"
     },
     "zodiac-nautic": {
-      "name": "Zodiac Nautic",
+      "name": "Zodiac Nautic (IB & RHIB)",
       "url": "zodiac-nautic.html",
       "logo": "zodiac-logo.jpg",
       "summary": "Inflatable boats and rigid inflatable boats (RIBs).",
-      "category": "boats"
+      "category": "boats",
+      "product_categories": [
+        "XCC",
+        "Medline",
+        "Open",
+        "Pro",
+        "Yachtline",
+        "Tender"
+      ]
     },
     "safe-at-sea": {
-      "name": "Safe at Sea",
+      "name": "Safe at Sea (TIC & TWC)",
       "url": "safe-at-sea.html",
       "logo": "safe-at-sea-logo.jpeg",
       "summary": "Compact rescue craft and operator support systems.",
-      "category": "boats"
+      "category": "boats",
+      "product_categories": [
+        "RescueRunner",
+        "GuardRunner",
+        "SafeRunner",
+        "ElEcoRunner",
+        "GRX",
+        "SeaRanger",
+        "Launch & Recovery"
+      ]
     }
   }
 }

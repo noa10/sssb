@@ -45,6 +45,10 @@ function buildCatalogue(catalogue) {
     const summary = requiredText(profile.summary, 'company summary');
     const category = categories.get(profile.category);
     if (!category || !PAGE.test(profile.url || '')) throw new Error(`Invalid category or website page: ${companyId}`);
+    const rawProductCategories = profile.product_categories === undefined ? [] : profile.product_categories;
+    if (!Array.isArray(rawProductCategories)) throw new Error(`Invalid product categories: ${companyId}`);
+    const productCategories = rawProductCategories.map((name) => requiredText(name, 'product category', 120));
+    if (new Set(productCategories).size !== productCategories.length) throw new Error(`Duplicate product category: ${companyId}`);
     const page = `/${profile.url}`;
     const sourceName = `SSSB website catalogue: ${company}`;
     const names = [];
@@ -55,6 +59,11 @@ function buildCatalogue(catalogue) {
       seen.add(key);
       const name = requiredText(product.name, 'product name', 160);
       const type = requiredText(product.type, 'product type', 200);
+      const productCategory = product.category === undefined ? '' : requiredText(product.category, 'product category', 120);
+      if (productCategories.length && !productCategories.includes(productCategory)) {
+        throw new Error(`Product category is missing or unknown: ${key}`);
+      }
+      if (!productCategories.length && productCategory) throw new Error(`Product category is not defined: ${companyId}`);
       const description = requiredText(product.summary, 'product summary');
       const source = requiredText(product.source, 'manufacturer source', 2048);
       let url;
@@ -74,6 +83,7 @@ function buildCatalogue(catalogue) {
         `Manufacturer: ${company}`,
         `Product: ${name}`,
         `Product type: ${type}`,
+        ...(productCategory ? [`Product category: ${productCategory}`] : []),
         `Catalogue category: ${category}`,
         `Description: ${description}`,
         `Specifications:\n${specs.join('\n')}${note}`,
@@ -91,6 +101,7 @@ function buildCatalogue(catalogue) {
     entries.push(catalogueEntry(key, `${company} company profile`, 'company', [
       `Manufacturer: ${company}`,
       `Catalogue category: ${category}`,
+      ...(productCategories.length ? [`Product categories: ${productCategories.join(', ')}`] : []),
       `Overview: ${summary}`,
       `Products in the SSSB website catalogue: ${names.join(', ')}.`,
       `SSSB company page: ${page}`,

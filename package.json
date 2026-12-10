@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node app.js",
+    "dev": "node --env-file=.env app.js",
     "migrate": "node scripts/migrate.js",
     "staff": "node scripts/create-staff.js",
     "catalogue": "node scripts/import-catalogue.js",

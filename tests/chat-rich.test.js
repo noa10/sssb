@@ -49,7 +49,7 @@ test('product cards use current published catalogue rows and survive reloads', a
   assert.deepEqual(first, second);
   assert.equal(first[0].products.length, 1);
   assert.deepEqual(first[0].products[0], {
-    name: 'FXC MC-4', type: 'Ram-air personnel parachute system', url: '/fxc.html#mc4',
+    name: 'FXC (Military) MC-4', type: 'Ram-air personnel parachute system', url: '/fxc.html#mc4',
     image: '/assets/img/products/fxc-mc4.jpg',
     manufacturerUrl: 'https://www.fxcguardian.com/product/mc-4-parachute-system/'
   });
@@ -72,6 +72,19 @@ test('retired and unrelated products do not produce cards', async () => {
   await addProductReferences(pool, [{ role: 'user', status: 'answered', content: 'MC-4' }]);
   assert.equal(pool.calls, before);
 });
+
+test('short model names shared by twin companies need the full company name', async () => {
+  const pool = cataloguePool([
+    product('seacraft', 'go', 'GO!', 'Compact diver propulsion vehicle'),
+    product('seacraft-military', 'go', 'GO!', 'Military diver propulsion craft'),
+    product('safe-at-sea', 'grx', 'GRX', 'Launch and recovery system')
+  ]);
+  assert.equal((await addProductReferences(pool, [answer('Consider Seacraft GO!')]))[0].products, undefined);
+  assert.equal((await addProductReferences(pool, [answer('Consider Seacraft (Recreational) GO!')]))[0].products[0].url, '/seacraft.html#go');
+  assert.equal((await addProductReferences(pool, [answer('Consider Seacraft (Military) GO!')]))[0].products[0].url, '/seacraft-military.html#go');
+  assert.equal((await addProductReferences(pool, [answer('The GRX handles launch and recovery.')]))[0].products[0].url, '/safe-at-sea.html#grx');
+});
+
 
 test('staff edits can remove a manufacturer link or retire a product', async () => {
   const record = product('fxc', 'mc4', 'MC-4', 'Ram-air personnel parachute system', {
