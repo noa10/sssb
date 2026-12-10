@@ -391,6 +391,43 @@ test('an unsigned enquiry retains its product through sign-in and chat creation'
   assert.equal(chat.find('#sssb-quotation-product').value, 'jfd/shadow');
 });
 
+test('forgot password mode sends a recovery request and returns to sign-in', async (t) => {
+  const state = { signedIn: false, conversation: null, messages: [] };
+  let forgotPayload = null;
+  const message = 'If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.';
+  const chat = createChat('https://example.test/contact.html', {
+    state,
+    intercept: (url, requestOptions) => {
+      if (url === '/api/customer/password/forgot') {
+        forgotPayload = JSON.parse(requestOptions.body);
+        return response({ ok: true, message });
+      }
+    }
+  });
+  t.after(() => chat.dom.window.close());
+
+  chat.find('.chat-launcher').click();
+  await waitFor(() => !chat.find('[data-chat-tab="account"]').disabled);
+  chat.find('[data-chat-tab="account"]').click();
+  await waitFor(() => !chat.find('.chat-account-login').disabled);
+  chat.find('.chat-account-login').click();
+  assert.equal(chat.find('.chat-account-forgot').hidden, false);
+  chat.find('.chat-account-forgot').click();
+
+  assert.equal(chat.find('.chat-account-heading').textContent, 'Reset your password');
+  assert.equal(chat.find('.chat-account-submit').textContent, 'Send reset link');
+  assert.equal(chat.find('#sssb-account-password').closest('label').hidden, true);
+  assert.equal(chat.find('.chat-account-confirm-label').hidden, true);
+  chat.find('#sssb-account-email').value = ' Test@Example.com ';
+  chat.find('.chat-account-form').dispatchEvent(new chat.window.Event('submit', { bubbles: true, cancelable: true }));
+
+  await waitFor(() => forgotPayload && chat.find('.chat-account-heading').textContent === 'Sign in');
+  assert.deepEqual(forgotPayload, { email: 'Test@Example.com' });
+  assert.equal(chat.find('.chat-status').hidden, false);
+  assert.equal(chat.find('.chat-status').textContent, message);
+  assert.equal(chat.state.requests.some((request) => request.url === '/api/customer/login' && request.method === 'POST'), false);
+});
+
 test('signing out clears contact-page enquiry context before another account signs in', async (t) => {
   const catalogue = { companies: [{ key: 'jfd', name: 'JFD (Military)', products: [
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }

@@ -1,6 +1,6 @@
 # Plesk setup and operation
 
-This is a Node.js 22 application with MariaDB 10.5. It adds a visitor chat and a protected staff dashboard to the existing website. It does not send email or WhatsApp messages: visitors choose whether to send a message using their own apps. The AI provider is disabled until configured. Never expose API keys or database credentials in files under the public document root.
+This is a Node.js 22 application with MariaDB 10.5. It adds a visitor chat and a protected staff dashboard to the existing website. It sends customer password-reset emails when SMTP is configured; quotation and enquiry notifications still rely on visitors choosing to send a message using their own apps. The AI provider is disabled until configured. Never expose API keys or database credentials in files under the public document root.
 
 ## Before deploying
 
@@ -45,7 +45,7 @@ Plesk Git commonly uses a separate repository and deployment directory; a succes
 5. Restart the Node app. Visit `/admin` over HTTPS, sign in, add reviewed company/product content and upload approved searchable text PDFs. Items default to draft in the dashboard workflow; publish only content approved for public use. To add the website catalogue, follow the catalogue import and product sync steps below. Test the visitor chat and staff review.
 6. Test direct URLs for `.env`, `.git`, server source, migration files and unapproved documents. All must be inaccessible. Test a visitor cannot access another conversation or staff data. Plesk may serve `public/` directly, so protect secrets at the actual document-root boundary, not just through Node routing.
 
-The application requires outbound HTTPS to the chosen AI provider. A database outage stops new requests; provider errors leave the enquiry visible to staff. The email and WhatsApp links use the visitor's own apps; check the destinations before launch. Avoid testing live AI without considering provider charges.
+The application requires outbound HTTPS to the chosen AI provider. A database outage stops new requests; provider errors leave the enquiry visible to staff. Password recovery requires outbound SMTP access. The email and WhatsApp links use the visitor's own apps; check the destinations before launch. Avoid testing live AI without considering provider charges.
 
 New conversations begin with a saved welcome message. Standalone greetings and common misspellings are handled locally. When a product search has no matches, it can retry an unambiguous one-character typo in published titles; model numbers remain exact. If no source is found, the configured AI may classify the visitor's message as a greeting, thanks, help request or small talk. Only a fixed conversational reply or a request for clarification is shown in that case; this classification may incur provider charges. If the provider is unavailable, the app falls back to the clarification.
 
@@ -71,7 +71,15 @@ node scripts/migrate.js 004_customer_profiles.sql
 
 It adds the profile columns and copies details from the most recent linked conversation into existing accounts that do not have them. Review the migration before running it and back up the database first.
 
-Customer email addresses are not verified, and the application cannot send password-reset emails. Someone could register an address they do not control, and customers who forget their password cannot currently recover their account. Arrange a suitable verification and recovery process before relying on these accounts in production.
+Apply `008_customer_password_resets.sql` to enable password recovery, using `npm run migrate` or on an existing installation:
+
+```bash
+node scripts/migrate.js 008_customer_password_resets.sql
+```
+
+Password recovery sends a single-use link that expires after 30 minutes. Configure either `SMTP_URL`, or `SMTP_HOST` with `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` and `SMTP_PASSWORD`. Set `MAIL_FROM` to a sender address accepted by the mail service and keep `CONTACT_EMAIL` set for replies. Test delivery and spam handling before launch. Without SMTP, development logs the reset link instead of sending it, while production returns the same generic response but does not deliver an email.
+
+Customer email addresses are not verified. Someone could register an address they do not control, so password recovery depends on control of that mailbox. Arrange a suitable verification process before relying on these accounts in production.
 
 A conversation expires 30 days after it was started, regardless of later activity. Both customer and staff views stop showing its messages at the cutoff. The application deletes expired user and assistant message rows on startup and then approximately every 15 minutes while the Node process is running. Conversations and their enquiry contact details remain available to staff. Starting this version will also delete messages in existing conversations that are already 30 days old. This cleanup does not remove information retained in database backups, server logs or by an AI provider; manage those retention periods separately.
 

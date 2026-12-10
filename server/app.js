@@ -8,6 +8,7 @@ const { createProvider, requiresHandoff, filterAnswer, HANDOFF, UNKNOWN } = requ
 const { indexChunks, extractPdf, searchKnowledge, retrievalQuery } = require('./knowledge');
 const { catalogueRequest, catalogueAnswer } = require('./catalogue-chat');
 const { createCustomerService, customerProfile, validProfile } = require('./customer');
+const { createMailer } = require('./mail');
 const { normaliseQuotation, submitQuotation, listQuotations, quotationConversationIds } = require('./quotations');
 const { RETENTION_DAYS } = require('./retention');
 const { isOneTypo } = require('./text');
@@ -22,6 +23,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ALLOWED_PAGES = new Set([
   'index.html', 'about.html', 'contact.html', 'diving-equipments.html', 'inflatable-boats.html',
   'other-tradings.html', 'our-policy.html', 'parachute-systems.html', 'privacy.html', 'products.html',
+  'reset-password.html',
   ...catalogueMeta.companies.map((company) => company.page)
 ]);
 const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -71,15 +73,16 @@ const knowledgeItem = (row) => ({ id: String(row.id), title: row.title, kind: ro
 function config(env) {
   const production = env.NODE_ENV === 'production';
   if (production && (!env.APP_ORIGIN || new URL(env.APP_ORIGIN).protocol !== 'https:')) throw new Error('APP_ORIGIN must be an HTTPS origin in production');
+  const appOrigin = env.APP_ORIGIN ? new URL(env.APP_ORIGIN).origin : 'http://localhost:3000';
   const uploadDir = path.resolve(env.UPLOAD_DIR || path.join(ROOT, 'uploads'));
   const publicDir = path.resolve(ROOT, 'public');
   if (uploadDir === publicDir || uploadDir.startsWith(publicDir + path.sep)) throw new Error('UPLOAD_DIR must be outside public');
   let whatsappUrl = null;
   if (env.WHATSAPP_NUMBER && /^\d{8,15}$/.test(env.WHATSAPP_NUMBER)) whatsappUrl = `https://wa.me/${env.WHATSAPP_NUMBER}`;
-  return { production, uploadDir, publicDir, whatsappUrl, contactEmail: env.CONTACT_EMAIL && EMAIL.test(env.CONTACT_EMAIL) ? env.CONTACT_EMAIL : 'info@semenanjungselatan.com' };
+  return { production, appOrigin, uploadDir, publicDir, whatsappUrl, contactEmail: env.CONTACT_EMAIL && EMAIL.test(env.CONTACT_EMAIL) ? env.CONTACT_EMAIL : 'info@semenanjungselatan.com' };
 }
 
-function createApp({ pool, provider = createProvider(), env = process.env }) {
+function createApp({ pool, provider = createProvider(), env = process.env, mailer = createMailer(env) }) {
   if (!pool) throw new Error('Database pool required');
   const settings = config(env);
   const csrf = csrfFor(env);
@@ -99,7 +102,7 @@ function createApp({ pool, provider = createProvider(), env = process.env }) {
       throw error;
     }
   };
-  const customers = createCustomerService(pool);
+  const customers = createCustomerService(pool, { mailer, appOrigin: settings.appOrigin });
   const visitor = async (req) => customers.conversation(req, await customers.customer(req));
   const messagesFor = async (id) => {
     const [rows] = await pool.execute(

@@ -491,9 +491,9 @@
       '          <label for="sssb-account-password">Password<input id="sssb-account-password" name="password" type="password" autocomplete="current-password" maxlength="1024" required></label>',
       '          <label class="chat-account-confirm-label" for="sssb-account-confirm" hidden>Confirm password<input id="sssb-account-confirm" name="confirm" type="password" autocomplete="new-password" maxlength="1024"></label>',
       '        </div>',
-      '        <p class="chat-account-help" hidden>Use at least 8 characters. Password recovery by email is not available.</p>',
+      '        <p class="chat-account-help" hidden>Use at least 8 characters.</p>',
       '        <button class="btn btn--primary chat-submit chat-account-submit" type="submit">Sign in</button>',
-      '        <div class="chat-account-form-actions"><button class="chat-account-switch" type="button">Create an account</button><button class="chat-account-cancel" type="button">Back to chat</button></div>',
+      '        <div class="chat-account-form-actions"><button class="chat-account-switch" type="button">Create an account</button><button class="chat-account-forgot" type="button">Forgot password?</button><button class="chat-account-cancel" type="button">Back to chat</button></div>',
       '      </form>',
       '      <form class="chat-profile-form" hidden>',
       '        <p class="chat-form-heading">Account details</p>',
@@ -642,11 +642,13 @@
     var accountProfileLabels = widget.querySelectorAll(".chat-account-profile-label");
     var accountEmailInput = widget.querySelector("#sssb-account-email");
     var accountPassword = widget.querySelector("#sssb-account-password");
+    var accountPasswordLabel = accountPassword.closest("label");
     var accountConfirm = widget.querySelector("#sssb-account-confirm");
     var accountConfirmLabel = widget.querySelector(".chat-account-confirm-label");
     var accountHelp = widget.querySelector(".chat-account-help");
     var accountSubmit = widget.querySelector(".chat-account-submit");
     var accountSwitch = widget.querySelector(".chat-account-switch");
+    var accountForgot = widget.querySelector(".chat-account-forgot");
     var accountCancel = widget.querySelector(".chat-account-cancel");
     var profileForm = widget.querySelector(".chat-profile-form");
     var profileName = widget.querySelector("#sssb-profile-name");
@@ -2321,6 +2323,7 @@
       accountForm.reset();
       var saved = guestConversation || {};
       accountEmailInput.value = previousEmail || saved.email || "";
+      var forgotten = mode === "forgot";
       var registering = mode === "register";
       accountProfileLabels.forEach(function (label) { label.hidden = !registering; });
       accountName.required = registering;
@@ -2331,14 +2334,21 @@
         accountPhone.value = saved.phone || "";
         accountCompany.value = saved.company || "";
       }
-      accountHeading.textContent = registering ? "Create account" : "Sign in";
-      accountDescription.textContent = registering
-        ? "Create an account to start and return to your conversations."
-        : "Continue your conversation with our assistant.";
-      accountSubmit.textContent = registering ? "Create account" : "Sign in";
-      accountSwitch.textContent = registering ? "Already have an account? Sign in" : "New here? Create an account";
+      accountHeading.textContent = forgotten ? "Reset your password" : registering ? "Create account" : "Sign in";
+      accountDescription.textContent = forgotten
+        ? "Enter the email address for your account and we will send you a reset link."
+        : registering
+          ? "Create an account to start and return to your conversations."
+          : "Continue your conversation with our assistant.";
+      accountSubmit.textContent = forgotten ? "Send reset link" : registering ? "Create account" : "Sign in";
+      accountSwitch.textContent = forgotten
+        ? "Back to sign in"
+        : registering ? "Already have an account? Sign in" : "New here? Create an account";
+      accountForgot.hidden = mode !== "login";
+      accountPasswordLabel.hidden = forgotten;
       accountPassword.autocomplete = registering ? "new-password" : "current-password";
-      accountPassword.minLength = mode === "register" ? 8 : 1;
+      accountPassword.minLength = forgotten ? 0 : registering ? 8 : 1;
+      accountPassword.required = !forgotten;
       accountConfirmLabel.hidden = mode !== "register";
       accountConfirm.required = mode === "register";
       accountHelp.hidden = mode !== "register";
@@ -2361,7 +2371,10 @@
 
     accountLogin.addEventListener("click", function () { setAccountMode("login"); });
     accountRegister.addEventListener("click", function () { setAccountMode("register"); });
-    accountSwitch.addEventListener("click", function () { setAccountMode(accountMode === "register" ? "login" : "register"); });
+    accountSwitch.addEventListener("click", function () {
+      setAccountMode(accountMode === "register" || accountMode === "forgot" ? "login" : "register");
+    });
+    accountForgot.addEventListener("click", function () { setAccountMode("forgot"); });
     accountCancel.addEventListener("click", function () {
       var returnToDraft = startRequested && draftChat;
       startRequested = false;
@@ -2406,6 +2419,30 @@
         return;
       }
       var mode = accountMode;
+      if (mode === "forgot") {
+        busy = true;
+        stopPolling();
+        updateControls();
+        setStatus("Sending reset link…", false);
+        var resetMessage = "";
+        var resetFailure = "";
+        try {
+          var resetResult = await postJSON("/api/customer/password/forgot", { email: accountEmailInput.value.trim() });
+          resetMessage = resetResult && typeof resetResult.message === "string" ? resetResult.message : "";
+        } catch (error) {
+          resetFailure = error.data && typeof error.data.error === "string"
+            ? error.data.error
+            : "We could not send the reset link. Please try again.";
+        }
+        finishOperation();
+        if (resetFailure) {
+          setStatus(resetFailure, true);
+        } else {
+          setAccountMode("login");
+          setStatus(resetMessage || "If an account exists for that email, a password reset link has been sent.", false);
+        }
+        return;
+      }
       var failure = "";
       var profile = null;
       if (mode === "register") {
