@@ -77,19 +77,21 @@ Apply `008_customer_password_resets.sql` to enable password recovery, using `npm
 node scripts/migrate.js 008_customer_password_resets.sql
 ```
 
-Password recovery sends a single-use link that expires after 30 minutes. Configure either `SMTP_URL`, or `SMTP_HOST` with `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` and `SMTP_PASSWORD`. Set `MAIL_FROM` to a sender address accepted by the mail service and keep `CONTACT_EMAIL` set for replies. Test delivery and spam handling before launch. Without SMTP, development logs the reset link instead of sending it, while production returns the same generic response but does not deliver an email.
+The table has a unique customer index so a new request replaces the previous reset link. If an earlier draft of this migration was already applied with the non-unique `idx_customer_password_resets_customer` index, replace it with `uq_customer_password_resets_customer` before deploying.
+
+Password recovery sends a single-use link that expires after 30 minutes. Configure either `SMTP_URL` (an `smtp://` or `smtps://` URL), or `SMTP_HOST` with `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` and `SMTP_PASSWORD`. Set `MAIL_FROM` to a sender address accepted by the mail service and keep `CONTACT_EMAIL` set for replies. Test delivery and spam handling before launch. Without SMTP, development logs the reset link instead of sending it, while production returns the same generic response but does not deliver an email.
 
 Customer email addresses are not verified. Someone could register an address they do not control, so password recovery depends on control of that mailbox. Arrange a suitable verification process before relying on these accounts in production.
 
 A conversation expires 30 days after it was started, regardless of later activity. Both customer and staff views stop showing its messages at the cutoff. The application deletes expired user and assistant message rows on startup and then approximately every 15 minutes while the Node process is running. Conversations and their enquiry contact details remain available to staff. Starting this version will also delete messages in existing conversations that are already 30 days old. This cleanup does not remove information retained in database backups, server logs or by an AI provider; manage those retention periods separately.
 
-For cleanup when the web process is stopped or idle, configure a Plesk scheduled task to run `scripts/purge-expired-messages.js` every 15 minutes using Node.js 22 and the same database environment as the app. For example, if the application's private `.env` file contains that environment, the task can run:
+For cleanup when the web process is stopped or idle, configure a Plesk scheduled task to run `scripts/purge-expired-messages.js` every 15 minutes using Node.js 22 and the same database environment as the app. The script removes expired chat messages and expired password reset tokens. For example, if the application's private `.env` file contains that environment, the task can run:
 
 ```bash
 node --env-file=/test.semenanjungselatan.com/.env /test.semenanjungselatan.com/scripts/purge-expired-messages.js
 ```
 
-Use the Node.js 22 executable path provided by the host if `node` in scheduled tasks resolves to another version. Keep the environment file outside `public/` and do not put credentials in the scheduled command. Check Plesk's task output and alert on failures: neither a stopped process nor a failed scheduled job can delete messages until it runs successfully. Git deployment does not create scheduled tasks.
+Use the Node.js 22 executable path provided by the host if `node` in scheduled tasks resolves to another version. Keep the environment file outside `public/` and do not put credentials in the scheduled command. Check Plesk's task output and alert on failures: neither a stopped process nor a failed scheduled job can delete retained data until it runs successfully. Git deployment does not create scheduled tasks.
 
 ## Quotation requests
 

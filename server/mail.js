@@ -4,20 +4,7 @@ const nodemailer = require('nodemailer');
 
 const DEFAULT_FROM = 'Semenanjung Selatan <no-reply@semenanjungselatan.com>';
 
-function smtpConfig(env) {
-  const url = typeof env.SMTP_URL === 'string' ? env.SMTP_URL.trim() : '';
-  if (url) return url;
-
-  const host = typeof env.SMTP_HOST === 'string' ? env.SMTP_HOST.trim() : '';
-  if (!host) return null;
-
-  const port = Number(env.SMTP_PORT || 587);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('SMTP_PORT must be a valid port number');
-  const user = typeof env.SMTP_USER === 'string' ? env.SMTP_USER.trim() : '';
-  const pass = typeof env.SMTP_PASSWORD === 'string' ? env.SMTP_PASSWORD : '';
-  if (!!user !== !!pass) throw new Error('SMTP_USER and SMTP_PASSWORD must be set together');
-  const secure = env.SMTP_SECURE === '1' || env.SMTP_SECURE === 'true' || port === 465;
-
+function transportOptions(host, port, secure, user, pass) {
   return {
     host,
     port,
@@ -29,6 +16,53 @@ function smtpConfig(env) {
     greetingTimeout: 10000,
     socketTimeout: 15000
   };
+}
+
+function decodeCredential(value) {
+  try {
+    return decodeURIComponent(value || '');
+  } catch (error) {
+    throw new Error('SMTP_URL contains invalid credentials');
+  }
+}
+
+function smtpConfig(env) {
+  const url = typeof env.SMTP_URL === 'string' ? env.SMTP_URL.trim() : '';
+  if (url) {
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch (error) {
+      throw new Error('SMTP_URL must be a valid smtp:// or smtps:// URL');
+    }
+    if (parsed.protocol !== 'smtp:' && parsed.protocol !== 'smtps:') {
+      throw new Error('SMTP_URL must use smtp:// or smtps://');
+    }
+    const host = parsed.hostname.replace(/^\[|\]$/g, '');
+    if (!host) throw new Error('SMTP_URL must include a host');
+    const port = Number(parsed.port || (parsed.protocol === 'smtps:' ? 465 : 587));
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+      throw new Error('SMTP_URL must include a valid port');
+    }
+    const user = decodeCredential(parsed.username);
+    const pass = decodeCredential(parsed.password);
+    if (!!user !== !!pass) throw new Error('SMTP_URL must include both username and password');
+    const secureFlag = parsed.searchParams.get('secure');
+    const secure = parsed.protocol === 'smtps:' || port === 465 || secureFlag === '1' || secureFlag === 'true';
+    return transportOptions(host, port, secure, user, pass);
+  }
+
+  const host = typeof env.SMTP_HOST === 'string' ? env.SMTP_HOST.trim() : '';
+  if (!host) return null;
+
+  const port = Number(env.SMTP_PORT || 587);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('SMTP_PORT must be a valid port number');
+  const user = typeof env.SMTP_USER === 'string' ? env.SMTP_USER.trim() : '';
+  const pass = typeof env.SMTP_PASSWORD === 'string' ? env.SMTP_PASSWORD : '';
+  if (!!user !== !!pass) throw new Error('SMTP_USER and SMTP_PASSWORD must be set together');
+  const secure = env.SMTP_SECURE === '1' || env.SMTP_SECURE === 'true' || port === 465;
+
+  return transportOptions(host, port, secure, user, pass);
 }
 
 function escapeHtml(value) {

@@ -7,5 +7,5 @@ CREATE TABLE IF NOT EXISTS customer_password_resets (
   expires_at DATETIME(3) NOT NULL,
   CONSTRAINT fk_customer_password_reset FOREIGN KEY (customer_id) REFERENCES customer_accounts(id) ON DELETE CASCADE,
   INDEX idx_customer_password_resets_expiry (expires_at),
-  INDEX idx_customer_password_resets_customer (customer_id)
+  UNIQUE KEY uq_customer_password_resets_customer (customer_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

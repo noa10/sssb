@@ -1,14 +1,15 @@
 'use strict';
 
 const { createPool } = require('../server/db');
-const { purgeExpiredMessages } = require('../server/retention');
+const { purgeExpiredMessages, purgeExpiredPasswordResets } = require('../server/retention');
 
 async function main() {
   const pool = createPool();
   try {
-    const count = await purgeExpiredMessages(pool);
-    console.log(`Deleted ${count} expired chat messages.`);
+    const messages = await purgeExpiredMessages(pool);
+    const resets = await purgeExpiredPasswordResets(pool);
+    console.log(`Deleted ${messages} expired chat messages and ${resets} expired password reset tokens.`);
   } finally { await pool.end(); }
 }
 
-main().catch((error) => { console.error('Message cleanup failed:', error.code || error.message); process.exitCode = 1; });
+main().catch((error) => { console.error('Retention cleanup failed:', error.code || error.message); process.exitCode = 1; });

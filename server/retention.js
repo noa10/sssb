@@ -11,6 +11,13 @@ async function purgeExpiredMessages(pool) {
   return Number(result.affectedRows || 0);
 }
 
+async function purgeExpiredPasswordResets(pool) {
+  const [result] = await pool.execute(
+    'DELETE FROM customer_password_resets WHERE expires_at<=UTC_TIMESTAMP(3)'
+  );
+  return Number(result.affectedRows || 0);
+}
+
 function startRetention(pool) {
   let running = false;
   const run = async () => {
@@ -18,6 +25,8 @@ function startRetention(pool) {
     running = true;
     try { await purgeExpiredMessages(pool); }
     catch (error) { console.error('Message retention cleanup failed:', error.code || error.message); }
+    try { await purgeExpiredPasswordResets(pool); }
+    catch (error) { console.error('Password reset retention cleanup failed:', error.code || error.message); }
     finally { running = false; }
   };
   run();
@@ -26,4 +35,10 @@ function startRetention(pool) {
   return () => clearInterval(timer);
 }
 
-module.exports = { RETENTION_DAYS, CLEANUP_INTERVAL_MS, purgeExpiredMessages, startRetention };
+module.exports = {
+  RETENTION_DAYS,
+  CLEANUP_INTERVAL_MS,
+  purgeExpiredMessages,
+  purgeExpiredPasswordResets,
+  startRetention
+};

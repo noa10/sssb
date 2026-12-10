@@ -21,13 +21,20 @@
     status.classList.toggle("is-error", !!isError);
   }
 
+  function clearPasswords() {
+    password.value = "";
+    confirm.value = "";
+  }
+
   function showInvalid() {
+    clearPasswords();
     form.hidden = true;
     invalid.hidden = false;
     setStatus("", false);
   }
 
   function showSuccess() {
+    clearPasswords();
     form.hidden = true;
     success.hidden = false;
     setStatus("", false);
@@ -85,10 +92,13 @@
     } catch (error) {
       setStatus(error && error.message ? error.message : "We could not update your password. Please try again.", true);
     } finally {
-      submit.disabled = false;
+      if (!form.hidden) submit.disabled = false;
     }
   });
 
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) showInvalid();
-  else password.focus();
+  else {
+    submit.disabled = false;
+    password.focus();
+  }
 })();

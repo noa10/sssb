@@ -181,20 +181,22 @@ function createCustomerService(pool, { mailer = null, appOrigin = 'http://localh
         return res.status(400).json({ error: 'Enter a valid email address.' });
       }
       await limit(`customer:password-forgot:ip:${req.ip}`, 8, 900);
-      await limit(`customer:password-forgot:email:${email}`, 4, 900);
+      await limit(`customer:password-forgot:email:${email}:${req.ip}`, 4, 900);
 
       const [rows] = await pool.execute(
         'SELECT id,email,disabled FROM customer_accounts WHERE email=? LIMIT 1', [email]
       );
+      let reset = null;
       if (rows.length && !rows[0].disabled) {
         const secret = token();
         const conn = await pool.getConnection();
         try {
           await conn.beginTransaction();
-          await conn.execute('DELETE FROM customer_password_resets WHERE expires_at<=UTC_TIMESTAMP(3)');
-          await conn.execute('DELETE FROM customer_password_resets WHERE customer_id=?', [rows[0].id]);
           await conn.execute(
-            'INSERT INTO customer_password_resets (token_hash,customer_id,expires_at) VALUES (?,?,DATE_ADD(UTC_TIMESTAMP(3), INTERVAL 30 MINUTE))',
+            `INSERT INTO customer_password_resets (token_hash,customer_id,expires_at)
+             VALUES (?,?,DATE_ADD(UTC_TIMESTAMP(3), INTERVAL ${PASSWORD_RESET_MINUTES} MINUTE))
+             ON DUPLICATE KEY UPDATE token_hash=VALUES(token_hash),customer_id=VALUES(customer_id),
+             created_at=CURRENT_TIMESTAMP(3),expires_at=VALUES(expires_at)`,
             [digest(secret), rows[0].id]
           );
           await conn.commit();
@@ -204,19 +206,22 @@ function createCustomerService(pool, { mailer = null, appOrigin = 'http://localh
         } finally {
           conn.release();
         }
-        if (mailer && typeof mailer.sendPasswordReset === 'function') {
+        reset = {
+          to: rows[0].email,
+          resetUrl: `${appOrigin.replace(/\/+$/, '')}/reset-password.html#token=${secret}`,
+          expiresMinutes: PASSWORD_RESET_MINUTES
+        };
+      }
+      res.json({ ok: true, message: PASSWORD_RESET_MESSAGE });
+      if (reset && mailer && typeof mailer.sendPasswordReset === 'function') {
+        setImmediate(async () => {
           try {
-            await mailer.sendPasswordReset({
-              to: rows[0].email,
-              resetUrl: `${appOrigin.replace(/\/+$/, '')}/reset-password.html#token=${secret}`,
-              expiresMinutes: PASSWORD_RESET_MINUTES
-            });
+            await mailer.sendPasswordReset(reset);
           } catch (error) {
             console.error('Password reset email failed:', error.code || error.name || 'error');
           }
-        }
+        });
       }
-      res.json({ ok: true, message: PASSWORD_RESET_MESSAGE });
     }));
 
     app.post('/api/customer/password/reset', csrf, asyncRoute(async (req, res) => {
