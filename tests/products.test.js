@@ -277,7 +277,7 @@ test('the public catalogue exposes only published products and strips rich-text 
   const jfd = catalogue.companies.find((company) => company.key === 'jfd');
   assert.equal(jfd.logo, '/assets/img/companies/jfd-logo.jpg');
   assert.equal(jfd.productCount, 1);
-  assert.deepEqual(jfd.productCategories, ['Rebreather', 'Cowan', 'Submarine Rescue Vehicle (SRV)', 'Tactical Delivery']);
+  assert.deepEqual(jfd.productCategories, ['Rebreather', 'Cowan', 'Submarine Rescue Vehicle (SRV)', 'Tactical Delivery', 'Communications']);
   assert.equal(jfd.products[0].name, 'Published Product');
   assert.equal(jfd.products[0].category, 'Rebreather');
   assert.equal(jfd.products[0].imageUrl, '/assets/img/companies/jfd-logo.jpg');

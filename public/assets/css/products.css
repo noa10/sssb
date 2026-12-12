@@ -196,6 +196,11 @@
   object-fit: contain;
 }
 
+.catalogue-brand-strip img.logo--seacraft-military {
+  max-width: min(88%, 223px);
+  height: 76px;
+}
+
 .catalogue-page-links {
   padding-block: clamp(36px, 5vw, 64px);
   background: var(--paper-2);
@@ -215,7 +220,10 @@
 }
 
 .catalogue-page-link-grid a {
-  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--line);
   color: var(--ink);
   background: var(--white);
@@ -224,6 +232,23 @@
 
 .catalogue-page-link-grid a:hover {
   border-color: var(--signal-deep);
+}
+
+.catalogue-page-link-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.catalogue-page-link-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catalogue-page-link-body {
+  padding: 24px;
 }
 
 .catalogue-page-link-grid strong,
@@ -372,6 +397,10 @@
   transition: transform 600ms var(--ease-out);
 }
 
+.company-card-logo img.logo--seacraft-military {
+  max-width: min(88%, 220px);
+}
+
 .company-card-info {
   display: flex;
   align-items: center;
@@ -502,6 +531,10 @@
   max-width: min(100%, 280px);
   max-height: 190px;
   object-fit: contain;
+}
+
+.company-logo-panel img.logo--seacraft-military {
+  max-width: min(88%, 246px);
 }
 
 .company-logo-panel figcaption {

@@ -113,7 +113,7 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 - `assets/img/companies/safe-at-sea-logo.jpeg`
 - `assets/img/companies/safe-at-sea-rescuerunner.png`
 - `assets/img/companies/seacraft-logo.png`
-- `assets/img/companies/seacraft-military-logo.jpg`
+- `assets/img/companies/seacraft-military-logo.png`
 - `assets/img/companies/zodiac-logo.jpg`
 - `assets/img/contact-office.jpg`
 - `assets/img/credits.json`
