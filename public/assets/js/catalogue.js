@@ -82,13 +82,12 @@
     document.querySelectorAll('.catalogue-page-link-grid a[href]').forEach(function (link) {
       var category = categoryByPage(catalogue.categories, link.getAttribute('href'));
       if (!category) return;
-      var spans = link.querySelectorAll(':scope > span');
-      if (!spans.length) return;
-      var label = spans[spans.length - 1];
+      var label = link.querySelector('[data-product-count]');
+      if (!label) return;
       var text = plural(category.productCount, 'individual product', 'individual products') + ' ';
       var first = label.firstChild;
       if (first && first.nodeType === 3) first.nodeValue = text;
-      else label.textContent = text;
+      else label.prepend(text);
     });
   }
 

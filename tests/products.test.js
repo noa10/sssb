@@ -419,3 +419,16 @@ test('uploaded product images are served from the private upload directory', asy
     await fs.rm(directory, { recursive: true, force: true });
   }
 });
+
+test('staff products retain legacy categories until a valid replacement is chosen', () => {
+  for (const [companyId, category, replacement] of [['safe-at-sea', 'GRX', 'GuardRunnerX'], ['seacraft-military', '', 'Scooters']]) {
+    const existing = { company_id: companyId, product_category: category };
+    const input = sampleInput({ companyId, category });
+    assert.equal(normaliseProduct(input, existing).productCategory, category);
+    delete input.category;
+    assert.equal(normaliseProduct(input, existing).productCategory, category);
+    assert.equal(normaliseProduct({ ...input, category: replacement }, existing).productCategory, replacement);
+    assert.throws(() => normaliseProduct({ ...input, category: 'Invalid' }, existing), /categories/);
+    assert.throws(() => normaliseProduct({ ...input, category }), /category|categories/);
+  }
+});

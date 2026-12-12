@@ -124,9 +124,12 @@ function normaliseProduct(body, existing = null) {
   const productType = source.productType === undefined && existing
     ? existing.product_type
     : textValue(source.productType, 'Product type', 200);
-  const rawCategory = source.category === undefined && existing ? existing.product_category : source.category;
+  const rawCategory = source.category;
   let productCategory = '';
-  if (company.productCategories.length) {
+  // Staff-created products may still carry a category from an earlier catalogue.
+  if (existing && (source.category === undefined || source.category === (existing.product_category ?? ''))) {
+    productCategory = existing.product_category ?? '';
+  } else if (company.productCategories.length) {
     productCategory = textValue(rawCategory, 'Product category', 120);
     if (!company.productCategories.includes(productCategory)) {
       throw bad('Choose one of this company’s product categories.');

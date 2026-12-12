@@ -995,3 +995,44 @@ test('the privacy page loads catalogue counts into its navigation', async (t) =>
   const label = dom.window.document.querySelector('.dropdown-link[data-nav="diving"] small');
   await waitFor(() => label.textContent === '02 companies · 03 products');
 });
+
+test('catalogue cards hydrate live counts without replacing the arrow', async () => {
+  for (const page of ['contact', 'about', 'our-policy']) {
+    const html = fs.readFileSync(path.join(publicDir, page + '.html'), 'utf8');
+    const catalogue = { companies: [], categories: [{ url: 'diving-equipments.html', productCount: 39 }], totals: { products: 39 } };
+    const chat = createChat('https://example.test/' + page + '.html', {
+      html, intercept: (url) => url === '/api/catalogue' ? response(catalogue) : undefined
+    });
+    try {
+      const label = chat.find('.catalogue-page-link-grid [data-product-count]');
+      const arrow = label.querySelector('svg');
+      assert.ok(arrow);
+      chat.window.eval(catalogueScript);
+      await waitFor(() => label.textContent.trim() === '39 individual products');
+      assert.equal(label.querySelector('svg'), arrow);
+    } finally {
+      chat.window.close();
+    }
+  }
+});
+
+test('every seed product has a direct enquiry draft during a catalogue outage', async () => {
+  const { companies } = require('../public/assets/data/products.json');
+  for (const [company, products] of Object.entries(companies)) {
+    for (const product of products) {
+      const query = new URLSearchParams({ company, product: product.id });
+      const chat = createChat('https://example.test/contact.html?' + query + '#enquiry', {
+        state: { conversation: null, messages: [], signedIn: false },
+        intercept: (url) => url === '/api/catalogue' ? response({}, 503) : undefined
+      });
+      try {
+        chat.window.eval(catalogueScript);
+        await waitFor(() => !chat.find('.chat-archive-ask').disabled);
+        chat.find('.chat-archive-ask').click();
+        assert.ok(chat.find('#sssb-chat-message').value.startsWith('I would like to enquire about '), query.toString());
+      } finally {
+        chat.window.close();
+      }
+    }
+  }
+});
