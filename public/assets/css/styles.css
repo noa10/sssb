@@ -1706,14 +1706,34 @@ body.menu-open .mobile-scrim {
 }
 
 .quote-author {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+  --logo-size: clamp(88px, 8vw, 112px);
+  display: grid;
+  grid-template-columns: calc(var(--logo-size) * 1.55) 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px 16px;
   margin-top: 26px;
   color: var(--ink);
 }
 
+.quote-author img {
+  grid-row: 1 / 3;
+  place-self: center;
+  width: var(--logo-size);
+  height: calc(var(--logo-size) * 1.18);
+  object-fit: contain;
+}
+
+.quote-author .quote-logo-tall {
+  width: auto;
+}
+
+.quote-author .quote-logo-wide {
+  width: 100%;
+  object-fit: cover;
+}
+
 .quote-author strong {
+  align-self: end;
   font-size: 0.91rem;
   font-weight: 600;
 }

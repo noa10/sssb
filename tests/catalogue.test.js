@@ -93,9 +93,9 @@ function fakePool() {
 
 test('catalogue conversion preserves product details and source attribution', () => {
   const entries = buildCatalogue(catalogue);
-  assert.equal(entries.filter((entry) => entry.kind === 'product').length, 85);
+  assert.equal(entries.filter((entry) => entry.kind === 'product').length, 99);
   assert.equal(entries.filter((entry) => entry.kind === 'company').length, 8);
-  assert.equal(new Set(entries.map((entry) => entry.key)).size, 93);
+  assert.equal(new Set(entries.map((entry) => entry.key)).size, 107);
   const model = entries.find((entry) => entry.key === 'product:seacraft/future-1000');
   assert.match(model.content, /15\.9 kg/);
   assert.match(model.content, /Specification note:/);
