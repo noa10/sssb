@@ -964,9 +964,11 @@
       return;
     }
     select.disabled = false;
-    select.append(new Option('Choose a category', ''));
+    const legacy = state.productId && !categories.includes(selected);
+    if (legacy) select.append(new Option(selected ? 'Keep current category (' + selected + ')' : 'Keep uncategorized', selected));
+    else if (!state.productId) select.append(new Option('Choose a category', ''));
     for (const category of categories) select.append(new Option(category, category));
-    select.value = categories.includes(selected) ? selected : '';
+    select.value = selected;
   }
 
   async function loadProducts() {
@@ -1299,7 +1301,7 @@
     const summary = $('product-summary').value.trim();
     const status = $('product-status').value;
     if (!companyId) { setNotice($('product-form-notice'), 'Choose a company.', true); $('product-company').focus(); return; }
-    if (company && company.productCategories.length && !category) {
+    if (company && company.productCategories.length && !category && !id) {
       setNotice($('product-form-notice'), 'Choose a product category.', true);
       $('product-category').focus();
       return;

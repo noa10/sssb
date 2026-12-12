@@ -803,7 +803,7 @@ test('Shark Marine seed products match the page and published catalogue renderin
   }));
   dom.window.fetch = async () => response({
     companies: [{ key: 'shark-marine', name: 'Shark Marine (Military)', url: 'shark-marine.html', productCount: published.length, products: published }],
-    categories: [{ id: 'diving', companyCount: 4, productCount: 33 }], totals: { categories: 3, companies: 8, products: 85 }
+    categories: [{ id: 'diving', companyCount: 4, productCount: 40 }], totals: { categories: 3, companies: 8, products: 99 }
   });
   dom.window.eval(catalogueScript);
   await waitFor(() => document.querySelector('#floating-gps .product-detail-actions a').getAttribute('href').startsWith('/contact.html'));
@@ -941,6 +941,48 @@ test('homepage uses the split category banners in the capability cards', () => {
   dom.window.close();
 });
 
+test('catalogue page links use the split category banners', () => {
+  const pages = ['about.html', 'contact.html', 'our-policy.html'];
+  const expected = [
+    {
+      href: 'diving-equipments.html',
+      src: 'assets/img/category-banners/diving-systems-banner.webp',
+      alt: /JFD Stealth Multi Role.*Seacraft Ghost/i
+    },
+    {
+      href: 'parachute-systems.html',
+      src: 'assets/img/category-banners/aerial-delivery-banner.webp',
+      alt: /FXC MACH V.*Ballenger tandem/i
+    },
+    {
+      href: 'inflatable-boats.html',
+      src: 'assets/img/category-banners/inflatable-systems-banner.webp?v=20261209-tic-twc-jet-ski',
+      alt: /Zodiac PRO 5\.5.*grey Tactical Water Craft \(TWC\) jet ski/i
+    }
+  ];
+
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(publicDir, page), 'utf8');
+    const dom = new JSDOM(html, { url: `https://example.test/${page}` });
+    const { document } = dom.window;
+    const cards = [...document.querySelectorAll('.catalogue-page-link-grid a')];
+    assert.equal(cards.length, expected.length, page);
+
+    for (const [index, item] of expected.entries()) {
+      const card = cards[index];
+      assert.equal(card.getAttribute('href'), item.href, page);
+      assert.ok(card.querySelector('.catalogue-page-link-body'), `${page} ${item.href}`);
+      const image = card.querySelector('.catalogue-page-link-media img');
+      assert.ok(image, `${page} ${item.href}`);
+      assert.equal(image.getAttribute('src'), item.src, page);
+      assert.match(image.getAttribute('alt'), item.alt, page);
+      assert.ok(fs.existsSync(path.join(publicDir, item.src.split('?')[0])), item.src);
+    }
+
+    dom.window.close();
+  }
+});
+
 test('the privacy page loads catalogue counts into its navigation', async (t) => {
   const html = fs.readFileSync(path.join(publicDir, 'privacy.html'), 'utf8');
   const dom = new JSDOM(html, { url: 'https://example.test/privacy.html', runScripts: 'outside-only' });
@@ -952,4 +994,45 @@ test('the privacy page loads catalogue counts into its navigation', async (t) =>
   dom.window.eval(catalogueScript);
   const label = dom.window.document.querySelector('.dropdown-link[data-nav="diving"] small');
   await waitFor(() => label.textContent === '02 companies · 03 products');
+});
+
+test('catalogue cards hydrate live counts without replacing the arrow', async () => {
+  for (const page of ['contact', 'about', 'our-policy']) {
+    const html = fs.readFileSync(path.join(publicDir, page + '.html'), 'utf8');
+    const catalogue = { companies: [], categories: [{ url: 'diving-equipments.html', productCount: 39 }], totals: { products: 39 } };
+    const chat = createChat('https://example.test/' + page + '.html', {
+      html, intercept: (url) => url === '/api/catalogue' ? response(catalogue) : undefined
+    });
+    try {
+      const label = chat.find('.catalogue-page-link-grid [data-product-count]');
+      const arrow = label.querySelector('svg');
+      assert.ok(arrow);
+      chat.window.eval(catalogueScript);
+      await waitFor(() => label.textContent.trim() === '39 individual products');
+      assert.equal(label.querySelector('svg'), arrow);
+    } finally {
+      chat.window.close();
+    }
+  }
+});
+
+test('every seed product has a direct enquiry draft during a catalogue outage', async () => {
+  const { companies } = require('../public/assets/data/products.json');
+  for (const [company, products] of Object.entries(companies)) {
+    for (const product of products) {
+      const query = new URLSearchParams({ company, product: product.id });
+      const chat = createChat('https://example.test/contact.html?' + query + '#enquiry', {
+        state: { conversation: null, messages: [], signedIn: false },
+        intercept: (url) => url === '/api/catalogue' ? response({}, 503) : undefined
+      });
+      try {
+        chat.window.eval(catalogueScript);
+        await waitFor(() => !chat.find('.chat-archive-ask').disabled);
+        chat.find('.chat-archive-ask').click();
+        assert.ok(chat.find('#sssb-chat-message').value.startsWith('I would like to enquire about '), query.toString());
+      } finally {
+        chat.window.close();
+      }
+    }
+  }
 });

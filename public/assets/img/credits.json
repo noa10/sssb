@@ -3,6 +3,18 @@
   "note": "Existing product, facility and team imagery was supplied by Semenanjung Selatan Sdn Bhd. Company logos and additional manufacturer imagery are attributed per asset. Trademarks belong to their respective owners.",
   "assets": [
     {
+      "file": "products/jfd-stealth-cc.jpg",
+      "source": "JFD Special Operations, 100523_special_operations_short.pdf, page 15"
+    },
+    {
+      "file": "products/jfd-shadow-seal.jpg",
+      "source": "JFD Special Operations, 100523_special_operations_short.pdf, page 7"
+    },
+    {
+      "file": "products/jfd-digicom.jpg",
+      "source": "JFD Special Operations, 100523_special_operations_short.pdf, page 17"
+    },
+    {
       "file": "hero-mission.jpg",
       "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/hero-sssb-web-profile_3.jpg"
     },
@@ -143,7 +155,7 @@
       "source": "https://www.semenanjungselatan.com/wp-content/uploads/2024/02/seacraft-logo-300x90.png"
     },
     {
-      "file": "companies/seacraft-military-logo.jpg",
+      "file": "companies/seacraft-military-logo.png",
       "source": "https://seacraft.eu/products/military-and-special/"
     },
     {
@@ -323,6 +335,22 @@
       "source": "https://seacraft.eu/products/military-and-special/enc3-mil/"
     },
     {
+      "file": "products/seacraft-dual-tac1000.jpg",
+      "source": "Crop from the supplied Seacraft Military catalogue (SEACRAFT SPECIAL CATALOGUE 2022.pdf)"
+    },
+    {
+      "file": "products/seacraft-dual-tac2000.jpg",
+      "source": "Crop from the supplied Seacraft Military catalogue (SEACRAFT SPECIAL CATALOGUE 2022.pdf)"
+    },
+    {
+      "file": "products/seacraft-sls2.jpg",
+      "source": "Crop from the supplied Seacraft Military catalogue (SEACRAFT SPECIAL CATALOGUE 2022.pdf)"
+    },
+    {
+      "file": "products/seacraft-power-converter.jpg",
+      "source": "Crop from the supplied Seacraft Military catalogue (SEACRAFT SPECIAL CATALOGUE 2022.pdf)"
+    },
+    {
       "file": "products/jfd-agile-srv.png",
       "source": "https://preview-content.james-fisher.com/media/opzbsrcs/jfd_fourth_generation_submarine_rescue_system_agile_body_image.png"
     },
@@ -347,6 +375,22 @@
       "source": "https://www.fxcguardian.com/wp-content/uploads/2020/04/IMG_9853-scaled-600x400.jpg.webp"
     },
     {
+      "file": "products/fxc-mach-iii.jpg",
+      "source": "Crop from the supplied FXC data sheet (FXC15__Mach3_Alpha3alt.pdf)"
+    },
+    {
+      "file": "products/fxc-mach-iii-alpha.jpg",
+      "source": "Crop from the supplied FXC data sheet (FXC15__Mach3_Alpha3alt.pdf)"
+    },
+    {
+      "file": "products/fxc-cpar-h.jpg",
+      "source": "Crop from the supplied FXC data sheet (FXC19_CPAR_Data_Sheets.pdf)"
+    },
+    {
+      "file": "products/fxc-cpar-l.jpg",
+      "source": "Crop from the supplied FXC data sheet (FXC19_CPAR_Data_Sheets.pdf)"
+    },
+    {
       "file": "products/zodiac-x10cc.webp",
       "source": "https://www.zodiac-nautic.com/wp-content/uploads/2024/03/X10CC-Zodiac_Saint-Tropez-@Cedric-Manoukian-97-1-1366x517-c-center.webp"
     },
@@ -359,8 +403,20 @@
       "source": "https://www.zodiac-nautic.com/wp-content/uploads/2022/06/BOAT-PAGE-CADET-RIB-ALU-1-1366x517-c-center.webp"
     },
     {
-      "file": "products/safe-at-sea-grx.jpg",
-      "source": "https://www.safeatsea.se/wp-content/uploads/GRX1.jpg"
+      "file": "products/safe-at-sea-grx-v2.png",
+      "source": "Client-supplied GuardRunnerX product render"
+    },
+    {
+      "file": "products/safe-at-sea-guardranger-qrw.png",
+      "source": "Crop from the supplied Safe at Sea QRW leaflet (QRW-Leaflet.pdf)"
+    },
+    {
+      "file": "products/safe-at-sea-searanger-qrw.png",
+      "source": "Crop from the supplied Safe at Sea QRW leaflet (QRW-Leaflet.pdf); depicts the Searanger QRW"
+    },
+    {
+      "file": "products/safe-at-sea-searanger-x.jpg",
+      "source": "Crop from the supplied Safe at Sea SeaRanger X brochure (Product brochure_SeaRanger X_web.pdf)"
     },
     {
       "file": "products/safe-at-sea-searanger.jpg",

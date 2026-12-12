@@ -26,6 +26,14 @@
           [
             "Applications",
             "Interdiction / law enforcement"
+          ],
+          [
+            "Brochure depth",
+            "15 m, subject to local oxygen exposure limits"
+          ],
+          [
+            "Canister duration",
+            "2–3 h"
           ]
         ],
         "features": [
@@ -33,7 +41,8 @@
           "Low breathing resistance",
           "Components designed for field maintenance"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/",
+        "spec_note": "The JFD depth chart shows 0–6 msw for this model. Confirm the applicable limit with JFD for your configuration. Canister duration varies with work rate and water temperature."
       },
       {
         "id": "shadow",
@@ -59,6 +68,14 @@
           [
             "Options",
             "Excursion conversion"
+          ],
+          [
+            "Brochure depth",
+            "15 m, subject to local oxygen exposure limits"
+          ],
+          [
+            "Canister duration",
+            "4–6 h"
           ]
         ],
         "features": [
@@ -66,7 +83,8 @@
           "Back-mount and standalone harness configurations",
           "Modular accessories for different requirements"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/",
+        "spec_note": "The JFD depth chart shows 0–6 msw for this model. Confirm the applicable limit with JFD for your configuration. Canister duration varies with work rate and water temperature."
       },
       {
         "id": "excursion",
@@ -90,8 +108,12 @@
             "Extended-duration diving"
           ],
           [
-            "Depth capability",
-            "Enhanced with nitrox"
+            "Depth",
+            "Up to 30 m, depending on nitrox mix"
+          ],
+          [
+            "Circuit",
+            "Semi-closed nitrox or combined oxygen/nitrox"
           ],
           [
             "Configuration",
@@ -134,6 +156,10 @@
           [
             "Access",
             "Chest clear for mission equipment"
+          ],
+          [
+            "Conversion",
+            "Front-mounted Shadow with back-mount kit"
           ]
         ],
         "features": [
@@ -155,19 +181,23 @@
         "specs": [
           [
             "System",
-            "Semi-closed rebreather"
+            "Mechanical semi-closed rebreather"
           ],
           [
-            "Breathing gas",
-            "Mixed gas"
+            "Nitrox depth",
+            "Up to 54 msw"
           ],
           [
-            "Primary role",
-            "Mine countermeasures"
+            "Trimix or heliox depth",
+            "Up to 60 msw"
           ],
           [
-            "Design focus",
-            "Serviceability"
+            "Canister duration",
+            "3–4 h"
+          ],
+          [
+            "Mounting",
+            "Back worn"
           ]
         ],
         "features": [
@@ -175,7 +205,8 @@
           "Semi-closed breathing circuit",
           "Established through-life support options"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/",
+        "spec_note": "Canister duration varies with work rate and water temperature."
       },
       {
         "id": "xbs",
@@ -212,35 +243,96 @@
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
       {
-        "id": "stealth-multi-role",
+        "id": "stealth-cc",
         "category": "Rebreather",
-        "name": "Stealth Multi-Role",
-        "type": "Modular life-support system",
-        "image": "jfd-stealth-mr.jpg",
+        "name": "Stealth CC",
+        "type": "Closed-circuit rebreather",
+        "image": "jfd-stealth-cc.jpg",
         "photo": true,
-        "summary": "A modular rebreather designed to accommodate different specialist diving configurations. It supports requirements spanning special operations and mine countermeasures, with integration for diver propulsion and delivery platforms.",
+        "summary": "Stealth CC uses electronic control and supports air, heliox and trimix diluents. JFD lists different depth ratings for each gas configuration.",
         "specs": [
           [
-            "System",
-            "Multi-role rebreather"
+            "Air diluent",
+            "Up to 54 msw"
           ],
           [
-            "Configuration",
-            "Modular"
+            "Heliox or trimix diluent",
+            "Up to 100 msw"
           ],
           [
-            "Applications",
-            "Specialist defence diving"
-          ],
-          [
-            "Integration",
-            "Diver delivery platforms"
+            "Canister duration",
+            "3–4 h"
           ]
         ],
         "features": [
-          "Configurable for different diving roles",
-          "Designed for efficient maintenance",
-          "Supports integration with diver propulsion vehicles"
+          "Electronic closed-circuit control",
+          "Compatible with JFD Digicom"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/",
+        "spec_note": "Canister duration varies with work rate and water temperature."
+      },
+      {
+        "id": "stealth-multi-role",
+        "category": "Rebreather",
+        "name": "Stealth Multi-Role",
+        "type": "Closed-circuit mixed-gas rebreather",
+        "image": "jfd-stealth-mr.jpg",
+        "photo": true,
+        "summary": "A compact closed-circuit mixed-gas rebreather for special-operations and mine-countermeasure diving. The SMR embeds its counterlungs in the chassis to reduce profile and hydrostatic imbalance, and combines electronic PO2 control, CO2 monitoring, integrated decompression management and a low-profile scrubber. It is rated to 54 msw on air diluent and 120 msw on heliox/trimix, with a semi-closed SMR-SC variant for shorter-duration tasks.",
+        "specs": [
+          [
+            "System",
+            "Closed-circuit mixed-gas rebreather"
+          ],
+          [
+            "Overall dimensions",
+            "800 mm H × 400 mm W × 220 mm D with 5 L SBS; 560 mm H without SBS"
+          ],
+          [
+            "Mass",
+            "28.4 kg with 5 L SBS (18 kg base unit, 3.4 kg scrubber fill, 1.5 kg PBS, 5.5 kg charged SBS)"
+          ],
+          [
+            "Gas storage",
+            "2 × 2 L at 300 bar; 5 L SBS at 300 bar"
+          ],
+          [
+            "Maximum safe pressure",
+            "300 bar oxygen / diluent"
+          ],
+          [
+            "Counterlung volume",
+            "8 L"
+          ],
+          [
+            "CO2 absorbent",
+            "Molecular Products 797 loose fill (3.4 kg standard / 5.5 kg extended option) or Micropore ExtendAir cartridge (2.7 kg standard)"
+          ],
+          [
+            "Maximum operating depth",
+            "54 msw air diluent; 120 msw heliox/trimix diluent"
+          ],
+          [
+            "Scrubber duration",
+            "4.5 h standard at 4°C, 40 m, 40 RMV; up to 12 h extended"
+          ],
+          [
+            "Temperature range",
+            "Air -20°C to +55°C operating / -30°C to +70°C storage; seawater -2°C to +38°C; freshwater 1°C to +35°C"
+          ],
+          [
+            "Variant",
+            "Electronic closed-circuit SMR; semi-closed SMR-SC variant available"
+          ]
+        ],
+        "spec_note": "Standards: EN 14143:2013, EN 250:2014, EN 1809:2014, MIL-STD-810H, MIL-STD-1330E, NATO AEODP-7, NATO AMP-15, IEC 60335, UN 38.3 and ISO 10297. Manufacturer specifications; confirm the current configuration and availability with SSSB.",
+        "features": [
+          "Closed-circuit mixed-gas breathing system with electronic PO2 control",
+          "Over-the-shoulder counterlungs reduce profile and hydrostatic imbalance",
+          "Low-profile CO2 scrubber with loose-fill or ExtendAir cartridge options",
+          "Integrated decompression management and in-set pre-dive calibration",
+          "Modular SBS, BCD/harness and MultiCam covers for mission-specific configuration",
+          "Semi-closed SMR-SC variant available for shorter-duration MCM and special-forces tasks"
         ],
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
@@ -479,6 +571,70 @@
           "Integrated navigation and training support"
         ],
         "source": "https://www.james-fisher.com/divisions/defence/tactical-delivery-vehicles/"
+      },
+      {
+        "id": "shadow-seal",
+        "category": "Tactical Delivery",
+        "name": "Shadow Seal",
+        "type": "Four-person diving vehicle",
+        "image": "jfd-shadow-seal.jpg",
+        "photo": true,
+        "summary": "Shadow Seal carries four divers in two compartments. JFD designed the vehicle for coastal waters, rivers, lakes and deltas.",
+        "specs": [
+          [
+            "Capacity",
+            "4 people"
+          ],
+          [
+            "Surface speed",
+            "4.5 knots cruising, 5.5 knots maximum"
+          ],
+          [
+            "Subsurface speed",
+            "3.5 knots cruising, 4.5 knots maximum"
+          ],
+          [
+            "Surface range",
+            "80 nm"
+          ],
+          [
+            "Subsurface range",
+            "25 nm"
+          ]
+        ],
+        "features": [
+          "Two seats per compartment",
+          "Forward and aft control positions"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/tactical-delivery-vehicles/"
+      },
+      {
+        "id": "digicom",
+        "category": "Communications",
+        "name": "Digicom DTWC",
+        "type": "Diver through-water communications",
+        "image": "jfd-digicom.jpg",
+        "photo": true,
+        "summary": "Digicom connects divers to each other and to surface teams. It interfaces with JFD’s special operations life-support systems.",
+        "specs": [
+          [
+            "Range",
+            "Up to 3,000 m"
+          ],
+          [
+            "Links",
+            "Diver to diver and diver to surface"
+          ],
+          [
+            "Codification",
+            "NATO codified"
+          ]
+        ],
+        "features": [
+          "Designed to UK Ministry of Defence requirements",
+          "Integrates with JFD diving equipment"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       }
     ],
     "seacraft": [
@@ -694,62 +850,111 @@
     "seacraft-military": [
       {
         "id": "tac1000",
+        "category": "Scooters",
         "name": "TAC1000",
         "type": "Military diver propulsion vehicle",
         "image": "seacraft-tac1000.png",
-        "summary": "A lightweight tow-behind DPV for military and special operations. The TAC1000 is designed for rapid deployment and can be supplied as a DPV on its own or as a set with the ENC3M navigation system and a dedicated aluminium transport box.",
+        "summary": "A lightweight tow-behind DPV for military and special operations. The TAC1000 pairs a 1000 Wh battery with more than 350 minutes of runtime at optimal speed and can be supplied on its own or as a set with the ENC3M navigation system and a dedicated aluminium transport box.",
         "specs": [
+          [
+            "NSN",
+            "4220-43-002-4512"
+          ],
           [
             "Configuration",
             "Tow-behind DPV"
           ],
           [
             "Weight",
-            "15.75 kg"
+            "15.75 kg (10 kg without battery/ballast)"
           ],
           [
-            "Deployment",
-            "DPV only or ENC3M set"
+            "Dimensions",
+            "845 × 360 × 410 mm; Ø160 mm housing"
           ],
           [
-            "Transport",
-            "Aluminium transport box option"
+            "Battery",
+            "1000 Wh Li-Ion, 32.4 V nominal"
+          ],
+          [
+            "Runtime",
+            ">350 min optimal; >95 min at max speed"
+          ],
+          [
+            "Range",
+            ">15.7 km optimal; >7 km at max speed"
+          ],
+          [
+            "Thrust / top speed",
+            ">350 N / >1.6 m/s"
+          ],
+          [
+            "Charging",
+            "400 W; 90% in 3 h, 100% in 4 h"
           ]
         ],
         "features": [
           "Magnetic propulsion without a drive shaft",
           "Silent, transmission-less drive",
-          "Lightweight package for rapid deployment",
-          "Available as a standalone DPV or integrated ENC3M set"
+          "1000 Wh Li-Ion battery with a 400 W charger",
+          "Runtime over 350 minutes and range over 15.7 km at optimal speed",
+          "Available as a standalone DPV or integrated ENC3M set",
+          "Pressure-chamber tested for 60 minutes at test depth"
         ],
         "source": "https://seacraft.eu/products/military-and-special/scooter-tac1000/"
       },
       {
         "id": "tac2000",
+        "category": "Scooters",
         "name": "TAC2000",
         "type": "Long-range military diver propulsion vehicle",
         "image": "seacraft-tac2000.png",
-        "summary": "A high-endurance military DPV designed for demanding special operations. The TAC2000 combines more than 11 hours of runtime with a range of over 30 km and a depth rating exceeding 300 m.",
+        "summary": "A high-endurance military DPV designed for demanding special operations. The TAC2000 combines a 2000 Wh battery with more than 700 minutes of runtime at optimal speed, a range of over 31.5 km and a depth rating exceeding 300 m.",
         "specs": [
           [
+            "NSN",
+            "4220-43-002-4512"
+          ],
+          [
+            "Configuration",
+            "Tow-behind DPV"
+          ],
+          [
+            "Weight",
+            "22.75 kg (12 kg without battery/ballast)"
+          ],
+          [
+            "Dimensions",
+            "800 × 360 × 410 mm; Ø208 mm housing"
+          ],
+          [
+            "Battery",
+            "2000 Wh Li-Ion, 32.4 V nominal"
+          ],
+          [
             "Runtime",
-            "Over 11 hours"
+            ">700 min optimal; >220 min at max speed"
           ],
           [
             "Range",
-            "Over 30 km"
+            ">31.5 km optimal; >14 km at max speed"
+          ],
+          [
+            "Thrust / top speed",
+            ">350 N / >1.6 m/s"
           ],
           [
             "Depth rating",
             "Over 300 m"
           ],
           [
-            "Weight",
-            "22.75 kg"
+            "Charging",
+            "400 W or 900 W; 90% in 6 h or 3 h"
           ]
         ],
         "features": [
-          "High-capacity battery for extended missions",
+          "2000 Wh Li-Ion battery for extended missions",
+          "Runtime over 700 minutes and range over 31.5 km at optimal speed",
           "Designed for depths beyond 300 m",
           "Can be carried by a single operator",
           "Available as a DPV or integrated ENC3M set"
@@ -757,15 +962,118 @@
         "source": "https://seacraft.eu/products/military-and-special/scooter-tac2000/"
       },
       {
+        "id": "dual-tac1000",
+        "category": "Dual-scooter platforms",
+        "name": "Dual TAC1000",
+        "type": "Twin-scooter platform for higher thrust and cargo capacity",
+        "image": "seacraft-dual-tac1000.jpg",
+        "photo": true,
+        "summary": "A factory-configured twin TAC1000 platform that doubles thrust and payload capacity. The wide coupling platform can be split into two independent scooters in seconds and is supplied with transport boxes, charging gear, harnesses and a spare-parts set.",
+        "specs": [
+          [
+            "Platform code",
+            "TFM1_1742"
+          ],
+          [
+            "Configuration",
+            "2 × TAC1000 on wide coupling platform, gen. II"
+          ],
+          [
+            "Battery",
+            "2 × 1000 Wh Li-Ion"
+          ],
+          [
+            "Runtime",
+            ">490 min optimal; >95 min at max speed"
+          ],
+          [
+            "Range",
+            ">22.1 km optimal; >9.1 km at max speed"
+          ],
+          [
+            "Thrust / top speed",
+            ">700 N / >2.0 m/s"
+          ],
+          [
+            "Transport",
+            "2 aluminium transport boxes with dedicated inserts"
+          ],
+          [
+            "Included",
+            "Coupling set, 400 W charger, camera mounts, trimming weights, harnesses, charging connectors, service keys, trigger locks, tow bars, ballast belts and spare parts"
+          ]
+        ],
+        "features": [
+          "Combines two TAC1000 scooters for higher pulling force and cargo transport",
+          "Wide platform with built-in water-trimmable buoyancy compensation chambers",
+          "Quick coupling system splits into two independent scooters in seconds",
+          "Accepts a navigation system, special equipment or dry-bag cargo",
+          "Supplied as a complete platform kit with transport and charging equipment"
+        ],
+        "source": "https://seacraft.eu/products/military-and-special/dual-tac1000-wide-platform/"
+      },
+      {
+        "id": "dual-tac2000",
+        "category": "Dual-scooter platforms",
+        "name": "Dual TAC2000",
+        "type": "Twin-scooter platform for higher thrust and cargo capacity",
+        "image": "seacraft-dual-tac2000.jpg",
+        "photo": true,
+        "summary": "A factory-configured twin TAC2000 platform that combines two 2000 Wh scooters for long-range cargo and personnel transport. The wide coupling platform can be split into two independent scooters in seconds and is supplied with transport boxes, charging gear, harnesses and a spare-parts set.",
+        "specs": [
+          [
+            "Platform code",
+            "TGM1_1744"
+          ],
+          [
+            "Configuration",
+            "2 × TAC2000 on wide coupling platform, gen. II"
+          ],
+          [
+            "Battery",
+            "2 × 2000 Wh Li-Ion"
+          ],
+          [
+            "Runtime",
+            ">980 min optimal; >220 min at max speed"
+          ],
+          [
+            "Range",
+            ">44.1 km optimal; >18.2 km at max speed"
+          ],
+          [
+            "Thrust / top speed",
+            ">700 N / >2.0 m/s"
+          ],
+          [
+            "Transport",
+            "2 aluminium transport boxes with dedicated inserts"
+          ],
+          [
+            "Included",
+            "Coupling set, 400 W charger, camera mounts, trimming weights, harnesses, charging connectors, service keys, trigger locks, tow bars, ballast belts and spare parts"
+          ]
+        ],
+        "features": [
+          "Combines two TAC2000 scooters for long-range cargo and personnel transport",
+          "Wide platform with built-in water-trimmable buoyancy compensation chambers",
+          "Quick coupling system splits into two independent scooters in seconds",
+          "Accepts a navigation system, special equipment or dry-bag cargo",
+          "Supplied as a complete platform kit with transport and charging equipment"
+        ],
+        "source": "https://seacraft.eu/products/military-and-special/dual-tac2000-wide-platform/"
+      },
+      {
         "id": "dpc",
+        "category": "Diver craft",
         "name": "Diver Propulsion Craft",
         "type": "Surface and sub-surface diver transport craft",
         "image": "seacraft-dpc.png",
-        "summary": "A lightweight, long-range diver propulsion craft for surface and submerged transport. The DPC can carry up to six combat divers, tow cargo pods and operate as a small surface craft or as a fully submerged SDV.",
+        "summary": "A lightweight, long-range diver propulsion craft for surface and submerged transport. The DPC can carry up to six combat divers, tow cargo pods and operate as a small surface craft or as a fully submerged SDV to 100 m.",
         "specs": [
           [
             "Maximum depth",
-            "80 m"
+            "100 m"
           ],
           [
             "Static thrust",
@@ -785,17 +1093,18 @@
           "Twin independent thrusters that can also be used as DPVs",
           "Integrated ENC3M navigation and Direction Hold assistance",
           "Tool-free modular assembly and disassembly",
-          "Designed for surface use and submerged operations to 80 m"
+          "Designed for surface use and submerged operations to 100 m"
         ],
         "source": "https://seacraft.eu/products/military-and-special/diver-propulsion-craft/"
       },
       {
         "id": "enc3-mil",
+        "category": "Navigation",
         "name": "ENC3-MIL",
         "type": "Military underwater navigation system",
         "image": "seacraft-enc3m.png",
         "photo": true,
-        "summary": "A compact military navigation system for route planning, dead-reckoning navigation and GPS-assisted position correction. It can be mounted on a DPV, used as a standalone console or operated handheld during the final approach.",
+        "summary": "A compact military navigation system for route planning, dead-reckoning navigation and GPS-assisted position correction. It can be mounted on a DPV, used as a standalone console or operated handheld during the final approach, and is available as the complete PEM 1800 set.",
         "specs": [
           [
             "Navigation",
@@ -803,7 +1112,15 @@
           ],
           [
             "Position correction",
-            "GPS buoy or rigid mast"
+            "GPS buoy or rigid mast; type B module with 0.1/3/10 m cables"
+          ],
+          [
+            "Complete set",
+            "PEM 1800: console, speed sensor type B, GPS buoy type A on 10 m cable, support base, transport case, charging cable and spare parts"
+          ],
+          [
+            "Core components",
+            "Console EM 1731, GPS buoy EM 1733, speed sensor type B EM 1737, compact type C EM 1782"
           ],
           [
             "Mounting",
@@ -817,10 +1134,110 @@
         "features": [
           "Route planning by track, azimuth and distance, or GPS point",
           "Real-time position recalculation when a fix is available",
+          "Standalone operation with GPS module or with a speed sensor",
+          "Complete PEM 1800 set includes console, speed sensor, GPS buoy, support base and transport case",
           "Modular GPS receiver, buoy and rigid-mast options",
           "Mounting sets for TAC1000, TAC2000 and other DPVs"
         ],
         "source": "https://seacraft.eu/products/military-and-special/enc3-mil/"
+      },
+      {
+        "id": "sls2",
+        "category": "Power & lighting",
+        "name": "SLS2 Light System",
+        "type": "Twin-head LED light system for Seacraft DPVs",
+        "image": "seacraft-sls2.jpg",
+        "photo": true,
+        "summary": "A twin-head LED light system that draws power from a Seacraft DPV through its power converter and E/O outlet. Each head produces 3,600 lumens with a 14° beam for long-range illumination during submerged operations.",
+        "specs": [
+          [
+            "Product code",
+            "UM 1798"
+          ],
+          [
+            "Light output",
+            "2 × 3,600 lumens"
+          ],
+          [
+            "Power",
+            "2 × 30 W"
+          ],
+          [
+            "Beam angle",
+            "14°"
+          ],
+          [
+            "Colour temperature",
+            "5,700 K"
+          ],
+          [
+            "LED type",
+            "2 × XHP70.2"
+          ],
+          [
+            "Power supply",
+            "12 V / 2.5 A via DPV power converter and E/O outlet"
+          ],
+          [
+            "Control",
+            "Individual magnetic slide switch; brightness via DPV display"
+          ],
+          [
+            "Runtime",
+            "At least 15 h at 100% with a 1000 Wh battery and DPV engine off"
+          ]
+        ],
+        "features": [
+          "Twin independently switched light heads",
+          "Thermal protection",
+          "Brightness adjustment through the DPV display",
+          "Powered directly from the DPV electrical system",
+          "Designed for military and special-operations diving"
+        ],
+        "source": "https://seacraft.eu/products/accessories-and-spares/sls2/"
+      },
+      {
+        "id": "power-converter",
+        "category": "Power & lighting",
+        "name": "Power Converter",
+        "type": "E/O power output for Seacraft DPV accessories",
+        "image": "seacraft-power-converter.jpg",
+        "photo": true,
+        "summary": "A power converter that provides an E/O cable output for accessories such as the SLS2 light system. DM 1701 is the factory-installed version for a new scooter; UM 1093 is the adapter and cable-only version for retrofitting an existing DPV.",
+        "specs": [
+          [
+            "Product codes",
+            "DM 1701 / UM 1093"
+          ],
+          [
+            "Output",
+            "E/O cable output, 70 cm"
+          ],
+          [
+            "DM 1701",
+            "Power converter installed in a new Seacraft scooter"
+          ],
+          [
+            "UM 1093",
+            "E/O cable output adapter and cable only, 70 cm"
+          ],
+          [
+            "Compatibility",
+            "Seacraft DPVs with accessory power output"
+          ],
+          [
+            "Use",
+            "Powers compatible accessories such as the SLS2 light system"
+          ]
+        ],
+        "features": [
+          "Provides an E/O output for DPV-mounted accessories",
+          "Factory-installed DM 1701 version for new scooters",
+          "UM 1093 retrofit adapter and cable for existing scooters",
+          "70 cm cable output",
+          "Integrated with the DPV electrical system"
+        ],
+        "source": "https://seacraft.eu/products/accessories-and-spares/power-converter-installation/"
       }
     ],
     "shark-marine": [
@@ -1500,11 +1917,19 @@
         "type": "Remote extraction parachute jettison system",
         "image": "fxc-extraction-jettison.jpg",
         "photo": true,
-        "summary": "A remotely operated system for jettisoning a malfunctioning extraction parachute during cargo aerial delivery. It allows the loadmaster to clear the parachute without moving between the cargo pallet and the extraction lines.",
+        "summary": "A remotely operated Generation III system for jettisoning a malfunctioning extraction parachute during cargo aerial delivery. It allows the loadmaster to clear the parachute from the cabin without moving behind the load or cutting the extraction lines by hand.",
         "specs": [
           [
             "System",
-            "Extraction Parachute Jettison System (EPJS)"
+            "Extraction Parachute Jettison System (EPJS), Generation III"
+          ],
+          [
+            "Control box part no.",
+            "811-00457"
+          ],
+          [
+            "Jettison device part no.",
+            "811-00414"
           ],
           [
             "Power",
@@ -1525,7 +1950,8 @@
         ],
         "features": [
           "Remote jettison of malfunctioning extraction parachutes",
-          "Keeps the loadmaster away from the ramp and main lines",
+          "Loadmaster can jettison from the cabin without moving behind the load",
+          "Generation III control box and extraction parachute jettison device",
           "No aircraft modification required",
           "One unit per cargo pallet",
           "Designed for rapid, safe cargo delivery recovery"
@@ -1615,43 +2041,268 @@
         "source": "https://www.fxcguardian.com/product/model-2400/"
       },
       {
+        "id": "mach-iii",
+        "category": "Parachute systems",
+        "name": "MACH III",
+        "type": "Tandem military ram-air parachute system",
+        "image": "fxc-mach-iii.jpg",
+        "photo": false,
+        "summary": "A seven-cell tandem ram-air parachute system for military freefall. The MACH III pairs a 280 sq ft canopy with a 7-point adjustable harness and a pack that accepts the Model 12000 or Model 2100 automatic activation device.",
+        "specs": [
+          [
+            "Assembly part no.",
+            "821-00050"
+          ],
+          [
+            "Canopy",
+            "Ram Air, 7 cell, 280 sq ft"
+          ],
+          [
+            "Span / chord",
+            "24.5 ft / 12.3 ft"
+          ],
+          [
+            "Basic weight",
+            "34.3 lb"
+          ],
+          [
+            "All-up weight",
+            "41 lb with AAD and twin 22 cu in oxygen bottles"
+          ],
+          [
+            "Maximum deployment",
+            "25,000 ft (7,620 m)"
+          ],
+          [
+            "Glide ratio",
+            "4.2:1"
+          ],
+          [
+            "Descent rate",
+            "13.5 FPS at 200 lb; 17.8 FPS at 350 lb"
+          ]
+        ],
+        "features": [
+          "Tandem pack with upper reserve and lower main",
+          "16 cascaded lines rated at 600 lb T.S.",
+          "1/4 brakes 11–14 FPS; 1/2 brakes 9.8–12.8 FPS",
+          "180° turn 1.8–2.6 s; 360° turn 3.6–5.6 s",
+          "Forward speed 20 MPH at 200 lb; 35 MPH at 300 lb",
+          "Removable slider, RSL and 6,000 lb MIL-W-4088 Type 7 risers",
+          "Harness/pack colors: Woodland Foliage Camo, Olive Drab or Black",
+          "Tested to 30,000 ft (9,144 m)"
+        ],
+        "source": "https://www.fxcguardian.com/"
+      },
+      {
+        "id": "mach-iii-alpha",
+        "category": "Parachute systems",
+        "name": "MACH III ALPHA",
+        "type": "Nine-cell tandem military ram-air parachute system",
+        "image": "fxc-mach-iii-alpha.jpg",
+        "photo": false,
+        "summary": "A nine-cell tandem ram-air system with a larger 326.7 sq ft canopy and a 4.7:1 glide ratio. It shares the MACH III harness, container and AAD provisions while adding a higher-performance canopy.",
+        "specs": [
+          [
+            "Assembly part no.",
+            "821-00136"
+          ],
+          [
+            "Canopy",
+            "Ram Air, 9 cell, 326.7 sq ft"
+          ],
+          [
+            "Span / chord",
+            "29.7 ft / 11.0 ft"
+          ],
+          [
+            "Basic weight",
+            "36.5 lb"
+          ],
+          [
+            "All-up weight",
+            "43.4 lb with AAD and twin 22 cu in oxygen bottles"
+          ],
+          [
+            "Maximum deployment",
+            "25,000 ft (7,620 m)"
+          ],
+          [
+            "Glide ratio",
+            "4.7:1"
+          ],
+          [
+            "Descent rate",
+            "13.5 FPS at 200 lb; 17.8 FPS at 350 lb"
+          ]
+        ],
+        "features": [
+          "Tandem pack with upper reserve and lower main",
+          "20 cascaded Dacron lines",
+          "1/4 brakes 9.1–12.1 FPS; 1/2 brakes 8.3–11.0 FPS",
+          "180° turn 2.6–3.0 s; 360° turn 4.8–6.0 s",
+          "Forward speed 18 MPH at 200 lb; 30 MPH at 300 lb",
+          "Removable slider, RSL and 6,000 lb MIL-W-4088 Type 7 risers",
+          "Harness/pack colors: Woodland Foliage Camo, Olive Drab or Black",
+          "Tested to 30,000 ft (9,144 m)"
+        ],
+        "source": "https://www.fxcguardian.com/"
+      },
+      {
         "id": "mach-v",
         "category": "Parachute systems",
         "name": "MACH V",
         "type": "Military freefall parachute system",
         "image": "fxc-mach-v.jpg",
         "photo": true,
-        "summary": "A military freefall parachute system rated for use up to 25,000 ft above mean sea level and an all-up weight of 360 lb. Its main and reserve canopies use an efficient airfoil with a glide ratio greater than 3.5:1.",
+        "summary": "A military freefall parachute system with a 300 sq ft canopy, a maximum deployment altitude of 25,000 ft AMSL and an all-up weight range of 135–360 lb. It is rated to 150 KIAS and uses a 6,000 lb harness with a glide ratio greater than 3.5:1.",
         "specs": [
           [
-            "Maximum altitude",
-            "25,000 ft AMSL"
+            "Assembly part no.",
+            "821-00526"
+          ],
+          [
+            "Canopy area",
+            "300 sq ft (27.9 m²)"
+          ],
+          [
+            "Maximum deployment",
+            "25,000 ft (7,620 m) AMSL"
+          ],
+          [
+            "Minimum exit / deployment",
+            "5,000 ft AGL / 3,500 ft AGL"
           ],
           [
             "All-up weight",
-            "360 lb"
+            "135–360 lb (61–163 kg)"
+          ],
+          [
+            "Maximum airspeed",
+            "150 KIAS (278 km/h)"
+          ],
+          [
+            "Harness/container weight",
+            "15 lb (6.8 kg)"
           ],
           [
             "Glide ratio",
             "> 3.5:1"
-          ],
-          [
-            "System weight",
-            "37.5 lb"
-          ],
-          [
-            "Harness",
-            "Mission-equipment compatible"
           ]
         ],
         "features": [
-          "High-performance main and reserve airfoils",
-          "Stall-resistant canopy design",
-          "Accommodates weapon, radio and oxygen equipment",
-          "Adjustable harness for a wide range of users",
+          "Spring-loaded pilot chute, BOC or static-line deployment",
+          "MIL-C-43734 1000-denier Cordura container",
+          "MIL-W-4088 Type VII 6,000 lb harness",
+          "Reserve AAD options: FXC 12000-25, CYPRES or Vigil",
+          "Minimum recommended exit 5,000 ft AGL; deployment 3,500 ft AGL",
           "Designed for military freefall operations"
         ],
         "source": "https://www.fxcguardian.com/product/mach-v-military-freefall-parachute-system/"
+      },
+      {
+        "id": "cpar-h",
+        "category": "Parachute systems",
+        "name": "CPAR-H",
+        "type": "High-capacity annular ringsail cargo parachute",
+        "image": "fxc-cpar-h.jpg",
+        "photo": true,
+        "summary": "The heavy variant of the CPAR annular ringsail family, designed for low-velocity, low-altitude cargo airdrops. A cluster of up to six canopies can handle payloads from 2,500 to 30,000 lb.",
+        "specs": [
+          [
+            "Assembly part no.",
+            "821-00522"
+          ],
+          [
+            "System type",
+            "Annular ringsail, high-capacity cluster"
+          ],
+          [
+            "Maximum payload",
+            "5,250 lb (2,381 kg) per canopy"
+          ],
+          [
+            "Payload range",
+            "2,500–30,000 lb (1–6 canopies)"
+          ],
+          [
+            "Nominal diameter",
+            "98.5 ft (30 m)"
+          ],
+          [
+            "Pack size",
+            "24 H × 42 W × 14 L in (8.16 cu ft)"
+          ],
+          [
+            "Total weight",
+            "180 lb (81 kg)"
+          ],
+          [
+            "Descent rate",
+            "26 ft/s (8 m/s)"
+          ]
+        ],
+        "features": [
+          "Low-velocity operation at 130–145 KIAS",
+          "Low-altitude opening at 750–1,250 ft AGL",
+          "Two-canopy Ring Sail and Annular design with three-stage inflation in 4 seconds",
+          "DM-500 mechanical de-reefer is reusable for 50+ cycles",
+          "Reduces packing crew from three riggers to two",
+          "Designed as a lower-weight alternative to G-11 and G-12 cargo parachutes"
+        ],
+        "source": "https://www.fxcguardian.com/"
+      },
+      {
+        "id": "cpar-l",
+        "category": "Parachute systems",
+        "name": "CPAR-L",
+        "type": "Light annular ringsail cargo parachute",
+        "image": "fxc-cpar-l.jpg",
+        "photo": true,
+        "summary": "The light variant of the CPAR annular ringsail family for single-canopy cargo drops. It covers payloads from 650 to 2,500 lb with a 64 ft canopy and a 26 ft/s nominal descent rate.",
+        "specs": [
+          [
+            "Assembly part no.",
+            "821-00525"
+          ],
+          [
+            "System type",
+            "Annular ringsail, single canopy"
+          ],
+          [
+            "Maximum payload",
+            "2,520 lb (1,143 kg)"
+          ],
+          [
+            "Payload range",
+            "650–2,500 lb"
+          ],
+          [
+            "Nominal diameter",
+            "64.0 ft (19.5 m)"
+          ],
+          [
+            "Pack size",
+            "22 H × 28 W × 8 L in (2.8 cu ft)"
+          ],
+          [
+            "Total weight",
+            "80 lb (36 kg)"
+          ],
+          [
+            "Descent rate",
+            "26 ft/s (8 m/s)"
+          ]
+        ],
+        "features": [
+          "Low-velocity operation at 130–145 KIAS",
+          "Low-altitude opening at 750–1,250 ft AGL",
+          "Single-canopy annular ringsail design with three-stage inflation in 4 seconds",
+          "DM-500 mechanical de-reefer is reusable for 50+ cycles",
+          "Reduces packing crew from three riggers to two",
+          "Designed as a lower-weight alternative to G-11 and G-12 cargo parachutes"
+        ],
+        "source": "https://www.fxcguardian.com/"
       },
       {
         "id": "ba-22",
@@ -2982,11 +3633,10 @@
       },
       {
         "id": "grx",
-        "category": "GRX",
-        "name": "GRX",
+        "category": "GuardRunnerX",
+        "name": "GuardRunnerX",
         "type": "High-performance search-and-rescue craft",
-        "image": "safe-at-sea-grx.jpg",
-        "photo": true,
+        "image": "safe-at-sea-grx-v2.png",
         "summary": "A fast, stable rescue craft designed for brown-water, coastal and helicopter-supported operations. The Polyurea-protected hull and sponson arrangement provide high stability and reserve buoyancy.",
         "specs": [
           [
@@ -3073,6 +3723,205 @@
           "Developed with the National Sea Rescue Institute"
         ],
         "source": "https://www.safeatsea.se/searanger/"
+      },
+      {
+        "id": "guardranger-qrw",
+        "category": "Quick Reaction Watercraft",
+        "name": "Guardranger QRW",
+        "type": "Two-operator quick reaction watercraft",
+        "image": "safe-at-sea-guardranger-qrw.png",
+        "summary": "A fast, rugged two-operator quick reaction watercraft built on a Yamaha or Kawasaki jet-ski chassis. The Polyurea-coated hull, protective keelguard and stability tubes support insertion, patrol, interception and rescue tasks in shallow or confined waters.",
+        "specs": [
+          [
+            "Operators",
+            "2 + light equipment"
+          ],
+          [
+            "Chassis",
+            "Yamaha or Kawasaki jet-ski platform"
+          ],
+          [
+            "Length",
+            "3.75 m"
+          ],
+          [
+            "Beam",
+            "1.53 m"
+          ],
+          [
+            "Draught",
+            "0.3 m"
+          ],
+          [
+            "Weight",
+            "Approx. 395 kg"
+          ],
+          [
+            "Fuel capacity",
+            "70 L (+35 L optional)"
+          ],
+          [
+            "Range",
+            "100–120 NM"
+          ],
+          [
+            "Storage",
+            "130 L internal splashproof"
+          ],
+          [
+            "Engine options",
+            "4-cylinder four-stroke; supercharged or turbo supported; electric drivetrain option"
+          ]
+        ],
+        "spec_note": "QRW configuration is built to order. Specifications are taken from the supplied Safe at Sea QRW leaflet; confirm the final engine, equipment and configuration with SSSB.",
+        "features": [
+          "Reinforced Polyurea-coated hull",
+          "Protective keelguard",
+          "Stability tubes around the lower front and sides",
+          "Lifting points for crane or helicopter recovery",
+          "Front and aft towing attachments",
+          "Integrated or external battery charger",
+          "Auxiliary electrical circuits",
+          "Built on a Yamaha or Kawasaki jet-ski chassis"
+        ],
+        "source": "https://www.safeatsea.se/"
+      },
+      {
+        "id": "searanger-qrw",
+        "category": "Quick Reaction Watercraft",
+        "name": "Searanger QRW",
+        "type": "Four-operator quick reaction watercraft",
+        "image": "safe-at-sea-searanger-qrw.png",
+        "summary": "A larger jet-ski-based quick reaction watercraft for four operators plus a pilot. Its protective hull and tube-integrated console, Hypalon sponsons and water-ballast side hulls provide a stable working platform for insertion, patrol, transfer and rescue.",
+        "specs": [
+          [
+            "Operators",
+            "4 + pilot + light equipment"
+          ],
+          [
+            "Platform",
+            "Jet-ski-based hull with integrated protective console"
+          ],
+          [
+            "Length",
+            "4.20 m"
+          ],
+          [
+            "Beam",
+            "2.30 m"
+          ],
+          [
+            "Draught",
+            "0.3 m"
+          ],
+          [
+            "Weight",
+            "Approx. 495 kg"
+          ],
+          [
+            "Fuel capacity",
+            "70 L (+35 L optional)"
+          ],
+          [
+            "Range",
+            "100–120 NM"
+          ],
+          [
+            "Tube construction",
+            "5-section Hypalon with Polyurea front"
+          ],
+          [
+            "Deck options",
+            "Single or twin seater; aft load deck and quick-load rail system"
+          ]
+        ],
+        "spec_note": "QRW configuration is built to order. Specifications are taken from the supplied Safe at Sea QRW leaflet; confirm the final engine, equipment and configuration with SSSB.",
+        "features": [
+          "Polyurea coating on hull and sponsons",
+          "Protective keelguard",
+          "Hypalon tubes with MOLLE patches",
+          "External side hulls fill with water at rest for stability and drain on acceleration",
+          "Single-seater configuration with aft deck and load area",
+          "Quick-load rail system and hard cases",
+          "Jet intake cleaning hatch",
+          "Lifting and towing points",
+          "Integrated or external battery charger and auxiliary circuits"
+        ],
+        "source": "https://www.safeatsea.se/"
+      },
+      {
+        "id": "searanger-x",
+        "category": "SeaRanger",
+        "name": "SeaRanger X",
+        "type": "Multi-role tactical watercraft",
+        "image": "safe-at-sea-searanger-x.jpg",
+        "photo": true,
+        "summary": "A 4.20 m multi-role tactical watercraft for quick insertion, reconnaissance, patrol and rescue in shallow water, narrow passages and open sea. Its Polyurea-protected hull, large stability tubes and twin fuel tanks support extended missions, while Yamaha 1.8 L drivetrain packages and a configurable deck let operators tailor the craft to the task.",
+        "specs": [
+          [
+            "Length",
+            "4.20 m"
+          ],
+          [
+            "Beam",
+            "2.30 m"
+          ],
+          [
+            "Weight",
+            "450 kg*"
+          ],
+          [
+            "Fuel capacity",
+            "100 L (70 L + 30 L in two separate tanks)"
+          ],
+          [
+            "Top speed",
+            "50–65 kn*"
+          ],
+          [
+            "Range",
+            "100–120 NM"
+          ],
+          [
+            "Personnel",
+            "1–6 (1–8 with optional sled)"
+          ],
+          [
+            "Storage",
+            "160 L splashproof"
+          ],
+          [
+            "Drivetrain",
+            "Yamaha 1.8 L four-stroke; High Output, Turbocharged High Output or Super Vortex High Output"
+          ],
+          [
+            "Lifting",
+            "Crane or helicopter points designed to STANAG 3542"
+          ],
+          [
+            "Towing",
+            "Front and aft attachment points"
+          ],
+          [
+            "Signatures",
+            "NIR and thermal signature options"
+          ]
+        ],
+        "spec_note": "SeaRanger X is built to order; engine, equipment and configuration are tailored to the operator. Specifications are taken from the supplied Safe at Sea SeaRanger X brochure and SRG X catalogue; * figures depend on engine and equipment.",
+        "features": [
+          "Polyurea protective coating on hull and sponsons",
+          "Keelguard and large stability tubes for load capacity and rough-water handling",
+          "Twin fuel tanks and two parallel, separated electrical circuits for redundancy",
+          "Turbo extraction-power button; demonstration unit exceeds 60 knots",
+          "Programmable switch panel for bilge pump, handle heater, GPS and acoustic alarms",
+          "Tube Accessory Attachment System with laser-cut MOLLE patches",
+          "Loading rails and racks on the aft platform or deck sections",
+          "Lifting points to STANAG 3542 plus front and aft towing",
+          "NIR and thermal signature options using Wiseled lighting",
+          "Integrated or external battery charger",
+          "Custom builds including hull extensions, drivetrain tuning, fuel cells and launch or storage systems"
+        ],
+        "source": "https://www.safeatsea.se/"
       },
       {
         "id": "rescuerunner-cradle",
@@ -3251,7 +4100,7 @@
         "DPVs",
         "Navigation"
       ],
-      "product_count": 33
+      "product_count": 37
     },
     {
       "id": "parachute",
@@ -3268,7 +4117,7 @@
         "Cargo airdrop",
         "Sport systems"
       ],
-      "product_count": 18
+      "product_count": 22
     },
     {
       "id": "boats",
@@ -3278,14 +4127,14 @@
         "zodiac-nautic",
         "safe-at-sea"
       ],
-      "summary": "Explore inflatable boats and rigid inflatable boats from Zodiac Nautic (IB & RHIB) and rescue craft from Safe at Sea (TIC & TWC).",
+      "summary": "Inflatable Boats (IB) use air-filled tubes for buoyancy, making them lightweight, compact and easy to transport. Rigid Hull Inflatable Boats (RHIB) add a rigid GRP or aluminium hull beneath the inflatable collar for higher speed, payload and rough-water capability. Zodiac Nautic supplies both types, while Safe at Sea provides Tactical Insertion Craft (TIC) for fast, shallow-draft insertion and extraction near shorelines or vessels, Tactical Water Craft (TWC) for rapid response, patrol, personnel transfer and rescue, and Quick Reaction Watercraft (QRW) for fast multi-operator insertion, interception and rescue.",
       "image": "zodiac-open55.webp",
       "tags": [
         "Inflatable boats",
         "RIBs",
         "Rescue craft"
       ],
-      "product_count": 34
+      "product_count": 37
     }
   ],
   "company_profiles": {
@@ -3299,7 +4148,8 @@
         "Rebreather",
         "Cowan",
         "Submarine Rescue Vehicle (SRV)",
-        "Tactical Delivery"
+        "Tactical Delivery",
+        "Communications"
       ]
     },
     "seacraft": {
@@ -3316,9 +4166,16 @@
     "seacraft-military": {
       "name": "Seacraft (Military)",
       "url": "seacraft-military.html",
-      "logo": "seacraft-military-logo.jpg",
-      "summary": "Military and special-purpose diver propulsion, craft and navigation systems.",
-      "category": "diving"
+      "logo": "seacraft-military-logo.png",
+      "summary": "Military diver propulsion vehicles, dual-scooter platforms, diver craft, navigation and DPV lighting.",
+      "category": "diving",
+      "product_categories": [
+        "Scooters",
+        "Dual-scooter platforms",
+        "Diver craft",
+        "Navigation",
+        "Power & lighting"
+      ]
     },
     "shark-marine": {
       "name": "Shark Marine (Military)",
@@ -3355,7 +4212,7 @@
       "name": "Zodiac Nautic (IB & RHIB)",
       "url": "zodiac-nautic.html",
       "logo": "zodiac-logo.jpg",
-      "summary": "Inflatable boats and rigid inflatable boats (RIBs).",
+      "summary": "Inflatable Boats (IB) use air-filled tubes for lightweight, compact transport. Rigid Hull Inflatable Boats (RHIB) add a rigid GRP or aluminium hull for higher speed, payload and rough-water capability.",
       "category": "boats",
       "product_categories": [
         "XCC",
@@ -3370,15 +4227,16 @@
       "name": "Safe at Sea (TIC & TWC)",
       "url": "safe-at-sea.html",
       "logo": "safe-at-sea-logo.jpeg",
-      "summary": "Compact rescue craft and operator support systems.",
+      "summary": "Tactical Insertion Craft (TIC) for fast, shallow-draft insertion and extraction near shorelines or vessels. Tactical Water Craft (TWC) for rapid response, patrol, personnel transfer and rescue. The SeaRanger line covers shallow-water search-and-rescue and the 4.20 m multi-role SeaRanger X. Quick Reaction Watercraft (QRW) add fast, jet-driven two- and four-operator insertion, interception and rescue options.",
       "category": "boats",
       "product_categories": [
         "RescueRunner",
         "GuardRunner",
         "SafeRunner",
         "ElEcoRunner",
-        "GRX",
+        "GuardRunnerX",
         "SeaRanger",
+        "Quick Reaction Watercraft",
         "Launch & Recovery"
       ]
     }
