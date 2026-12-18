@@ -557,6 +557,65 @@
   font-size: clamp(2rem, 3.5vw, 3.6rem);
 }
 
+.company-infographic {
+  margin: 0 0 clamp(30px, 4vw, 46px);
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.company-infographic-media {
+  display: block;
+  max-width: 1024px;
+  margin-inline: auto;
+  background: #050b0e;
+}
+
+.company-infographic-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.company-infographic figcaption {
+  display: grid;
+  gap: 8px;
+  max-width: 1024px;
+  margin: 16px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.company-infographic-kicker {
+  color: var(--signal-deep);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.company-infographic figcaption p {
+  max-width: 78ch;
+  margin: 0;
+}
+
+.company-infographic figcaption strong {
+  color: var(--ink);
+}
+
+.company-infographic figcaption a {
+  color: var(--signal-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.company-infographic figcaption a:hover {
+  color: var(--ink);
+}
+
 .company-product-index {
   position: sticky;
   top: calc(var(--header-height) + 1px);
