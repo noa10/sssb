@@ -134,7 +134,8 @@
     }
 
     var body = node('div', 'product-detail-body');
-    body.append(node('span', 'product-detail-type', count(index + 1) + ' / ' + product.type));
+    var displayType = company.key === 'seacraft' && product.key === 'enc3' && product.name.toLowerCase().includes(product.type.toLowerCase()) ? (product.category || 'Navigation') : product.type;
+    body.append(node('span', 'product-detail-type', count(index + 1) + ' / ' + displayType));
     var title = node('h3', '', product.name);
     title.id = product.key + '-title';
     body.append(title);
@@ -187,7 +188,9 @@
     var groups = categories.map(function (name) {
       return {
         name: name,
-        products: company.products.filter(function (product) { return product.category === name; })
+        products: company.key === 'seacraft' && name === 'Scooters'
+          ? orderScooterProducts(company.products.filter(function (product) { return product.category === name; }))
+          : company.products.filter(function (product) { return product.category === name; })
       };
     }).filter(function (group) { return group.products.length; });
     if (!groups.length) return [];
@@ -197,6 +200,32 @@
     var remaining = company.products.filter(function (product) { return !groupedKeys.has(product.key); });
     if (remaining.length) groups.push({ name: 'Other products', products: remaining });
     return groups;
+  }
+
+  function scooterSeries(product) {
+    if (product.category !== 'Scooters') return '';
+    if (/^ghost/i.test(product.name)) return 'Ghost';
+    if (/^future\b/i.test(product.name) || /^air-travel\b/i.test(product.name)) return 'Future';
+    if (/^go!?$/i.test(product.name)) return 'GO';
+    return '';
+  }
+
+  function scooterSeriesGroups(products) {
+    var order = ['Ghost', 'Future', 'GO'];
+    var subgroups = [];
+    order.forEach(function (name) {
+      var rows = products.filter(function (product) { return scooterSeries(product) === name; });
+      if (rows.length) subgroups.push({ name: name, products: rows });
+    });
+    var rest = products.filter(function (product) { return !scooterSeries(product); });
+    if (rest.length) subgroups.push({ name: '', products: rest });
+    return subgroups;
+  }
+
+  function orderScooterProducts(products) {
+    return scooterSeriesGroups(products).reduce(function (all, group) {
+      return all.concat(group.products);
+    }, []);
   }
 
   function scrollIndexLinkIntoView(track, link) {
@@ -388,11 +417,29 @@
           node('span', 'product-category-count', plural(group.products.length, 'product', 'products'))
         );
         categoryHeading.querySelector('h3').id = 'product-category-' + groupIndex;
-        var categoryGrid = node('div', 'company-products-grid company-products-grid--category');
-        group.products.forEach(function (product) {
-          categoryGrid.append(productArticle(product, company, positions.get(product.key)));
-        });
-        category.append(categoryHeading, categoryGrid);
+        category.append(categoryHeading);
+        if (companyKey === 'seacraft' && group.name === 'Scooters') {
+          scooterSeriesGroups(group.products).forEach(function (series) {
+            var seriesGrid = node('div', 'company-products-grid company-products-grid--category');
+            series.products.forEach(function (product) {
+              seriesGrid.append(productArticle(product, company, positions.get(product.key)));
+            });
+            if (!series.name) {
+              category.append(seriesGrid);
+              return;
+            }
+            var seriesBlock = node('div', 'product-series');
+            var seriesTitle = node('h4', 'product-series-title', series.name + ' · ' + series.products.length + ' ' + (series.products.length === 1 ? 'product' : 'products'));
+            seriesBlock.append(seriesTitle, seriesGrid);
+            category.append(seriesBlock);
+          });
+        } else {
+          var categoryGrid = node('div', 'company-products-grid company-products-grid--category');
+          group.products.forEach(function (product) {
+            categoryGrid.append(productArticle(product, company, positions.get(product.key)));
+          });
+          category.append(categoryGrid);
+        }
         grid.append(category);
       });
     }
@@ -433,6 +480,6 @@
       return response.json();
     })
     .then(hydrate)
-    .catch(function () { /* Keep the static catalogue as the fallback. */ })
+    .catch(function () { document.dispatchEvent(new CustomEvent('sssb:catalogue-unavailable')); })
     .finally(function () { clearTimeout(timer); });
 })();

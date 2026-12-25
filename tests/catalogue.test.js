@@ -93,17 +93,24 @@ function fakePool() {
 
 test('catalogue conversion preserves product details and source attribution', () => {
   const entries = buildCatalogue(catalogue);
-  assert.equal(entries.filter((entry) => entry.kind === 'product').length, 99);
-  assert.equal(entries.filter((entry) => entry.kind === 'company').length, 8);
-  assert.equal(new Set(entries.map((entry) => entry.key)).size, 107);
+  assert.equal(entries.filter((entry) => entry.kind === 'product').length, 94);
+  assert.equal(entries.filter((entry) => entry.kind === 'company').length, 7);
+  assert.equal(new Set(entries.map((entry) => entry.key)).size, 101);
   const model = entries.find((entry) => entry.key === 'product:seacraft/future-1000');
-  assert.match(model.content, /15\.9 kg/);
+  assert.match(model.content, /15\.75 kg/);
   assert.match(model.content, /Specification note:/);
   assert.match(model.content, /Manufacturer source: https:\/\//);
   assert.match(model.content, /\/seacraft\.html#future-1000/);
   assert.match(model.content, /2026-12-07/);
   assert.match(model.content, /Product category: Scooters/);
-  assert.match(entries.find((entry) => entry.key === 'product:fxc/model-12000').content, /12000-25/);
+  const model12000 = entries.find((entry) => entry.key === 'product:fxc/model-12000');
+  assert.equal(model12000.title, 'FXC (Military & Sports) 12000-25');
+  assert.match(model12000.content, /Product: 12000-25/);
+  assert.match(model12000.content, /The Model 12000-25 uses/);
+  const epjs = entries.find((entry) => entry.key === 'product:fxc/extraction-parachute-jettison-system');
+  assert.equal(epjs.title, 'FXC (Military & Sports) Extraction Parachute Jettison System (EPJS)');
+  assert.match(epjs.content, /Product: Extraction Parachute Jettison System \(EPJS\)/);
+  assert.match(epjs.content, /- Platform: Type V/);
   const tc1000 = entries.find((entry) => entry.key === 'product:jfd/tc1000-transport-chamber');
   assert.match(tc1000.content, /JFD Cowan two-person transport chamber/);
   assert.match(tc1000.content, /60 MSW/);
@@ -112,6 +119,69 @@ test('catalogue conversion preserves product details and source attribution', ()
   assert.match(etac.content, /Manufacturer source: https:\/\/www\.sharkmarine\.com\/e-tac/);
   assert.match(etac.content, /\/shark-marine\.html#e-tac/);
   assert.match(entries.find((entry) => entry.key === 'product:shark-marine/floating-gps').content, /fixes at the surface/);
+});
+
+test('homepage logos show the matching Products page name and description', () => {
+  const page = file => new JSDOM(fs.readFileSync(path.join(__dirname, '../public', file), 'utf8')).window.document;
+  const cards = page('products.html').querySelectorAll('.company-card');
+  const brands = page('index.html').querySelectorAll('.catalogue-brand-strip a');
+  assert.equal(brands.length, cards.length);
+  for (const card of cards) {
+    const link = Array.from(brands).find(brand => brand.href === card.href);
+    assert.ok(link, card.href);
+    assert.equal(link.querySelector('img + span').textContent, card.querySelector('h3').textContent);
+    assert.equal(link.querySelector('img + span + .brand-description').textContent, card.querySelector('p').textContent);
+  }
+  for (const [id, profile] of Object.entries(catalogue.company_profiles)) {
+    const card = Array.from(cards).find(c => c.getAttribute('href') === profile.url);
+    assert.ok(card, id);
+    assert.equal(card.querySelector('p').textContent, profile.summary);
+    for (const file of [profile.category === 'diving' ? 'diving-equipments.html' : profile.category === 'parachute' ? 'parachute-systems.html' : 'inflatable-boats.html']) {
+      const doc = page(file);
+      const localCard = Array.from(doc.querySelectorAll('.company-card')).find(c => c.getAttribute('href') === profile.url);
+      assert.ok(localCard, `${file} ${id}`);
+      assert.equal(localCard.querySelector('p').textContent, profile.summary);
+    }
+  }
+});
+
+test('category descriptions and tags match the products listed in each category', () => {
+  const page = file => new JSDOM(fs.readFileSync(path.join(__dirname, '../public', file), 'utf8')).window.document;
+  const home = page('index.html');
+  const products = page('products.html');
+  for (const category of catalogue.categories) {
+    const homeCard = home.querySelector(`.cap-card[href="${category.url}"]`);
+    assert.ok(homeCard, category.id);
+    assert.equal(homeCard.querySelector('.cap-desc').textContent, category.summary);
+    assert.deepEqual(
+      Array.from(homeCard.querySelectorAll('.cap-tags .tag')).map(tag => tag.textContent),
+      category.tags
+    );
+    assert.equal(products.querySelector(`#${category.id} .catalogue-group-heading p`).textContent, category.summary);
+    assert.equal(page(category.url).querySelector('.directory-hero-copy p').textContent, category.summary);
+  }
+});
+
+test('FXC (Military & Sports) combines military and sport parachute systems with enquiry links', () => {
+  const profile = catalogue.company_profiles.fxc;
+  assert.equal(profile.name, 'FXC (Military & Sports)');
+  assert.equal(profile.product_categories.includes('Sport parachute systems'), true);
+  assert.equal(catalogue.company_profiles['fxc-sports'], undefined);
+  assert.equal(catalogue.companies['fxc-sports'], undefined);
+  assert.equal(fs.existsSync(path.join(__dirname, '../public/fxc-sports.html')), false);
+  assert.deepEqual(catalogue.categories.find(category => category.id === 'parachute').companies, ['fxc']);
+  const document = new JSDOM(fs.readFileSync(path.join(__dirname, '../public', profile.url), 'utf8')).window.document;
+  assert.equal(document.body.dataset.company, 'fxc');
+  assert.equal(document.querySelector('h1#page-title').textContent, 'FXC (Military & Sports)');
+  const ids = ['tandem', 'student', 'accuracy', 'rw', 'cfs'];
+  const fxProducts = catalogue.companies.fxc;
+  assert.equal(fxProducts.length, 19);
+  for (const id of ids) {
+    const product = fxProducts.find(item => item.id === id);
+    assert.ok(product, id);
+    assert.equal(product.category, 'Sport parachute systems');
+    assert.ok(document.getElementById(id).querySelector(`a[href="contact.html?company=fxc&product=${id}#enquiry"]`));
+  }
 });
 
 test('every catalogue product is assigned to a company category', () => {

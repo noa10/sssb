@@ -64,7 +64,7 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 
 ## Entry points
 - `about.html`
-- `ballenger-international.html`
+- `fxc-sports.html`
 - `contact.html`
 - `diving-equipments.html`
 - `fxc.html`
@@ -123,7 +123,6 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 - `assets/img/policy-operations.jpg`
 - `assets/img/products/fxc-mc4.jpg`
 - `assets/img/products/fxc-model-12000.jpg`
-- `assets/img/products/fxc-model-2101.jpg`
 - `assets/img/products/fxc-t10d.webp`
 - `assets/img/products/jfd-enforcer.jpg`
 - `assets/img/products/jfd-shadow.jpg`
@@ -155,8 +154,6 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 - `assets/img/proj-zodiac.jpg`
 - `assets/img/sssb-logo.png`
 - `assets/img/team-azizan.jpg`
-- `assets/img/team-ghani.jpg`
-- `assets/img/team-limbach.jpg`
 - `assets/img/team-malek.jpg`
 - `assets/img/team-shuhaimi.jpg`
 - `assets/img/team-yusuf.jpg`
@@ -176,7 +173,7 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 
 ## Current product structure
 - `products.html` is the full catalogue entry point. Desktop/mobile navigation and footers use the same 3 category routes.
-- Diving Systems: JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational). Aerial Delivery Systems: FXC (Military) and Ballenger International (Sports). Inflatable Systems: Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC).
+- Diving Systems: JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational). Aerial Delivery Systems: FXC (Military & Sports). Marine Craft Systems: Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC).
 - Each company page has an introduction and individual product listings with photographs, specifications, key features and manufacturer references.
 - `assets/data/products.json` records verified product details, category mapping and company profiles. Keep static directories, model counts, company pages and contact options in agreement with it.
 - Company and model enquiry links open chat with a matching suggested message. Unknown query values are ignored; visitors can edit the message before sending.

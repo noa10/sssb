@@ -208,6 +208,11 @@ test('public pages and assets work while private paths stay hidden', async () =>
     for (const target of ['/', '/index.html', '/contact.html', '/privacy.html', '/products.html', '/shark-marine.html', '/assets/css/styles.css', '/assets/js/site.js', '/assets/js/chat-content.js', '/assets/img/sssb-logo.png', '/assets/img/haji-avatar2.png']) {
       assert.equal((await request(app).get(target)).status, 200, `${mode}: ${target}`);
     }
+    for (const target of ['/fxc-sports.html', '/ballenger-international.html']) {
+      const redirect = await request(app).get(target);
+      assert.equal(redirect.status, 301, `${mode}: ${target}`);
+      assert.equal(redirect.headers.location, '/fxc.html', `${mode}: ${target}`);
+    }
   }
 });
 

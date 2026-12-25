@@ -107,6 +107,8 @@ The request stores a snapshot of the account contact details and survives the 30
 
 ## Import the website catalogue
 
+Legacy installs may still have Ballenger International (Sports) data (`scripts/migrate-fxc-sports.js` predates the FXC merge). Ballenger Sports, FXC (Sports) and FXC (Military) are now combined under the single `fxc` company (`FXC (Military & Sports)`, page `fxc.html`). Remove any stale static copy of `fxc-sports.html` or `ballenger-international.html` so the app can redirect old links with 301 to `/fxc.html`, and reconcile `catalogue_products` / `knowledge_catalogue_imports` rows with `company_id = 'fxc-sports'` to `company_id = 'fxc'` before running catalogue import or backfill. Restart the app and verify that `/api/catalogue` lists all 22 FXC products under `fxc`.
+
 The importer converts `public/assets/data/products.json` into individual published product entries and company profiles, with source attribution. It does not import brochure PDFs, prices, stock, or unverified company certifications. Review the catalogue and manufacturer sources before exposing the assistant publicly; specifications may change and the catalogue's verification date applies to the entire catalogue.
 
 The default command is an offline preview; it does not connect to a database:
@@ -193,7 +195,7 @@ The importer and backfill do not overwrite existing records or refresh their sea
 
 Existing entries are not updated by the seed. After deploying this version, a staff member should open **Knowledge**, search for **Semenanjung Selatan (SSSB) offices and contact**, and review its current content and publication status. In the **Enquiries** paragraph, incorporate the approved wording below while retaining any other staff edits:
 
-> Product enquiries, procurement requirements and after-sales support can be directed to the head office or the northern branch. To request a quotation, visitors can submit a request through the website chat or contact the SSSB team directly. The team confirms pricing, availability and delivery.
+> Product enquiries, procurement requirements and after-sales support can be directed to the head office, the central region branch or the northern branch. To request a quotation, visitors can submit a request through the website chat or contact the SSSB team directly. The team confirms pricing, availability and delivery.
 
 Save the entry with the intended publication status. Saving through the Knowledge editor rebuilds its search chunks in the same transaction, so published content becomes searchable without rerunning the seed. If the title does not exist, use the seed command above instead. Verify the saved wording in the editor and test a quotation enquiry in chat; preserve any deliberate staff changes rather than replacing the whole record.
 

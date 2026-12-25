@@ -209,47 +209,13 @@
         "spec_note": "Canister duration varies with work rate and water temperature."
       },
       {
-        "id": "xbs",
-        "category": "Rebreather",
-        "name": "External Breathing System (XBS)",
-        "type": "External breathing system for mixed-gas rebreathers",
-        "image": "jfd-xbs.png",
-        "photo": true,
-        "summary": "An external breathing system used with the Stealth range of mixed-gas rebreathers. It provides a diver station during decompression in a similar way to a lazy shot.",
-        "specs": [
-          [
-            "System",
-            "External breathing system"
-          ],
-          [
-            "Compatibility",
-            "JFD Stealth mixed-gas rebreathers"
-          ],
-          [
-            "Function",
-            "Diver station during decompression"
-          ],
-          [
-            "Deployment",
-            "Lazy-shot style"
-          ]
-        ],
-        "features": [
-          "Provides an external breathing station during decompression",
-          "Designed for the Stealth rebreather range",
-          "Supports decompression management",
-          "Deploys in a similar manner to a lazy shot"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
-      },
-      {
         "id": "stealth-cc",
         "category": "Rebreather",
-        "name": "Stealth CC",
+        "name": "Stealth CDLSE",
         "type": "Closed-circuit rebreather",
         "image": "jfd-stealth-cc.jpg",
         "photo": true,
-        "summary": "Stealth CC uses electronic control and supports air, heliox and trimix diluents. JFD lists different depth ratings for each gas configuration.",
+        "summary": "Stealth CDLSE uses electronic control and supports air, heliox and trimix diluents. JFD lists different depth ratings for each gas configuration.",
         "specs": [
           [
             "Air diluent",
@@ -274,7 +240,7 @@
       {
         "id": "stealth-multi-role",
         "category": "Rebreather",
-        "name": "Stealth Multi-Role",
+        "name": "Stealth Multi-Role (SMR)",
         "type": "Closed-circuit mixed-gas rebreather",
         "image": "jfd-stealth-mr.jpg",
         "photo": true,
@@ -333,6 +299,40 @@
           "Integrated decompression management and in-set pre-dive calibration",
           "Modular SBS, BCD/harness and MultiCam covers for mission-specific configuration",
           "Semi-closed SMR-SC variant available for shorter-duration MCM and special-forces tasks"
+        ],
+        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+      },
+      {
+        "id": "xbs",
+        "category": "Rebreather",
+        "name": "External Breathing System (XBS)",
+        "type": "External breathing system for mixed-gas rebreathers",
+        "image": "jfd-xbs.png",
+        "photo": true,
+        "summary": "An external breathing system used with the Stealth range of mixed-gas rebreathers. It provides a diver station during decompression in a similar way to a lazy shot.",
+        "specs": [
+          [
+            "System",
+            "External breathing system"
+          ],
+          [
+            "Compatibility",
+            "JFD Stealth mixed-gas rebreathers"
+          ],
+          [
+            "Function",
+            "Diver station during decompression"
+          ],
+          [
+            "Deployment",
+            "Lazy-shot style"
+          ]
+        ],
+        "features": [
+          "Provides an external breathing station during decompression",
+          "Designed for the Stealth rebreather range",
+          "Supports decompression management",
+          "Deploys in a similar manner to a lazy shot"
         ],
         "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       },
@@ -495,215 +495,9 @@
           "Optional non-magnetic TC1150-MCM version for mine countermeasure vessels"
         ],
         "source": "https://www.jfdglobal.com/media/z0fkcjec/tc-mds-751_r1.pdf"
-      },
-      {
-        "id": "agile-4th-generation-srv",
-        "category": "Submarine Rescue Vehicle (SRV)",
-        "name": "Agile 4th Generation Submarine Rescue System",
-        "type": "Manned submarine rescue vehicle system",
-        "image": "jfd-agile-srv.png",
-        "summary": "A fourth-generation submarine rescue system centred on a manned rescue vehicle with transfer-under-pressure capability. Agile is designed for rapid, flexible mobilisation and full through-life support.",
-        "specs": [
-          [
-            "System generation",
-            "4th generation"
-          ],
-          [
-            "Role",
-            "Manned submarine rescue vehicle"
-          ],
-          [
-            "Mobilisation",
-            "Rapid and flexible"
-          ],
-          [
-            "Support",
-            "Full lifecycle support"
-          ]
-        ],
-        "features": [
-          "Manned rescue vehicle with transfer-under-pressure capability",
-          "Designed for rapid and flexible mobilisation",
-          "Integrates design, manufacture, installation and operation",
-          "Supported through maintenance, training and in-service support"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/submarine-escape-and-rescue/operation-of-submarine-rescue-systems/"
-      },
-      {
-        "id": "carrier-seal",
-        "category": "Tactical Delivery",
-        "name": "Carrier Seal",
-        "type": "Eight-person tactical delivery vehicle",
-        "image": "jfd-carrier-seal.jpg",
-        "photo": true,
-        "summary": "An eight-person tactical delivery vehicle for covert insertion and extraction of combat diver units. It operates on the surface, semi-submerged and submerged, with a two-crew plus six-diver payload.",
-        "specs": [
-          [
-            "Crew and capacity",
-            "2 crew + 6 divers"
-          ],
-          [
-            "Surface speed",
-            "Up to 30 knots"
-          ],
-          [
-            "Subsurface speed",
-            "Up to 5 knots"
-          ],
-          [
-            "Range",
-            "150 nm surface / 30 nm subsurface"
-          ],
-          [
-            "Maximum depth",
-            "30 m"
-          ],
-          [
-            "Modes",
-            "Surface, semi-submerged, submerged"
-          ]
-        ],
-        "features": [
-          "Covert insertion and extraction of combat diver units",
-          "3 operating modes for a discreet final approach",
-          "Accommodates communications equipment, ROVs and AUVs",
-          "Optional additional fuel and battery capacity",
-          "Integrated navigation and training support"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/tactical-delivery-vehicles/"
-      },
-      {
-        "id": "shadow-seal",
-        "category": "Tactical Delivery",
-        "name": "Shadow Seal",
-        "type": "Four-person diving vehicle",
-        "image": "jfd-shadow-seal.jpg",
-        "photo": true,
-        "summary": "Shadow Seal carries four divers in two compartments. JFD designed the vehicle for coastal waters, rivers, lakes and deltas.",
-        "specs": [
-          [
-            "Capacity",
-            "4 people"
-          ],
-          [
-            "Surface speed",
-            "4.5 knots cruising, 5.5 knots maximum"
-          ],
-          [
-            "Subsurface speed",
-            "3.5 knots cruising, 4.5 knots maximum"
-          ],
-          [
-            "Surface range",
-            "80 nm"
-          ],
-          [
-            "Subsurface range",
-            "25 nm"
-          ]
-        ],
-        "features": [
-          "Two seats per compartment",
-          "Forward and aft control positions"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/tactical-delivery-vehicles/"
-      },
-      {
-        "id": "digicom",
-        "category": "Communications",
-        "name": "Digicom DTWC",
-        "type": "Diver through-water communications",
-        "image": "jfd-digicom.jpg",
-        "photo": true,
-        "summary": "Digicom connects divers to each other and to surface teams. It interfaces with JFD’s special operations life-support systems.",
-        "specs": [
-          [
-            "Range",
-            "Up to 3,000 m"
-          ],
-          [
-            "Links",
-            "Diver to diver and diver to surface"
-          ],
-          [
-            "Codification",
-            "NATO codified"
-          ]
-        ],
-        "features": [
-          "Designed to UK Ministry of Defence requirements",
-          "Integrates with JFD diving equipment"
-        ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
       }
     ],
     "seacraft": [
-      {
-        "id": "future-1000",
-        "category": "Scooters",
-        "name": "FUTURE 1000",
-        "type": "Diver propulsion vehicle",
-        "image": "seacraft-future.png",
-        "summary": "A 1000 Wh underwater scooter for technical diving and exploration. The compact 160 mm body combines magnetic propulsion, a digital control display and an external charging connection.",
-        "specs": [
-          [
-            "Battery",
-            "1000 Wh"
-          ],
-          [
-            "Weight*",
-            "15.9 kg"
-          ],
-          [
-            "Length",
-            "845 mm"
-          ],
-          [
-            "Housing diameter",
-            "160 mm"
-          ]
-        ],
-        "spec_note": "* Includes battery and fresh-water ballast.",
-        "features": [
-          "Magnetic propulsion drive",
-          "External sealed charging port",
-          "Digital battery and running-time information"
-        ],
-        "source": "https://seacraft.eu/products/scooters/future/"
-      },
-      {
-        "id": "ghost-2000",
-        "category": "Scooters",
-        "name": "GHOST 2000",
-        "type": "Diver propulsion vehicle",
-        "image": "seacraft-ghost.png",
-        "summary": "A high-capacity DPV with a 2000 Wh battery and a 208 mm body. GHOST is intended for longer exploration tasks and can be equipped with Seacraft navigation equipment.",
-        "specs": [
-          [
-            "Battery",
-            "2000 Wh"
-          ],
-          [
-            "Weight*",
-            "22.9 kg"
-          ],
-          [
-            "Length",
-            "800 mm"
-          ],
-          [
-            "Housing diameter",
-            "208 mm"
-          ]
-        ],
-        "spec_note": "* Includes battery and fresh-water ballast.",
-        "features": [
-          "Large rechargeable battery package",
-          "External charging connection",
-          "Compatible navigation-console mounting options"
-        ],
-        "source": "https://seacraft.eu/products/scooters/ghost/"
-      },
       {
         "id": "go",
         "category": "Scooters",
@@ -713,29 +507,744 @@
         "summary": "A compact scooter built around a segmented rechargeable battery. Its shorter body and dedicated transport container make it suited to divers who need a portable propulsion package.",
         "specs": [
           [
-            "Battery",
-            "582 Wh / 6 segments"
+            "Working time at optimal speed (45 m/min)*",
+            ">220 min"
           ],
           [
-            "Weight*",
-            "9.7 kg"
+            "Range*",
+            ">10 km"
           ],
           [
-            "Length",
-            "520 mm"
+            "Maximum static thrust",
+            ">260 N"
+          ],
+          [
+            "Maximum speed",
+            ">1.35 m/s"
+          ],
+          [
+            "Li-ion battery capacity",
+            "582 Wh (6 × 97 Wh segments)"
+          ],
+          [
+            "Maximum battery voltage (after charging)",
+            "37.8 V"
+          ],
+          [
+            "Minimum battery voltage (after discharging)",
+            "26 V"
+          ],
+          [
+            "Charger operating voltage / power",
+            "230 V, 50 Hz, 120 W"
+          ],
+          [
+            "Dimensions",
+            "520 × 280 × 330 mm"
           ],
           [
             "Housing diameter",
             "160 mm"
+          ],
+          [
+            "Weight with battery and fresh-water ballast",
+            "9.7 kg"
+          ],
+          [
+            "Maximum depth (catalogue rating)",
+            "100 m"
+          ],
+          [
+            "Correct displacement (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Level / trim (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Operating temperature",
+            "−5 to +45 °C"
+          ],
+          [
+            "Storage temperature",
+            "−25 to +50 °C"
+          ],
+          [
+            "Temperature while charging",
+            "+10 to +40 °C"
           ]
         ],
-        "spec_note": "* Includes battery and fresh-water ballast.",
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 25. Catalogue figures marked * were tested with a diver wearing a 2 × 12 twinset and dry suit, in fresh water; range tested at optimal speed. At battery temperatures below 0 °C, capacity and performance may be significantly reduced; the catalogue notes that nominal capacity returns when the battery warms above 0 °C. Dated brochure figures, not current availability or a performance guarantee. Nominal voltage, maximum-speed runtime, weight without battery/ballast and charging duration are not specified in this model table.",
         "features": [
           "Six 97 Wh battery segments",
           "Compact body for easier transport",
           "Dedicated EPP transport container in the standard set"
         ],
         "source": "https://seacraft.eu/products/scooters/go/"
+      },
+      {
+        "id": "future-bx750",
+        "category": "Scooters",
+        "name": "Future BX750",
+        "type": "Diver propulsion vehicle",
+        "image": "seacraft-future.png",
+        "summary": "Future BX750 is listed in the Future scooter family in the Seacraft 2023 catalogue (printed pages 30–31). Shared Future-family image; individual model photography and current availability are not confirmed.",
+        "specs": [
+          [
+            "Working time at optimal speed (45 m/min)*",
+            ">260 min"
+          ],
+          [
+            "Working time at maximum speed (gear 9)*",
+            ">70 min"
+          ],
+          [
+            "Range*",
+            ">11.7 km"
+          ],
+          [
+            "Maximum static thrust",
+            ">340 N"
+          ],
+          [
+            "Maximum speed*",
+            ">1.6 m/s"
+          ],
+          [
+            "Li-ion battery capacity",
+            "750 Wh"
+          ],
+          [
+            "Nominal battery voltage",
+            "32.4 V"
+          ],
+          [
+            "Maximum battery voltage (after charging)",
+            "37.8 V"
+          ],
+          [
+            "Minimum battery voltage (after discharging)",
+            "26 V"
+          ],
+          [
+            "Charger operating voltage / power",
+            "230 V, 50 Hz, 240 W"
+          ],
+          [
+            "Average charging time (90%)",
+            "3 h"
+          ],
+          [
+            "Average charging time (100%)",
+            "4 h"
+          ],
+          [
+            "Dimensions",
+            "845 × 360 × 410 mm"
+          ],
+          [
+            "Housing diameter",
+            "160 mm"
+          ],
+          [
+            "Weight without battery and ballast",
+            "10 kg"
+          ],
+          [
+            "Weight with battery and fresh-water ballast",
+            "15.75 kg"
+          ],
+          [
+            "Maximum depth (catalogue rating)",
+            "150 m"
+          ],
+          [
+            "Correct displacement (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Level / trim (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Operating temperature",
+            "−5 to +45 °C"
+          ],
+          [
+            "Storage temperature",
+            "−25 to +50 °C"
+          ],
+          [
+            "Temperature while charging",
+            "+10 to +40 °C"
+          ]
+        ],
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 31. Catalogue figures marked * were tested with a diver wearing a 2 × 12 twinset and dry suit, in fresh water; range tested at optimal speed. At battery temperatures below 0 °C, capacity and performance may be significantly reduced; the catalogue notes that nominal capacity returns when the battery warms above 0 °C. Dated brochure figures, not current availability or a performance guarantee.",
+        "features": [
+          "Future-family scooter variant listed in the 2023 catalogue"
+        ],
+        "source": "https://seacraft.eu/products/scooters/future/"
+      },
+      {
+        "id": "future-1000",
+        "category": "Scooters",
+        "name": "Future BX1000",
+        "type": "Diver propulsion vehicle",
+        "image": "seacraft-future.png",
+        "summary": "A 1000 Wh underwater scooter for technical diving and exploration. The compact 160 mm body combines magnetic propulsion, a digital control display and an external charging connection.",
+        "specs": [
+          [
+            "Working time at optimal speed (45 m/min)*",
+            ">350 min"
+          ],
+          [
+            "Working time at maximum speed (gear 9)*",
+            ">95 min"
+          ],
+          [
+            "Range*",
+            ">15.7 km"
+          ],
+          [
+            "Maximum static thrust",
+            ">340 N"
+          ],
+          [
+            "Maximum speed*",
+            ">1.6 m/s"
+          ],
+          [
+            "Li-ion battery capacity",
+            "1000 Wh"
+          ],
+          [
+            "Nominal battery voltage",
+            "32.4 V"
+          ],
+          [
+            "Maximum battery voltage (after charging)",
+            "37.8 V"
+          ],
+          [
+            "Minimum battery voltage (after discharging)",
+            "26 V"
+          ],
+          [
+            "Charger operating voltage / power",
+            "230 V, 50 Hz, 240 or 400 W**"
+          ],
+          [
+            "Average charging time (90%)",
+            "5 or 3 h"
+          ],
+          [
+            "Average charging time (100%)",
+            "6 or 4 h"
+          ],
+          [
+            "Dimensions",
+            "845 × 360 × 410 mm"
+          ],
+          [
+            "Housing diameter",
+            "160 mm"
+          ],
+          [
+            "Weight without battery and ballast",
+            "10 kg"
+          ],
+          [
+            "Weight with battery and fresh-water ballast",
+            "15.75 kg"
+          ],
+          [
+            "Maximum depth (catalogue rating)",
+            "150 m"
+          ],
+          [
+            "Correct displacement (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Level / trim (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Operating temperature",
+            "−5 to +45 °C"
+          ],
+          [
+            "Storage temperature",
+            "−25 to +50 °C"
+          ],
+          [
+            "Temperature while charging",
+            "+10 to +40 °C"
+          ]
+        ],
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 31. Catalogue figures marked * were tested with a diver wearing a 2 × 12 twinset and dry suit, in fresh water; range tested at optimal speed. At battery temperatures below 0 °C, capacity and performance may be significantly reduced; the catalogue notes that nominal capacity returns when the battery warms above 0 °C. Dated brochure figures, not current availability or a performance guarantee. ** Charger configuration and charging duration depend on the order. The 15.75 kg figure is the dated catalogue value.",
+        "features": [
+          "Magnetic propulsion drive",
+          "External sealed charging port",
+          "Digital battery and running-time information"
+        ],
+        "source": "https://seacraft.eu/products/scooters/future/"
+      },
+      {
+        "id": "air-travel-600",
+        "category": "Scooters",
+        "name": "Air-Travel 600",
+        "type": "Diver propulsion vehicle",
+        "image": "seacraft-future.png",
+        "summary": "Air-Travel 600 is listed in the Future scooter family in the Seacraft 2023 catalogue (printed pages 30–31). Shared Future-family image; individual model photography and current availability are not confirmed.",
+        "specs": [
+          [
+            "Working time at optimal speed (45 m/min)*",
+            ">200 min"
+          ],
+          [
+            "Working time at maximum speed (gear 9)*",
+            ">60 min"
+          ],
+          [
+            "Range*",
+            ">9 km"
+          ],
+          [
+            "Maximum static thrust",
+            ">330 N"
+          ],
+          [
+            "Maximum speed*",
+            ">1.5 m/s"
+          ],
+          [
+            "Li-ion battery capacity",
+            "582 Wh"
+          ],
+          [
+            "Nominal battery voltage",
+            "32.4 V"
+          ],
+          [
+            "Maximum battery voltage (after charging)",
+            "37.8 V"
+          ],
+          [
+            "Minimum battery voltage (after discharging)",
+            "26 V"
+          ],
+          [
+            "Charger operating voltage / power",
+            "230 V, 50 Hz, 240 W"
+          ],
+          [
+            "Average charging time (90%)",
+            "3 h"
+          ],
+          [
+            "Average charging time (100%)",
+            "4 h"
+          ],
+          [
+            "Dimensions",
+            "845 × 360 × 410 mm"
+          ],
+          [
+            "Housing diameter",
+            "160 mm"
+          ],
+          [
+            "Weight without battery and ballast",
+            "10 kg"
+          ],
+          [
+            "Weight with battery and fresh-water ballast",
+            "14.58 kg"
+          ],
+          [
+            "Maximum depth (catalogue rating)",
+            "150 m"
+          ],
+          [
+            "Correct displacement (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Level / trim (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Operating temperature",
+            "−5 to +45 °C"
+          ],
+          [
+            "Storage temperature",
+            "−25 to +50 °C"
+          ],
+          [
+            "Temperature while charging",
+            "+10 to +40 °C"
+          ]
+        ],
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 31. Catalogue figures marked * were tested with a diver wearing a 2 × 12 twinset and dry suit, in fresh water; range tested at optimal speed. At battery temperatures below 0 °C, capacity and performance may be significantly reduced; the catalogue notes that nominal capacity returns when the battery warms above 0 °C. Dated brochure figures, not current availability or a performance guarantee. Model designation is not the literal battery capacity.",
+        "features": [
+          "Future-family scooter variant listed in the 2023 catalogue"
+        ],
+        "source": "https://seacraft.eu/products/scooters/future/"
+      },
+      {
+        "id": "air-travel-800",
+        "category": "Scooters",
+        "name": "Air-Travel 800",
+        "type": "Diver propulsion vehicle",
+        "image": "seacraft-future.png",
+        "summary": "Air-Travel 800 is listed in the Future scooter family in the Seacraft 2023 catalogue (printed pages 30–31). Shared Future-family image; individual model photography and current availability are not confirmed.",
+        "specs": [
+          [
+            "Working time at optimal speed (45 m/min)*",
+            ">270 min"
+          ],
+          [
+            "Working time at maximum speed (gear 9)*",
+            ">80 min"
+          ],
+          [
+            "Range*",
+            ">12.1 km"
+          ],
+          [
+            "Maximum static thrust",
+            ">340 N"
+          ],
+          [
+            "Maximum speed*",
+            ">1.6 m/s"
+          ],
+          [
+            "Li-ion battery capacity",
+            "780 Wh"
+          ],
+          [
+            "Nominal battery voltage",
+            "32.4 V"
+          ],
+          [
+            "Maximum battery voltage (after charging)",
+            "37.8 V"
+          ],
+          [
+            "Minimum battery voltage (after discharging)",
+            "26 V"
+          ],
+          [
+            "Charger operating voltage / power",
+            "230 V, 50 Hz, 240 W"
+          ],
+          [
+            "Average charging time (90%)",
+            "3 h"
+          ],
+          [
+            "Average charging time (100%)",
+            "4 h"
+          ],
+          [
+            "Dimensions",
+            "845 × 360 × 410 mm"
+          ],
+          [
+            "Housing diameter",
+            "160 mm"
+          ],
+          [
+            "Weight without battery and ballast",
+            "10 kg"
+          ],
+          [
+            "Weight with battery and fresh-water ballast",
+            "15.66 kg"
+          ],
+          [
+            "Maximum depth (catalogue rating)",
+            "150 m"
+          ],
+          [
+            "Correct displacement (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Level / trim (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Operating temperature",
+            "−5 to +45 °C"
+          ],
+          [
+            "Storage temperature",
+            "−25 to +50 °C"
+          ],
+          [
+            "Temperature while charging",
+            "+10 to +40 °C"
+          ]
+        ],
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 31. Catalogue figures marked * were tested with a diver wearing a 2 × 12 twinset and dry suit, in fresh water; range tested at optimal speed. At battery temperatures below 0 °C, capacity and performance may be significantly reduced; the catalogue notes that nominal capacity returns when the battery warms above 0 °C. Dated brochure figures, not current availability or a performance guarantee. Model designation is not the literal battery capacity.",
+        "features": [
+          "Future-family scooter variant listed in the 2023 catalogue"
+        ],
+        "source": "https://seacraft.eu/products/scooters/future/"
+      },
+      {
+        "id": "ghost-bx1500",
+        "category": "Scooters",
+        "name": "Ghost BX1500",
+        "type": "Catalogue-listed scooter variant",
+        "image": "seacraft-ghost.png",
+        "summary": "Ghost BX1500 is listed in the Seacraft 2023 catalogue (printed page 35). This is a dated catalogue entry alongside the existing Ghost BX2000 card; the image is a shared Ghost-family illustration.",
+        "specs": [
+          [
+            "Working time at optimal speed (45 m/min)*",
+            ">525 min"
+          ],
+          [
+            "Working time at maximum speed (gear 9)*",
+            ">140 min"
+          ],
+          [
+            "Range*",
+            ">23.6 km"
+          ],
+          [
+            "Maximum static thrust",
+            ">340 N"
+          ],
+          [
+            "Maximum speed*",
+            ">1.6 m/s"
+          ],
+          [
+            "Li-ion battery capacity",
+            "1500 Wh"
+          ],
+          [
+            "Nominal battery voltage",
+            "32.4 V"
+          ],
+          [
+            "Maximum battery voltage (after charging)",
+            "37.8 V"
+          ],
+          [
+            "Minimum battery voltage (after discharging)",
+            "26 V"
+          ],
+          [
+            "Charger operating voltage / power",
+            "230 V, 50 Hz, 400 W"
+          ],
+          [
+            "Average charging time (90%)",
+            "4 h"
+          ],
+          [
+            "Average charging time (100%)",
+            "5 h"
+          ],
+          [
+            "Dimensions",
+            "800 × 360 × 410 mm"
+          ],
+          [
+            "Housing diameter",
+            "208 mm"
+          ],
+          [
+            "Weight without battery and ballast",
+            "12 kg"
+          ],
+          [
+            "Weight with battery and fresh-water ballast",
+            "22.9 kg"
+          ],
+          [
+            "Maximum depth (catalogue rating)",
+            "220 m"
+          ],
+          [
+            "Correct displacement (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Level / trim (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Operating temperature",
+            "−5 to +45 °C"
+          ],
+          [
+            "Storage temperature",
+            "−25 to +50 °C"
+          ],
+          [
+            "Temperature while charging",
+            "+10 to +40 °C"
+          ]
+        ],
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 35. Catalogue figures marked * were tested with a diver wearing a 2 × 12 twinset and dry suit, in fresh water; range tested at optimal speed. At battery temperatures below 0 °C, capacity and performance may be significantly reduced; the catalogue notes that nominal capacity returns when the battery warms above 0 °C. Dated brochure figures, not current availability or a performance guarantee.",
+        "features": [
+          "Ghost-family model designation listed in the 2023 catalogue"
+        ],
+        "source": "https://seacraft.eu/products/scooters/ghost/"
+      },
+      {
+        "id": "ghost-2000",
+        "category": "Scooters",
+        "name": "Ghost BX2000",
+        "type": "Diver propulsion vehicle",
+        "image": "seacraft-ghost.png",
+        "summary": "A high-capacity DPV with a 2000 Wh battery and a 208 mm body. GHOST is intended for longer exploration tasks and can be equipped with Seacraft navigation equipment.",
+        "specs": [
+          [
+            "Working time at optimal speed (45 m/min)*",
+            ">700 min"
+          ],
+          [
+            "Working time at maximum speed (gear 9)*",
+            ">220 min"
+          ],
+          [
+            "Range*",
+            ">31.5 km"
+          ],
+          [
+            "Maximum static thrust",
+            ">340 N"
+          ],
+          [
+            "Maximum speed*",
+            ">1.6 m/s"
+          ],
+          [
+            "Li-ion battery capacity",
+            "2000 Wh"
+          ],
+          [
+            "Nominal battery voltage",
+            "32.4 V"
+          ],
+          [
+            "Maximum battery voltage (after charging)",
+            "37.8 V"
+          ],
+          [
+            "Minimum battery voltage (after discharging)",
+            "26 V"
+          ],
+          [
+            "Charger operating voltage / power",
+            "230 V, 50 Hz, 400 or 900 W**"
+          ],
+          [
+            "Average charging time (90%)",
+            "6 or 3 h"
+          ],
+          [
+            "Average charging time (100%)",
+            "7 or 3.5 h"
+          ],
+          [
+            "Dimensions",
+            "800 × 360 × 410 mm"
+          ],
+          [
+            "Housing diameter",
+            "208 mm"
+          ],
+          [
+            "Weight without battery and ballast",
+            "12 kg"
+          ],
+          [
+            "Weight with battery and fresh-water ballast",
+            "22.9 kg"
+          ],
+          [
+            "Maximum depth (catalogue rating)",
+            "220 m"
+          ],
+          [
+            "Correct displacement (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Level / trim (with adjusted ballast)",
+            "Neutral"
+          ],
+          [
+            "Operating temperature",
+            "−5 to +45 °C"
+          ],
+          [
+            "Storage temperature",
+            "−25 to +50 °C"
+          ],
+          [
+            "Temperature while charging",
+            "+10 to +40 °C"
+          ]
+        ],
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 35. Catalogue figures marked * were tested with a diver wearing a 2 × 12 twinset and dry suit, in fresh water; range tested at optimal speed. At battery temperatures below 0 °C, capacity and performance may be significantly reduced; the catalogue notes that nominal capacity returns when the battery warms above 0 °C. Dated brochure figures, not current availability or a performance guarantee. ** Charger configuration and charging duration depend on the order.",
+        "features": [
+          "Large rechargeable battery package",
+          "External charging connection",
+          "Compatible navigation-console mounting options"
+        ],
+        "source": "https://seacraft.eu/products/scooters/ghost/"
+      },
+      {
+        "id": "enc3",
+        "category": "Navigation",
+        "name": "ENC3 – Electronic Navigation Console",
+        "type": "Electronic navigation console",
+        "image": "seacraft-enc3.png",
+        "photo": true,
+        "summary": "An underwater navigation console for route planning, dead-reckoning and return-to-entry navigation. It displays distance, heading, speed, depth and time data in the diver's field of view.",
+        "specs": [
+          [
+            "Navigation",
+            "Destination and return to entry point"
+          ],
+          [
+            "Display",
+            "Direction, compass course, depth and speed"
+          ],
+          [
+            "Trip data",
+            "Distance to target, estimated arrival and dive time"
+          ],
+          [
+            "Recording",
+            "Track and marked route points"
+          ],
+          [
+            "Mounting",
+            "With or without a scooter, including other brands"
+          ],
+          [
+            "Survey accessory",
+            "The Surveyor"
+          ]
+        ],
+        "features": [
+          "View navigation data in the diver’s field of vision",
+          "Log the route while navigating"
+        ],
+        "source": "https://seacraft.eu/products/navigation-console/electronic-navigation-console-enc3/",
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 41."
       },
       {
         "id": "enc3-pro",
@@ -746,71 +1255,36 @@
         "summary": "An underwater navigation console that combines route planning and dead-reckoning with position correction from an external surface GPS receiver. It can be used on a scooter or as part of a handheld survey arrangement.",
         "specs": [
           [
-            "Waypoints",
-            "29 per route"
+            "Route points",
+            "Up to 29 via PC software"
           ],
           [
-            "Route memory",
-            "50 routes"
+            "Point entry",
+            "Map, GPS coordinates or azimuth and distance"
           ],
           [
-            "Data connection",
-            "Bluetooth 4.2 / USB"
+            "Memory",
+            "GPS positions and underwater tracks"
           ],
           [
-            "Console weight",
-            "290 g"
+            "GPS receiver",
+            "Modular Type B"
+          ],
+          [
+            "Direct connection",
+            "0.1 m cable"
+          ],
+          [
+            "Extended connection",
+            "3 m or 10 m cable with buoyancy floats"
           ]
         ],
         "features": [
-          "External GPS receiver and buoy options",
-          "Dive-track recording and export",
-          "Mounting kits for different DPV models"
+          "Select any preset target during a dive",
+          "Change cables without tools and stow them on scooter holders"
         ],
-        "source": "https://seacraft.eu/products/accessories-and-spares/enc3-pro/"
-      },
-      {
-        "id": "enc3",
-        "category": "Navigation",
-        "name": "ENC3",
-        "type": "Electronic navigation console",
-        "image": "seacraft-enc3.png",
-        "photo": true,
-        "summary": "An underwater navigation console for route planning, dead-reckoning and return-to-entry navigation. It displays distance, heading, speed, depth and time data in the diver's field of view.",
-        "specs": [
-          [
-            "Maximum depth",
-            "300 m"
-          ],
-          [
-            "Tested depth",
-            "350 m"
-          ],
-          [
-            "Working time",
-            "20–35 h"
-          ],
-          [
-            "Size",
-            "95 × 71 × 31 mm"
-          ],
-          [
-            "Weight",
-            "290 g"
-          ],
-          [
-            "Charging time",
-            "< 2 h"
-          ]
-        ],
-        "features": [
-          "Route planning and underwater waypoint navigation",
-          "Live distance, heading, speed and depth data",
-          "Records route, depth profile and points of interest",
-          "Can be used with or without a DPV",
-          "USB data connection"
-        ],
-        "source": "https://seacraft.eu/products/navigation-console/electronic-navigation-console-enc3/"
+        "source": "https://seacraft.eu/products/accessories-and-spares/enc3-pro/",
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 43."
       },
       {
         "id": "surveyor",
@@ -823,28 +1297,26 @@
         "specs": [
           [
             "Compatibility",
-            "Seacraft ENC navigation consoles"
+            "ENC3 navigation console"
           ],
           [
-            "Function",
-            "Tensioned-line measurement"
+            "Measurement",
+            "Tensioned reference lines"
           ],
           [
             "Applications",
-            "Cave and archaeological survey"
+            "Cave and archaeological surveys"
           ],
           [
-            "Mounting",
-            "ENC console accessory"
+            "Reference method",
+            "Permanent measurement grid"
           ]
         ],
         "features": [
-          "Measures tensioned reference lines",
-          "Supports cave and archaeological survey",
-          "Useful in restricted passages and variable current",
-          "Integrates with Seacraft ENC consoles"
+          "Use a fixed reference in tight passages or variable currents"
         ],
-        "source": "https://seacraft.eu/products/navigation-console/surveyor/"
+        "source": "https://seacraft.eu/products/navigation-console/surveyor/",
+        "spec_note": "Source: Seacraft 2023 catalogue, printed p. 45."
       }
     ],
     "seacraft-military": [
@@ -1541,97 +2013,6 @@
           "Replay project data and produce reports"
         ],
         "source": "https://www.sharkmarine.com/divelog"
-      },
-      {
-        "id": "mako-dds",
-        "category": "Diver delivery",
-        "name": "MAKO DDS",
-        "type": "Diver delivery system",
-        "image": "shark-marine-mako-dds.png",
-        "summary": "A five-axis diver delivery system that can carry one or two divers onboard and tow up to four more. MAKO combines manual, semi-autonomous and fully autonomous operation with integrated Shark Marine navigation and sonar.",
-        "specs": [
-          [
-            "Divers",
-            "1–2 onboard; up to 4 towed"
-          ],
-          [
-            "Axes of movement",
-            "5"
-          ],
-          [
-            "Depth rating",
-            "50 m / 164 ft"
-          ],
-          [
-            "Operating modes",
-            "Manual, semi-autonomous and autonomous"
-          ],
-          [
-            "Dry weight",
-            "87 kg / 192 lb"
-          ],
-          [
-            "Dimensions",
-            "1.86 × 1.25 × 0.72 m"
-          ],
-          [
-            "Maximum speed",
-            "2 kt"
-          ],
-          [
-            "Range at full power",
-            "14 km"
-          ]
-        ],
-        "spec_note": "Dry weight excludes batteries and the Navigator. Battery endurance is up to 70 minutes at 2 kt.",
-        "features": [
-          "Integrated Shark Marine Navigator navigation and sonar",
-          "Vertical thrusters support pitch, roll and station keeping",
-          "Automated flight paths and survey routes",
-          "Folding GPS mast and LED lighting",
-          "Hot-swappable 48 VDC NiMH battery pods",
-          "Shipping-container options"
-        ],
-        "source": "https://www.sharkmarine.com/diverdelivery"
-      },
-      {
-        "id": "hammerhead",
-        "category": "Diver delivery",
-        "name": "Hammerhead",
-        "type": "Modular subsurface multi-mission vehicle",
-        "image": "shark-marine-hammerhead.jpg",
-        "photo": true,
-        "summary": "A modular diver delivery system that can operate autonomously or under manual control. Its navigation can be provided by Shark Marine's Navigator Delta 2, Dive Tablet II or E-TAC, and mission modules can be added for equipment, air or battery capacity.",
-        "specs": [
-          [
-            "Vehicle",
-            "Patriot3 Hammerhead SMV"
-          ],
-          [
-            "Control",
-            "Autonomous or manual"
-          ],
-          [
-            "Navigation",
-            "Navigator Delta 2, Dive Tablet II or E-TAC"
-          ],
-          [
-            "Modules",
-            "Storage, air, battery and speciality"
-          ],
-          [
-            "Role",
-            "Manned and unmanned missions"
-          ]
-        ],
-        "features": [
-          "Fully autonomous or manual control",
-          "Modular mission payload and battery modules",
-          "Detachable Shark Marine navigation system",
-          "Supports manned and unmanned mission profiles",
-          "Designed for harsh maritime environments"
-        ],
-        "source": "https://www.sharkmarine.com/hammerhead"
       }
     ],
     "fxc": [
@@ -1704,7 +2085,7 @@
       {
         "id": "model-12000",
         "category": "Automatic activation devices",
-        "name": "Model 12000",
+        "name": "12000-25",
         "type": "Automatic parachute ripcord release",
         "image": "fxc-model-12000.jpg",
         "summary": "A mechanical automatic activation device for personnel parachute applications. The Model 12000-25 uses barometric-pressure and descent-rate sensing without batteries or pyrotechnic components.",
@@ -1732,70 +2113,6 @@
           "Configurations for tandem and chest-mounted systems"
         ],
         "source": "https://www.fxcguardian.com/product/model-12000/"
-      },
-      {
-        "id": "model-2101",
-        "category": "Automatic activation devices",
-        "name": "Model 2101",
-        "type": "Automatic parachute ripcord release",
-        "image": "fxc-model-2101.jpg",
-        "summary": "A mechanical ripcord-release unit designed for escape systems and planned parachute jumps. It combines barometric control and a timing function, with cable-assembly options for different system requirements.",
-        "specs": [
-          [
-            "Mechanism",
-            "Mechanical release"
-          ],
-          [
-            "Control",
-            "Barometric pressure"
-          ],
-          [
-            "Listed weight",
-            "2.3125 lb"
-          ],
-          [
-            "Part number",
-            "811-00156"
-          ]
-        ],
-        "features": [
-          "Mechanical timing functionality",
-          "Different arming and power cable assemblies",
-          "Applications include escape and personnel systems"
-        ],
-        "source": "https://www.fxcguardian.com/product/model-2101/"
-      },
-      {
-        "id": "aces-ii-environmental-sensor",
-        "category": "ACES II",
-        "name": "ACES II Environmental Sensor",
-        "type": "Ejection-seat environmental sensor",
-        "image": "fxc-aces-ii-sensor.jpg",
-        "summary": "An environmental sensor for ACES II ejection-seat applications. Pitot and static pressure inputs act on speed and altitude transducers during seat operation.",
-        "specs": [
-          [
-            "Sensing",
-            "Pitot and static pressure"
-          ],
-          [
-            "Function",
-            "Speed and altitude transducers"
-          ],
-          [
-            "Application",
-            "Ejection-seat environmental sensing"
-          ],
-          [
-            "NSN",
-            "1680-01-100-6631; 1680-01-224-5696"
-          ]
-        ],
-        "features": [
-          "Uses pitot and static pressure inputs during ejection-seat operation",
-          "Inputs act on speed and altitude transducers",
-          "Listed under two NSNs for ACES II applications"
-        ],
-        "source": "https://www.fxcguardian.com/product/aces-ii-environmental-sensor/"
       },
       {
         "id": "cargo-release-2-5k",
@@ -1913,7 +2230,7 @@
       {
         "id": "extraction-parachute-jettison-system",
         "category": "Cargo release and payload/UAV",
-        "name": "Extraction Parachute Jettison System",
+        "name": "Extraction Parachute Jettison System (EPJS)",
         "type": "Remote extraction parachute jettison system",
         "image": "fxc-extraction-jettison.jpg",
         "photo": true,
@@ -1922,6 +2239,10 @@
           [
             "System",
             "Extraction Parachute Jettison System (EPJS), Generation III"
+          ],
+          [
+            "Platform",
+            "Type V"
           ],
           [
             "Control box part no.",
@@ -2002,52 +2323,13 @@
         "source": "https://www.fxcguardian.com/product/dm-500/"
       },
       {
-        "id": "model-2400",
-        "category": "Automatic activation devices",
-        "name": "Model 2400",
-        "type": "Automatic parachute ripcord release",
-        "image": "fxc-model-2400.jpg",
-        "photo": true,
-        "summary": "A mechanical automatic ripcord release for emergency egress and premeditated parachute jumps. It activates after a two-second delay when the jumper is at or below the factory-set 14,000-foot altitude.",
-        "specs": [
-          [
-            "Activation altitude",
-            "14,000 ft above sea level"
-          ],
-          [
-            "Delay",
-            "2 seconds"
-          ],
-          [
-            "Operation",
-            "Fully mechanical"
-          ],
-          [
-            "Power",
-            "No batteries or pyrotechnics"
-          ],
-          [
-            "Indicators",
-            "Arm and leak windows"
-          ]
-        ],
-        "features": [
-          "Automatic ripcord pin withdrawal",
-          "Factory-set altitude threshold",
-          "Two-second time delay",
-          "No batteries, squibs or pyrotechnic devices",
-          "Arm and leak indicator windows"
-        ],
-        "source": "https://www.fxcguardian.com/product/model-2400/"
-      },
-      {
         "id": "mach-iii",
         "category": "Parachute systems",
         "name": "MACH III",
         "type": "Tandem military ram-air parachute system",
         "image": "fxc-mach-iii.jpg",
         "photo": false,
-        "summary": "A seven-cell tandem ram-air parachute system for military freefall. The MACH III pairs a 280 sq ft canopy with a 7-point adjustable harness and a pack that accepts the Model 12000 or Model 2100 automatic activation device.",
+        "summary": "A seven-cell tandem ram-air parachute system for military freefall. The MACH III pairs a 280 sq ft canopy with a 7-point adjustable harness and a pack that accepts the 12000-25 or Model 2100 automatic activation device.",
         "specs": [
           [
             "Assembly part no.",
@@ -2341,16 +2623,14 @@
           "Supported by FXC product information and service"
         ],
         "source": "https://www.fxcguardian.com/product/ba-22-parachute-assembly/"
-      }
-    ],
-    "ballenger-international": [
+      },
       {
         "id": "tandem",
         "name": "Tandem Parachute System",
         "type": "Sport tandem parachute system",
         "image": "ballenger-tandem.jpg",
         "photo": true,
-        "summary": "A sport tandem parachute package built around integrated main and reserve canopies and a harness/container system. Ballenger supplies the system through its partnership with Parachute Laboratories.",
+        "summary": "A sport tandem parachute package built around integrated main and reserve canopies and a harness/container system.",
         "specs": [
           [
             "System",
@@ -2372,9 +2652,10 @@
         "features": [
           "Integrated main, reserve and harness/container design",
           "Components selected for compatibility",
-          "Supported by Ballenger's Parachute Labs partnership"
+          "Includes Parachute Labs equipment"
         ],
-        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+        "source": "https://www.fxcguardian.com/",
+        "category": "Sport parachute systems"
       },
       {
         "id": "student",
@@ -2404,9 +2685,10 @@
         "features": [
           "Main and reserve canopies supplied as a compatible system",
           "Harness/container arrangement for student use",
-          "Supported by Ballenger's Parachute Labs partnership"
+          "Includes Parachute Labs equipment"
         ],
-        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+        "source": "https://www.fxcguardian.com/",
+        "category": "Sport parachute systems"
       },
       {
         "id": "accuracy",
@@ -2436,9 +2718,10 @@
         "features": [
           "Canopy and harness components selected as a system",
           "Configured for accuracy landing disciplines",
-          "Supported by Ballenger's Parachute Labs partnership"
+          "Includes Parachute Labs equipment"
         ],
-        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+        "source": "https://www.fxcguardian.com/",
+        "category": "Sport parachute systems"
       },
       {
         "id": "rw",
@@ -2468,9 +2751,10 @@
         "features": [
           "System components selected for formation skydiving",
           "Integrated main and reserve canopy package",
-          "Supported by Ballenger's Parachute Labs partnership"
+          "Includes Parachute Labs equipment"
         ],
-        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+        "source": "https://www.fxcguardian.com/",
+        "category": "Sport parachute systems"
       },
       {
         "id": "cfs",
@@ -2500,9 +2784,10 @@
         "features": [
           "Matched canopy and harness/container components",
           "Configured for canopy formation skydiving",
-          "Supported by Ballenger's Parachute Labs partnership"
+          "Includes Parachute Labs equipment"
         ],
-        "source": "https://web.archive.org/web/20240425071302/http://www.ballenger-intl.com/sport-parachute-systems.html"
+        "source": "https://www.fxcguardian.com/",
+        "category": "Sport parachute systems"
       }
     ],
     "zodiac-nautic": [
@@ -3506,7 +3791,7 @@
         "id": "rescuerunner",
         "category": "RescueRunner",
         "name": "RescueRunner",
-        "type": "Professional search-and-rescue craft",
+        "type": "Professional search-and-rescue (SAR) craft",
         "image": "safe-at-sea-rescuerunner.png",
         "summary": "A compact rescue craft designed for professional operations in shallow, rocky and confined waters. Its protective hull and integrated rear platform support recovery, transfer and equipment transport.",
         "specs": [
@@ -3540,7 +3825,7 @@
         "name": "GuardRunner",
         "type": "Patrol and professional rescue craft",
         "image": "safe-at-sea-guardrunner.png",
-        "summary": "A RescueRunner-based platform configured for professional law-enforcement, surveillance and combat search-and-rescue requirements. Navigation, lighting and equipment-carrying options can be selected around the task.",
+        "summary": "A RescueRunner-based platform configured for professional law-enforcement, surveillance and combat search-and-rescue (SAR) requirements. Navigation, lighting and equipment-carrying options can be selected around the task.",
         "specs": [
           [
             "Length",
@@ -3602,7 +3887,7 @@
         "id": "elecorunner",
         "category": "ElEcoRunner",
         "name": "ElEcoRunner",
-        "type": "Electric search-and-rescue craft",
+        "type": "Electric search-and-rescue (SAR) craft",
         "image": "safe-at-sea-elecorunner.jpeg",
         "photo": true,
         "summary": "A fully electric rescue craft based on the RescueRunner concept. Its quiet, exhaust-free powertrain offers an option for professional rescue, surveillance and transport on coastal and inland waters.",
@@ -3635,7 +3920,7 @@
         "id": "grx",
         "category": "GuardRunnerX",
         "name": "GuardRunnerX",
-        "type": "High-performance search-and-rescue craft",
+        "type": "High-performance search-and-rescue (SAR) craft",
         "image": "safe-at-sea-grx-v2.png",
         "summary": "A fast, stable rescue craft designed for brown-water, coastal and helicopter-supported operations. The Polyurea-protected hull and sponson arrangement provide high stability and reserve buoyancy.",
         "specs": [
@@ -3688,10 +3973,10 @@
         "id": "searanger",
         "category": "SeaRanger",
         "name": "SeaRanger",
-        "type": "Shallow-water search-and-rescue boat",
+        "type": "Shallow-water search-and-rescue (SAR) boat",
         "image": "safe-at-sea-searanger.jpg",
         "photo": true,
-        "summary": "A search-and-rescue boat developed with South Africa's National Sea Rescue Institute for extreme operations in shallow and rough water. The large sponson and low aft platform support recovery work with one to 3 crew and up to four rescued persons.",
+        "summary": "A search-and-rescue (SAR) boat developed with South Africa's National Sea Rescue Institute for extreme operations in shallow and rough water. The large sponson and low aft platform support recovery work with one to 3 crew and up to four rescued persons.",
         "specs": [
           [
             "Crew",
@@ -4068,7 +4353,7 @@
           ],
           [
             "Application",
-            "Remote search-and-rescue operations"
+            "Remote search-and-rescue (SAR) operations"
           ]
         ],
         "features": [
@@ -4093,45 +4378,47 @@
         "seacraft-military",
         "seacraft"
       ],
-      "summary": "Explore military and recreational diving systems from JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational).",
+      "summary": "Explore rebreathers, external breathing systems and transport chambers from JFD (Military), underwater navigation, sonar (including the Navigator system) and diver communications from Shark Marine (Military), military DPVs, dual-scooter platforms, DPC, navigation and DPV lighting from Seacraft (Military), and recreational and technical scooters and navigation from Seacraft (Recreational).",
       "image": "seacraft-future.png",
       "tags": [
         "Rebreathers",
+        "Transport chambers",
         "DPVs",
         "Navigation"
       ],
-      "product_count": 37
+      "product_count": 38
     },
     {
       "id": "parachute",
       "name": "Aerial Delivery Systems",
       "url": "parachute-systems.html",
       "companies": [
-        "fxc",
-        "ballenger-international"
+        "fxc"
       ],
-      "summary": "Explore military aerial delivery systems from FXC (Military) and sport parachute systems from Ballenger International (Sports).",
+      "summary": "Explore military personnel and cargo parachutes, cargo releases and jettison systems, automatic activation devices, plus tandem, student, accuracy, relative work and canopy formation sport parachute systems from FXC (Military & Sports).",
       "image": "fxc-mc4.jpg",
       "tags": [
         "Personnel parachutes",
         "Cargo airdrop",
+        "Activation devices",
         "Sport systems"
       ],
-      "product_count": 22
+      "product_count": 19
     },
     {
       "id": "boats",
-      "name": "Inflatable Systems",
+      "name": "Marine Craft Systems",
       "url": "inflatable-boats.html",
       "companies": [
         "zodiac-nautic",
         "safe-at-sea"
       ],
-      "summary": "Inflatable Boats (IB) use air-filled tubes for buoyancy, making them lightweight, compact and easy to transport. Rigid Hull Inflatable Boats (RHIB) add a rigid GRP or aluminium hull beneath the inflatable collar for higher speed, payload and rough-water capability. Zodiac Nautic supplies both types, while Safe at Sea provides Tactical Insertion Craft (TIC) for fast, shallow-draft insertion and extraction near shorelines or vessels, Tactical Water Craft (TWC) for rapid response, patrol, personnel transfer and rescue, and Quick Reaction Watercraft (QRW) for fast multi-operator insertion, interception and rescue.",
+      "summary": "Explore Inflatable Boats (IB), Rigid Hull Inflatable Boats (RHIB) and tenders from Zodiac Nautic (IB & RHIB) across the XCC, MEDLINE, OPEN, PRO, YACHTLINE, CADET and NOMAD ranges. Safe at Sea (TIC & TWC) supplies RescueRunner, GuardRunner and SeaRanger search-and-rescue (SAR) and patrol craft, Quick Reaction Watercraft (QRW), the SeaRanger X multi-role tactical watercraft and launch-and-recovery cradles and trailers.",
       "image": "zodiac-open55.webp",
       "tags": [
         "Inflatable boats",
         "RIBs",
+        "Tenders",
         "Rescue craft"
       ],
       "product_count": 37
@@ -4142,21 +4429,18 @@
       "name": "JFD (Military)",
       "url": "jfd.html",
       "logo": "jfd-logo.jpg",
-      "summary": "Diving rebreathers and underwater life-support systems.",
+      "summary": "Diving rebreathers including Enforcer, Shadow and Stealth, external breathing systems (XBS), and JFD Cowan TC-series transport chambers.",
       "category": "diving",
       "product_categories": [
         "Rebreather",
-        "Cowan",
-        "Submarine Rescue Vehicle (SRV)",
-        "Tactical Delivery",
-        "Communications"
+        "Cowan"
       ]
     },
     "seacraft": {
       "name": "Seacraft (Recreational)",
       "url": "seacraft.html",
       "logo": "seacraft-logo.png",
-      "summary": "Recreational and technical diver propulsion vehicles and underwater navigation.",
+      "summary": "Recreational and technical scooters across the GO!, Future, Air-Travel and Ghost ranges, plus ENC3 and ENC3-PRO navigation consoles and survey accessories.",
       "category": "diving",
       "product_categories": [
         "Scooters",
@@ -4167,7 +4451,7 @@
       "name": "Seacraft (Military)",
       "url": "seacraft-military.html",
       "logo": "seacraft-military-logo.png",
-      "summary": "Military diver propulsion vehicles, dual-scooter platforms, diver craft, navigation and DPV lighting.",
+      "summary": "Military TAC1000 and TAC2000 DPVs, dual-scooter platforms, DPCs, ENC3-MIL navigation and SLS2 lighting with power converters.",
       "category": "diving",
       "product_categories": [
         "Scooters",
@@ -4181,38 +4465,30 @@
       "name": "Shark Marine (Military)",
       "url": "shark-marine.html",
       "logo": "shark-marine-logo.png",
-      "summary": "Underwater navigation systems, sonar imaging and diver communications.",
+      "summary": "Underwater navigation and sonar systems including E-TAC and Navigator, diver communications, navigation accessories and DiveLog mission software.",
       "category": "diving",
       "product_categories": [
-        "Handheld",
-        "Diver delivery"
+        "Handheld"
       ]
     },
     "fxc": {
-      "name": "FXC (Military)",
+      "name": "FXC (Military & Sports)",
       "url": "fxc.html",
       "logo": "fxc-logo.jpg",
-      "summary": "Personnel parachutes and automatic activation devices.",
+      "summary": "Military personnel and cargo parachutes, cargo releases and jettison systems, automatic activation devices, and tandem, student and competition sport parachute systems.",
       "category": "parachute",
       "product_categories": [
-        "ACES II",
         "Automatic activation devices",
         "Cargo release and payload/UAV",
-        "Parachute systems"
+        "Parachute systems",
+        "Sport parachute systems"
       ]
-    },
-    "ballenger-international": {
-      "name": "Ballenger International (Sports)",
-      "url": "ballenger-international.html",
-      "logo": "ballenger-international-logo-v2.png",
-      "summary": "Sport parachute systems and integrated personnel parachute equipment.",
-      "category": "parachute"
     },
     "zodiac-nautic": {
       "name": "Zodiac Nautic (IB & RHIB)",
       "url": "zodiac-nautic.html",
       "logo": "zodiac-logo.jpg",
-      "summary": "Inflatable Boats (IB) use air-filled tubes for lightweight, compact transport. Rigid Hull Inflatable Boats (RHIB) add a rigid GRP or aluminium hull for higher speed, payload and rough-water capability.",
+      "summary": "Inflatable and rigid-hull inflatable boats (RIBs) across the XCC, MEDLINE, OPEN and PRO ranges, plus YACHTLINE, CADET and NOMAD yacht tenders.",
       "category": "boats",
       "product_categories": [
         "XCC",
@@ -4227,7 +4503,7 @@
       "name": "Safe at Sea (TIC & TWC)",
       "url": "safe-at-sea.html",
       "logo": "safe-at-sea-logo.jpeg",
-      "summary": "Tactical Insertion Craft (TIC) for fast, shallow-draft insertion and extraction near shorelines or vessels. Tactical Water Craft (TWC) for rapid response, patrol, personnel transfer and rescue. The SeaRanger line covers shallow-water search-and-rescue and the 4.20 m multi-role SeaRanger X. Quick Reaction Watercraft (QRW) add fast, jet-driven two- and four-operator insertion, interception and rescue options.",
+      "summary": "RescueRunner, GuardRunner, SafeRunner and SeaRanger rescue and patrol craft, SeaRanger X and QRW watercraft, plus launch-and-recovery cradles and trailers.",
       "category": "boats",
       "product_categories": [
         "RescueRunner",

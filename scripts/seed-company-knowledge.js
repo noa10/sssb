@@ -15,8 +15,8 @@ const ENTRIES = [
       'Headquarters: Malaysia',
       'Countries served: Malaysia, Indonesia and Brunei',
       'Founded: 1983. SSSB has operated for more than four decades.',
-      'Business: A Malaysian supplier of military equipment serving Malaysia, Indonesia and Brunei, specialising in airborne, army, naval and special forces requirements. It also serves government agencies and specialist marine operators.',
-      'Product categories: Diving Systems (JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational)), Aerial Delivery Systems (FXC (Military) and Ballenger International (Sports)), and Inflatable Systems (Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC)).',
+      'Business: A Malaysian supplier of military equipment serving Malaysia, Indonesia and Brunei, specialising in airborne, army, naval, special forces and elite groups. It also serves government agencies and specialist marine operators.',
+      'Product categories: Diving Systems (JFD (Military), Shark Marine (Military), Seacraft (Military) and Seacraft (Recreational)), Aerial Delivery Systems (FXC (Military & Sports)), and Marine Craft Systems (Zodiac Nautic (IB & RHIB) and Safe at Sea (TIC & TWC)).',
       'Role: SSSB is the exclusive importer for Malaysia, Indonesia and Brunei and the company representative for the specific brands it promotes, operating under commercial agreements with original equipment manufacturers (OEMs). Agency-level government procurement is handled directly by SSSB as the supplier.',
       'Capabilities: OEM representation, sole-source supply and accredited government procurement, an integrated supply chain and global logistics, specialist advice and training, and after-sales support in the air, on land and at sea.',
       'History: Founded in 1983 as a Malaysian supply partner. Long-standing OEM relationships and an integrated supply chain extended its reach from a local trader to a global logistics partner.',
@@ -51,10 +51,11 @@ const ENTRIES = [
     content: [
       'Offices and contact: Semenanjung Selatan Sdn Bhd (SSSB) is located in Malaysia.',
       'Head office - SSSB Southern Zone (HQ): No 1 Jalan Lurah Utama, Kempas Baru, 81200 Johor Bahru, Johor, Malaysia. Office telephone: +60 7-235 2330.',
+      'Central Region - Shah Alam branch: No 52 Jalan Subang Permai U6/6, Desa Subang Permai 40150 Shah Alam, Selangor, Malaysia.',
       'Northern Zone - Manjung branch: No. 4, Jalan SM1A/15, Fasa 1C4, 32040 Seri Manjung, Perak, Malaysia.',
       'Email: info@semenanjungselatan.com',
       'Opening hours: Monday-Friday, 09:00-17:00. Saturday, Sunday and public holidays are closed.',
-      'Enquiries: Product enquiries, procurement requirements and after-sales support can be directed to the head office or the northern branch. To request a quotation, visitors can submit a request through the website chat or contact the SSSB team directly. The team confirms pricing, availability and delivery.',
+      'Enquiries: Product enquiries, procurement requirements and after-sales support can be directed to the head office, the central region branch or the northern branch. To request a quotation, visitors can submit a request through the website chat or contact the SSSB team directly. The team confirms pricing, availability and delivery.',
       'A useful first enquiry includes: the product category, company and model or the outcome required; where and how the equipment will be used; whether this is government procurement, direct purchase or a support request; and any delivery window, exercise date or operational deadline.',
       'Website: /contact.html'
     ].join('\n\n')
@@ -67,9 +68,7 @@ const ENTRIES = [
       'Advisors and specialists:',
       '- Kept. Hj Abd Malek B. Md Daud - Operation & Training Consultant (RMN, retired).',
       '- Hj Yusuf Bin Hj Ramli - Oil & Gas Advisor.',
-      '- John Limbach - Aerial Delivery & OEM Advisor.',
       '- DCP Datuk Azizan B. Abd Aziz - Homeland Security Advisor (Police, retired).',
-      '- Laksdya. Dato Abdul Ghani B. Othman - Maritime Operation Advisor (Navy, retired).',
       '- Mej. Jen. Datuk Zolkopli B. Hashim - Air & Land Operation Advisor (Army, retired).',
       'The team is supported by advisors with experience across naval, army, police, oil and gas, aerial delivery and OEM environments.',
       'Contact: Leadership and team enquiries can be directed to the head office using the general company contact details.',
