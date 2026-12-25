@@ -272,12 +272,12 @@ test('the public catalogue exposes only published products and strips rich-text 
   await updateProduct(pool, published.id, { descriptionHtml: '<p>Public <em>description</em>.</p><script>alert(1)</script>' });
   const catalogue = await publicCatalogue(pool);
   assert.equal(catalogue.totals.products, 1);
-  assert.equal(catalogue.totals.companies, 8);
+  assert.equal(catalogue.totals.companies, 7);
   assert.equal(catalogue.totals.categories, 3);
   const jfd = catalogue.companies.find((company) => company.key === 'jfd');
   assert.equal(jfd.logo, '/assets/img/companies/jfd-logo.jpg');
   assert.equal(jfd.productCount, 1);
-  assert.deepEqual(jfd.productCategories, ['Rebreather', 'Cowan', 'Submarine Rescue Vehicle (SRV)', 'Tactical Delivery', 'Communications']);
+  assert.deepEqual(jfd.productCategories, ['Rebreather', 'Cowan']);
   assert.equal(jfd.products[0].name, 'Published Product');
   assert.equal(jfd.products[0].category, 'Rebreather');
   assert.equal(jfd.products[0].imageUrl, '/assets/img/companies/jfd-logo.jpg');

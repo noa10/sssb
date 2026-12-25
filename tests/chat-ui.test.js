@@ -803,7 +803,7 @@ test('Shark Marine seed products match the page and published catalogue renderin
   }));
   dom.window.fetch = async () => response({
     companies: [{ key: 'shark-marine', name: 'Shark Marine (Military)', url: 'shark-marine.html', productCount: published.length, products: published }],
-    categories: [{ id: 'diving', companyCount: 4, productCount: 40 }], totals: { categories: 3, companies: 8, products: 99 }
+    categories: [{ id: 'diving', companyCount: 4, productCount: 38 }], totals: { categories: 3, companies: 7, products: 97 }
   });
   dom.window.eval(catalogueScript);
   await waitFor(() => document.querySelector('#floating-gps .product-detail-actions a').getAttribute('href').startsWith('/contact.html'));
@@ -857,7 +857,13 @@ test('company pages index categories when grouped and products when flat', async
 
     const nav = document.querySelector('.company-product-index');
     const links = [...nav.querySelectorAll('.company-product-index-track a')];
-    const grouped = categories.flatMap((name) => products.filter((product) => product.category === name));
+    const grouped = categories.flatMap((name) => {
+      const categoryProducts = products.filter((product) => product.category === name);
+      if (companyId !== 'seacraft' || name !== 'Scooters') return categoryProducts;
+      const seriesOf = (product) => /^ghost/i.test(product.name) ? 'Ghost'
+        : (/^future\b/i.test(product.name) || /^air-travel\b/i.test(product.name) ? 'Future' : 'GO');
+      return ['Ghost', 'Future', 'GO'].flatMap((series) => categoryProducts.filter((product) => seriesOf(product) === series));
+    });
     const ordered = [...grouped, ...products.filter((product) => !grouped.includes(product))];
     assert.equal(nav.hidden, false, companyId);
     if (hasCategories) {
@@ -887,7 +893,7 @@ test('category pages show their matching split category banner in the hero', () 
     },
     'parachute-systems.html': {
       src: 'assets/img/category-banners/aerial-delivery-banner.webp',
-      alt: /FXC MACH V.*Ballenger tandem/i
+      alt: /FXC MACH V.*FXC tandem/i
     },
     'inflatable-boats.html': {
       src: 'assets/img/category-banners/inflatable-systems-banner.webp?v=20261209-tic-twc-jet-ski',
@@ -921,7 +927,7 @@ test('homepage uses the split category banners in the capability cards', () => {
     },
     {
       src: 'assets/img/category-banners/aerial-delivery-banner.webp',
-      alt: /FXC MACH V.*Ballenger tandem/i
+      alt: /FXC MACH V.*FXC tandem/i
     },
     {
       src: 'assets/img/category-banners/inflatable-systems-banner.webp?v=20261209-tic-twc-jet-ski',
@@ -952,7 +958,7 @@ test('catalogue page links use the split category banners', () => {
     {
       href: 'parachute-systems.html',
       src: 'assets/img/category-banners/aerial-delivery-banner.webp',
-      alt: /FXC MACH V.*Ballenger tandem/i
+      alt: /FXC MACH V.*FXC tandem/i
     },
     {
       href: 'inflatable-boats.html',
@@ -999,7 +1005,7 @@ test('the privacy page loads catalogue counts into its navigation', async (t) =>
 test('catalogue cards hydrate live counts without replacing the arrow', async () => {
   for (const page of ['contact', 'about', 'our-policy']) {
     const html = fs.readFileSync(path.join(publicDir, page + '.html'), 'utf8');
-    const catalogue = { companies: [], categories: [{ url: 'diving-equipments.html', productCount: 39 }], totals: { products: 39 } };
+    const catalogue = { companies: [], categories: [{ url: 'diving-equipments.html', productCount: 37 }], totals: { products: 37 } };
     const chat = createChat('https://example.test/' + page + '.html', {
       html, intercept: (url) => url === '/api/catalogue' ? response(catalogue) : undefined
     });
@@ -1008,7 +1014,7 @@ test('catalogue cards hydrate live counts without replacing the arrow', async ()
       const arrow = label.querySelector('svg');
       assert.ok(arrow);
       chat.window.eval(catalogueScript);
-      await waitFor(() => label.textContent.trim() === '39 individual products');
+      await waitFor(() => label.textContent.trim() === '37 individual products');
       assert.equal(label.querySelector('svg'), arrow);
     } finally {
       chat.window.close();

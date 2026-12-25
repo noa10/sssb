@@ -255,7 +255,7 @@
       ".catalogue-stat-grid",
       ".catalogue-category-index",
       ".company-product-index",
-      ".quote-shell",
+      ".client-logos",
       ".manifesto",
       ".cta-copy",
       ".cta-contact",
@@ -396,53 +396,6 @@
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
     update();
-  }
-
-  function initQuoteCarousel() {
-    var carousel = document.querySelector("[data-quote-carousel]");
-    if (!carousel) return;
-
-    var slides = Array.prototype.slice.call(
-      carousel.querySelectorAll("[data-quote-slide]")
-    );
-    var previous = carousel.querySelector("[data-quote-prev]");
-    var next = carousel.querySelector("[data-quote-next]");
-    var counter = carousel.querySelector("[data-quote-current]");
-    if (!slides.length) return;
-
-    var index = 0;
-
-    function show(newIndex) {
-      index = (newIndex + slides.length) % slides.length;
-      slides.forEach(function (slide, slideIndex) {
-        slide.hidden = slideIndex !== index;
-      });
-      if (counter) counter.textContent = String(index + 1).padStart(2, "0");
-    }
-
-    if (previous) {
-      previous.addEventListener("click", function () {
-        show(index - 1);
-      });
-    }
-
-    if (next) {
-      next.addEventListener("click", function () {
-        show(index + 1);
-      });
-    }
-
-    carousel.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        show(index - 1);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        show(index + 1);
-      }
-    });
-
-    show(0);
   }
 
   function initChat() {
@@ -747,22 +700,22 @@
       "jfd/excursion": "JFD (Military) Excursion",
       "jfd/shadow-back-mount": "JFD (Military) Shadow Back Mount",
       "jfd/stealth-sc": "JFD (Military) Stealth SC",
+      "jfd/stealth-cc": "JFD (Military) Stealth CDLSE",
+      "jfd/stealth-multi-role": "JFD (Military) Stealth Multi-Role (SMR)",
       "jfd/xbs": "JFD (Military) External Breathing System (XBS)",
-      "jfd/stealth-multi-role": "JFD (Military) Stealth Multi-Role",
       "jfd/tc650-transport-chamber": "JFD (Military) TC650 Transport Chamber",
       "jfd/tc1000-transport-chamber": "JFD (Military) TC1000 Transport Chamber",
       "jfd/tc1150-transport-chamber": "JFD (Military) TC1150 Transport Chamber",
-      "jfd/agile-4th-generation-srv": "JFD (Military) Agile 4th Generation Submarine Rescue System",
-      "jfd/carrier-seal": "JFD (Military) Carrier Seal",
-      "jfd/stealth-cc": "JFD (Military) Stealth CC",
-      "jfd/shadow-seal": "JFD (Military) Shadow Seal",
-      "jfd/digicom": "JFD (Military) Digicom DTWC",
       "seacraft": "Seacraft (Recreational) products",
-      "seacraft/future-1000": "Seacraft (Recreational) FUTURE 1000",
-      "seacraft/ghost-2000": "Seacraft (Recreational) GHOST 2000",
+      "seacraft/future-1000": "Seacraft (Recreational) Future BX1000",
+      "seacraft/ghost-2000": "Seacraft (Recreational) Ghost BX2000",
+      "seacraft/future-bx750": "Seacraft Future BX750",
+      "seacraft/air-travel-600": "Seacraft Air-Travel 600",
+      "seacraft/air-travel-800": "Seacraft Air-Travel 800",
+      "seacraft/ghost-bx1500": "Seacraft Ghost BX1500",
       "seacraft/go": "Seacraft (Recreational) GO!",
       "seacraft/enc3-pro": "Seacraft (Recreational) ENC3-PRO",
-      "seacraft/enc3": "Seacraft (Recreational) ENC3",
+      "seacraft/enc3": "Seacraft (Recreational) ENC3 – Electronic Navigation Console",
       "seacraft/surveyor": "Seacraft (Recreational) The Surveyor",
       "seacraft-military": "Seacraft (Military) products",
       "seacraft-military/dual-tac1000": "Seacraft (Military) Dual TAC1000",
@@ -782,33 +735,26 @@
       "shark-marine/floating-gps": "Shark Marine (Military) Floating GPS",
       "shark-marine/underwater-head-mounted-display": "Shark Marine (Military) Underwater Head-Mounted Display (UHMD)",
       "shark-marine/sub-net": "Shark Marine (Military) Sub-NET",
-      "shark-marine/divelog": "Shark Marine (Military) DiveLog",
-      "shark-marine/mako-dds": "Shark Marine (Military) MAKO DDS",
-      "shark-marine/hammerhead": "Shark Marine (Military) Hammerhead",
-      "fxc": "FXC (Military) products",
-      "fxc/mach-iii": "FXC (Military) MACH III",
-      "fxc/mach-iii-alpha": "FXC (Military) MACH III ALPHA",
-      "fxc/cpar-h": "FXC (Military) CPAR-H",
-      "fxc/cpar-l": "FXC (Military) CPAR-L",
-      "fxc/mc4": "FXC (Military) MC-4",
-      "fxc/t10d": "FXC (Military) T-10D (Modified)",
-      "fxc/model-12000": "FXC (Military) Model 12000",
-      "fxc/model-2101": "FXC (Military) Model 2101",
-      "fxc/aces-ii-environmental-sensor": "FXC (Military) ACES II Environmental Sensor",
-      "fxc/cargo-release-2-5k": "FXC (Military) 2.5K Cargo Release",
-      "fxc/cargo-release-5k": "FXC (Military) 5K Cargo Release",
-      "fxc/cargo-release-146": "FXC (Military) 146 Cargo Release",
-      "fxc/extraction-parachute-jettison-system": "FXC (Military) Extraction Parachute Jettison System",
-      "fxc/dm-500": "FXC (Military) DM-500",
-      "fxc/model-2400": "FXC (Military) Model 2400",
-      "fxc/mach-v": "FXC (Military) MACH V",
-      "fxc/ba-22": "FXC (Military) BA-22",
-      "ballenger-international": "Ballenger International (Sports) products",
-      "ballenger-international/tandem": "Ballenger International (Sports) Tandem Parachute System",
-      "ballenger-international/student": "Ballenger International (Sports) Student Parachute System",
-      "ballenger-international/accuracy": "Ballenger International (Sports) Accuracy Parachute System",
-      "ballenger-international/rw": "Ballenger International (Sports) RW Parachute System",
-      "ballenger-international/cfs": "Ballenger International (Sports) CFS Parachute System",
+      "shark-marine/divelog": "Shark Marine (Military) DiveLog",      "fxc": "FXC (Military & Sports) products",
+      "fxc/mach-iii": "FXC (Military & Sports) MACH III",
+      "fxc/mach-iii-alpha": "FXC (Military & Sports) MACH III ALPHA",
+      "fxc/cpar-h": "FXC (Military & Sports) CPAR-H",
+      "fxc/cpar-l": "FXC (Military & Sports) CPAR-L",
+      "fxc/mc4": "FXC (Military & Sports) MC-4",
+      "fxc/t10d": "FXC (Military & Sports) T-10D (Modified)",
+      "fxc/model-12000": "FXC (Military & Sports) 12000-25",
+      "fxc/cargo-release-2-5k": "FXC (Military & Sports) 2.5K Cargo Release",
+      "fxc/cargo-release-5k": "FXC (Military & Sports) 5K Cargo Release",
+      "fxc/cargo-release-146": "FXC (Military & Sports) 146 Cargo Release",
+      "fxc/extraction-parachute-jettison-system": "FXC (Military & Sports) Extraction Parachute Jettison System (EPJS)",
+      "fxc/dm-500": "FXC (Military & Sports) DM-500",
+      "fxc/mach-v": "FXC (Military & Sports) MACH V",
+      "fxc/ba-22": "FXC (Military & Sports) BA-22",
+      "fxc/tandem": "FXC (Military & Sports) Tandem Parachute System",
+      "fxc/student": "FXC (Military & Sports) Student Parachute System",
+      "fxc/accuracy": "FXC (Military & Sports) Accuracy Parachute System",
+      "fxc/rw": "FXC (Military & Sports) RW Parachute System",
+      "fxc/cfs": "FXC (Military & Sports) CFS Parachute System",
       "zodiac-nautic": "Zodiac Nautic (IB & RHIB) products",
       "zodiac-nautic/open-55": "Zodiac Nautic (IB & RHIB) OPEN 5.5",
       "zodiac-nautic/open-65": "Zodiac Nautic (IB & RHIB) OPEN 6.5",
@@ -871,6 +817,7 @@
       if (!contactContextAllowed || document.body.dataset.page !== "contact") return "";
       var params = new URLSearchParams(window.location.search);
       var company = params.get("company") || "";
+      if (company === "ballenger-international" || company === "fxc-sports") company = "fxc";
       var product = params.get("product") || "";
       return company + (product ? "/" + product : "");
     }
@@ -2800,7 +2747,6 @@
   initMobileMenu();
   initReveal();
   initScrollMotion();
-  initQuoteCarousel();
   initChat();
 
   window.addEventListener("load", function () {

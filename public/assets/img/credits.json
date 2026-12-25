@@ -7,14 +7,6 @@
       "source": "JFD Special Operations, 100523_special_operations_short.pdf, page 15"
     },
     {
-      "file": "products/jfd-shadow-seal.jpg",
-      "source": "JFD Special Operations, 100523_special_operations_short.pdf, page 7"
-    },
-    {
-      "file": "products/jfd-digicom.jpg",
-      "source": "JFD Special Operations, 100523_special_operations_short.pdf, page 17"
-    },
-    {
       "file": "hero-mission.jpg",
       "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/hero-sssb-web-profile_3.jpg"
     },
@@ -123,16 +115,8 @@
       "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/hj-yusuf.jpg"
     },
     {
-      "file": "team-limbach.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/mr-johnlimbach.jpg"
-    },
-    {
       "file": "team-azizan.jpg",
       "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/datuk-azizan.jpg"
-    },
-    {
-      "file": "team-ghani.jpg",
-      "source": "https://www.semenanjungselatan.com/wp-content/uploads/2021/03/dato-ghani.jpg"
     },
     {
       "file": "team-zolkopli.jpg",
@@ -251,10 +235,6 @@
       "source": "https://www.fxcguardian.com/wp-content/uploads/2020/02/fallschime-4773221-scaled-600x401.jpg.webp"
     },
     {
-      "file": "products/fxc-model-2101.jpg",
-      "source": "https://www.fxcguardian.com/wp-content/uploads/2020/03/IMG_9518RV-600x400.jpg"
-    },
-    {
       "file": "products/fxc-model-12000.jpg",
       "source": "https://www.fxcguardian.com/wp-content/uploads/2020/03/IMG_9636-scaled-600x900.jpg"
     },
@@ -264,7 +244,7 @@
     },
     {
       "file": "companies/shark-marine-logo.png",
-      "source": "https://www.sharkmarine.com/"
+      "source": "Shark Marine Technologies Inc. logo supplied by site owner (yellow shark with dark outline and navy lettering on transparent background)"
     },
     {
       "file": "products/shark-marine-e-tac.png",
@@ -355,18 +335,6 @@
       "source": "Crop from the supplied Seacraft Military catalogue (SEACRAFT SPECIAL CATALOGUE 2022.pdf)"
     },
     {
-      "file": "products/jfd-agile-srv.png",
-      "source": "https://preview-content.james-fisher.com/media/opzbsrcs/jfd_fourth_generation_submarine_rescue_system_agile_body_image.png"
-    },
-    {
-      "file": "products/shark-marine-mako-dds.png",
-      "source": "https://static.wixstatic.com/media/a9f9bc_a5e062d9747f45c29d4e38b054ac1c59~mv2.png"
-    },
-    {
-      "file": "products/fxc-aces-ii-sensor.jpg",
-      "source": "https://www.fxcguardian.com/wp-content/uploads/2020/03/IMG_7360-scaled-600x400.jpg"
-    },
-    {
       "file": "products/fxc-cargo-release-25k.jpg",
       "source": "https://www.fxcguardian.com/wp-content/uploads/2020/03/IMG_9889-scaled-600x400.jpg"
     },
@@ -388,11 +356,11 @@
     },
     {
       "file": "products/fxc-cpar-h.jpg",
-      "source": "Crop from the supplied FXC data sheet (FXC19_CPAR_Data_Sheets.pdf)"
+      "source": "Photo from the supplied FXC data sheet (FXC19_CPAR_Data_Sheets.pdf)"
     },
     {
       "file": "products/fxc-cpar-l.jpg",
-      "source": "Crop from the supplied FXC data sheet (FXC19_CPAR_Data_Sheets.pdf)"
+      "source": "Photo from the supplied FXC data sheet (FXC19_CPAR_Data_Sheets.pdf)"
     },
     {
       "file": "products/zodiac-x10cc.webp",
@@ -437,6 +405,42 @@
     {
       "file": "category-banners/inflatable-systems-banner.webp",
       "source": "Generated with openai/gpt-image-2-6-sunburst-edit via MartLLM; left product reference: products/zodiac-pro55.webp; right product recreated from the supplied watercraft tender PDF with logos and text removed; labels typeset in post"
+    },
+    {
+      "file": "clients/bomba-malaysia.webp",
+      "source": "Jabatan Bomba dan Penyelamat Malaysia crest (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/duyong.webp",
+      "source": "KD Duyong / Royal Malaysian Navy crest (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/maritim-malaysia.webp",
+      "source": "Maritim Malaysia crest (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/pasukan-gerakan-marin.webp",
+      "source": "Pasukan Gerakan Marin, Polis Diraja Malaysia crest (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/unit-tindakhas.webp",
+      "source": "Unit Tindakhas, Polis Diraja Malaysia crest (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/ggk.webp",
+      "source": "Grup Gerak Khas crest (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/paskal.webp",
+      "source": "PASKAL, Royal Malaysian Navy crest (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/paskau.webp",
+      "source": "PASKAU, Royal Malaysian Air Force emblem (supplied Malaysian-Crests-HD set)"
+    },
+    {
+      "file": "clients/vat69.webp",
+      "source": "VAT 69 Komando, Polis Diraja Malaysia crest (supplied Malaysian-Crests-HD set)"
     }
   ]
 }

@@ -1633,165 +1633,102 @@ body.menu-open .mobile-scrim {
   line-height: 1.6;
 }
 
-/* Testimonials */
+/* Client logos */
 .quote-section {
   background: var(--white);
 }
 
-.quote-shell {
-  display: grid;
-  grid-template-columns: minmax(190px, 3.1fr) minmax(0, 8.9fr);
-  gap: clamp(34px, 6vw, 94px);
+.client-logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
   border-top: 1px solid var(--line);
   padding-top: clamp(26px, 3vw, 40px);
 }
 
-.quote-meta {
+.client-logo-card {
+  position: relative;
+  flex: 0 0 calc((100% - 56px) / 5);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 26px 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
-.quote-label {
+.client-logo-card::after {
+  content: "↗";
+  position: absolute;
+  top: 10px;
+  right: 12px;
   font-family: var(--mono);
-  font-size: 0.61rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  line-height: 1;
   color: var(--muted);
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
 }
 
-.quote-slides {
-  position: relative;
+.client-logo-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
 }
 
-.quote-slide {
-  min-height: 315px;
+.client-logo-card:hover::after,
+.client-logo-card:focus-visible::after {
+  opacity: 1;
 }
 
-.quote-slide:not([hidden]) {
-  animation: quoteIn 220ms var(--ease-out);
+.client-logo-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-@keyframes quoteIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.client-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 132px;
+  margin-bottom: 18px;
 }
 
-.quote-slide blockquote {
-  margin: 0;
-  max-width: 900px;
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: clamp(1.45rem, 2.65vw, 2.55rem);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.032em;
-}
-
-.quote-slide blockquote::before {
-  content: "“";
+.client-logo-frame img {
   display: block;
-  height: 0.55em;
-  color: var(--signal);
-  font-family: Georgia, serif;
-  font-size: 2.9rem;
-  line-height: 0.8;
-}
-
-.quote-author {
-  --logo-size: clamp(88px, 8vw, 112px);
-  display: grid;
-  grid-template-columns: calc(var(--logo-size) * 1.55) 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 5px 16px;
-  margin-top: 26px;
-  color: var(--ink);
-}
-
-.quote-author img {
-  grid-row: 1 / 3;
-  place-self: center;
-  width: var(--logo-size);
-  height: calc(var(--logo-size) * 1.18);
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
-.quote-author .quote-logo-tall {
-  width: auto;
-}
-
-.quote-author .quote-logo-wide {
-  width: 100%;
-  object-fit: cover;
-}
-
-.quote-author strong {
-  align-self: end;
-  font-size: 0.91rem;
+.client-logo-name {
+  display: block;
+  font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
-.quote-author span {
+.client-logo-sub {
+  display: block;
+  margin-top: 6px;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.59rem;
-  letter-spacing: 0.09em;
+  font-size: 0.58rem;
+  line-height: 1.45;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-}
-
-.quote-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out),
-    color 160ms var(--ease-out), transform 150ms var(--ease-out);
-}
-
-.icon-btn .od-icon {
-  --od-icon-size: 18px;
-}
-
-.icon-btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
-.icon-btn:active {
-  transform: scale(0.95);
-}
-
-.quote-count {
-  min-width: 54px;
-  text-align: center;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.61rem;
-  letter-spacing: 0.06em;
-}
-
-.quote-count strong {
-  color: var(--ink);
-  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 /* Process */
@@ -3450,6 +3387,55 @@ body.menu-open .mobile-scrim {
   border-color: var(--signal-bright);
 }
 
+.back-to-top {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 64px);
+  z-index: 179;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: var(--ink);
+  box-shadow: 0 8px 22px rgba(4, 16, 20, 0.2);
+  color: var(--white);
+  font-family: var(--body-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), background-color 160ms ease, border-color 160ms ease;
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--signal-bright);
+  outline-offset: 3px;
+}
+
+.back-to-top .od-icon {
+  --od-icon-size: 17px;
+}
+
 .chat-launcher-badge .od-icon {
   --od-icon-size: 12px;
 }
@@ -5015,20 +5001,8 @@ body.menu-open .mobile-scrim {
     margin-bottom: 22px;
   }
 
-  .quote-shell {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .quote-meta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .quote-slide {
-    min-height: 280px;
+  .client-logo-card {
+    flex-basis: calc((100% - 28px) / 3);
   }
 
   .process-grid {
@@ -5347,12 +5321,14 @@ body.menu-open .mobile-scrim {
     border-bottom: 0;
   }
 
-  .quote-slide {
-    min-height: 350px;
+  .client-logo-card {
+    flex-basis: calc((100% - 14px) / 2);
+    padding: 20px 12px 16px;
   }
 
-  .quote-slide blockquote {
-    font-size: 1.45rem;
+  .client-logo-frame {
+    height: 112px;
+    margin-bottom: 14px;
   }
 
   .process-grid {

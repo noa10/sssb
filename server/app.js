@@ -744,6 +744,7 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
   const siteRoot = settings.publicDir;
   app.use('/assets', express.static(path.join(siteRoot, 'assets'), { dotfiles: 'deny', index: false, fallthrough: false }));
   app.get('/', (req, res) => res.sendFile(path.join(siteRoot, 'index.html')));
+  app.get(['/fxc-sports.html', '/ballenger-international.html'], (req, res) => res.redirect(301, '/fxc.html'));
   app.get('/:page', (req, res, next) => {
     if (!req.params.page.endsWith('.html') || !/^[a-z0-9-]+\.html$/.test(req.params.page)) return next();
     if (!settings.production && !ALLOWED_PAGES.has(req.params.page)) return next();
