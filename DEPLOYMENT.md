@@ -206,3 +206,25 @@ The Knowledge editor can permanently delete non-product content, including its s
 Configure the same environment variables for a local disposable MariaDB database; `NODE_ENV=development` and `AI_PROVIDER=mock` avoid a paid AI service. When using an OpenAI-compatible service on the same computer, development mode also permits `AI_BASE_URL` over HTTP for `localhost`, `127.0.0.1` or `[::1]`. Remote AI services and all production connections require HTTPS. Node does not load `.env` automatically: when using that file locally, start the app with `node --env-file=.env app.js`, and use the same `--env-file=.env` option when running the migration or staff scripts. Set `APP_ORIGIN` to the exact local URL including `http://` and the listening port. The website pages and assets are served from `public/` in both development and production. Apply `005_product_catalogue.sql` and run `npm run catalogue:products -- --apply` to populate the local product pages, or create products in the dashboard instead.
 
 `npm test` runs local automated checks, including visitor and staff HTTP journeys against a simulated database, product validation and knowledge sync, media serving, and a sample PDF extraction. These checks do not verify MariaDB SQL, HTTPS proxy configuration, a real AI provider or Plesk deployment; those require separate environment-specific checks.
+
+## Search indexing
+
+Set APP_ORIGIN to the public HTTPS origin. Route /, all .html requests, /products/*, /robots.txt and /sitemap.xml through Express. In Plesk, check that static file handling does not serve the original HTML ahead of Node. Keep /assets/ available for static files. Restart Node after template, asset or registry changes to refresh cached HTML.
+
+Check the page source on a brand page for a canonical URL and published product links. Open one product and verify that its title, specifications and enquiry link appear in the HTML. Check /sitemap.xml for the production hostname before submitting it in Google Search Console. Keep staging behind access controls.
+
+## Optimized assets
+
+Run npm ci and npm run build in the application root before restarting Node. Rebuild after changing public images, styles or scripts. The first build generates responsive AVIF and WebP files using Sharp. Subsequent builds reuse existing image variants. Keep .optimized alongside server, outside the document root. Route all /optimized/ requests (including .js and .css) to Express. Preserve Accept and Accept-Encoding and honor Vary if using a proxy cache.
+
+Without a build the app uses original assets. The build covers static images in public/assets/img of at least 16 KB. Staff uploads are served unchanged. Production caches catalogue reads for five seconds per process. Product changes invalidate the local snapshot immediately. Run npm test after building to include the optimized asset integration test.
+
+## Search and analytics rollout
+
+- Keep APP_ORIGIN=https://test.semenanjungselatan.com on test. Preserve its server-only public/.htaccess containing `Header always set X-Robots-Tag "noindex, nofollow"`. Never copy that file to production. Verify the header on / and /products.html after every deployment. Allow crawling so search engines can see noindex. Express also excludes test responses and returns 404 for the test sitemap.
+- Production currently advertises https://www.semenanjungselatan.com as canonical. Set APP_ORIGIN to the final production HTTPS origin, redirect the alternate hostname to it, and verify canonical links and sitemap entries match. After launch submit only that origin's /sitemap.xml in the existing Search Console property. Inspect the test homepage and a category URL for noindex after recrawl. Compare production clicks, impressions, CTR and average position by page and query over consecutive 28-day periods, and review page indexing weekly.
+- Leave GA4_MEASUREMENT_ID blank on test. Before enabling production analytics, review privacy disclosures and consent requirements and disable automatic form tracking in the web stream. Set the production G- measurement ID, restart Node and verify page views and generate_lead in GA4 Realtime. Confirm generate_lead remains a key event. The method parameter distinguishes a successful initial chat from a quotation. No message or account fields are passed to the event.
+
+### SSSB Production stream
+
+GA4 property 571779687 uses stream 16637575741 for https://www.semenanjungselatan.com. Set `GA4_MEASUREMENT_ID=G-1W5NEYW45V` in the production environment only. Enhanced measurement is off. The property already counts generate_lead once per event without a default monetary value. Use the event-scoped Enquiry method dimension to distinguish chat and quotation, or filter contact_click by whatsapp, phone and email. A click does not confirm an enquiry. Check view_item on individual product pages by item name, brand and category. Verify the live tag after deployment without sending test customer details.

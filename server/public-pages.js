@@ -1,0 +1,163 @@
+'use strict';
+
+const path = require('node:path');
+const fs = require('node:fs');
+const { createHash } = require('node:crypto');
+const { JSDOM } = require('jsdom');
+const ejs = require('ejs');
+const createRenderer = require('../public/assets/js/catalogue');
+const { productPath } = createRenderer({}, true);
+const detail = ejs.compile(fs.readFileSync(path.join(__dirname, 'views/product.ejs'), 'utf8'));
+
+function render(html, origin, route, catalogue, company, product, optimize) {
+  const dom = new JSDOM(html, { url: origin + route });
+  const { document } = dom.window;
+  try {
+    const renderer = createRenderer(dom.window, true);
+    for (const asset of document.querySelectorAll('script[src*="/catalogue.js?"], script[src*="/site.js?"], link[href*="/products.css?"]')) {
+      const attr = asset.hasAttribute('src') ? 'src' : 'href';
+      asset.setAttribute(attr, asset.getAttribute(attr) + '&seo=1');
+    }
+    const canonical = origin + route;
+    const graph = [{
+      '@type': 'Organization', '@id': origin + '/#organization',
+      name: 'Semenanjung Selatan Sdn Bhd', url: origin + '/'
+    }];
+    if (product) {
+      // Keep the brand page header, footer and scripts, but skip its multi-product grid.
+      document.body.removeAttribute('data-company');
+      document.querySelector('script[src*="product-comparison.js"]')?.remove();
+      const crumbs = [
+        { name: 'Home', path: '/' }, { name: 'Products', path: '/products.html' },
+        { name: company.name, path: '/' + company.url }, { name: product.name, path: route }
+      ];
+      const card = renderer.productArticle(product, company, 0);
+      const heading = card.querySelector('h3');
+
+      const h2 = document.createElement('h2');
+      h2.id = heading.id;
+      h2.textContent = product.name;
+      heading.replaceWith(h2);
+      card.querySelector('img')?.setAttribute('loading', 'eager');
+      card.querySelector('img')?.setAttribute('fetchpriority', 'high');
+      const related = company.products.filter(p => p !== product && p.category === product.category).slice(0, 3);
+      document.querySelector('main').innerHTML = detail({
+        company, product, crumbs, related, productPath, article: card.outerHTML
+      });
+      for (const el of document.querySelectorAll('[href], [src]')) {
+        for (const attr of ['href', 'src']) {
+          const value = el.getAttribute(attr);
+          if (value && /^[a-z0-9-]+[./]/i.test(value)) el.setAttribute(attr, '/' + value);
+        }
+      }
+      const brand = company.name.split(' (')[0];
+      const model = product.name.toLowerCase().startsWith(brand.toLowerCase())
+        ? product.name : brand + ' ' + product.name;
+      const context = product.category || product.type || company.categoryName;
+      document.title = [model, context, 'SSSB Malaysia'].filter(Boolean).join(' | ');
+      const summary = (product.summary || '').replace(/\s+/g, ' ').trim();
+      const snippet = summary.toLowerCase().includes(product.name.toLowerCase())
+        ? summary : model + '. ' + summary;
+      document.querySelector('meta[name="description"]').content = snippet.length > 165
+        ? snippet.slice(0, 162).replace(/\s+\S*$/, '') + '…'
+        : snippet + (snippet.length < 100 ? ' Contact SSSB in Malaysia for specifications and a quotation.' : '');
+      graph.push({
+        '@type': 'Product', name: product.name, url: canonical, description: product.summary,
+        brand: { '@type': 'Brand', name: company.name },
+        image: product.imageUrl ? new URL(product.imageUrl, origin).href : undefined,
+        additionalProperty: product.specs.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value }))
+      }, {
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: origin + c.path }))
+      });
+    }
+    renderer.hydrate(catalogue);
+    if (route === '/') document.querySelector('main img[src*="hero-beach"]')?.setAttribute('fetchpriority', 'high');
+    for (const image of document.querySelectorAll('footer img, main img[loading="lazy"]')) {
+      image.setAttribute('loading', 'lazy');
+      image.setAttribute('decoding', 'async');
+    }
+    const link = document.createElement('link');
+    link.rel = 'canonical';
+    link.href = canonical;
+    document.head.append(link);
+    const schema = document.createElement('script');
+    schema.type = 'application/ld+json';
+    schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+    document.head.append(schema);
+    optimize(document);
+    return dom.serialize();
+  } finally {
+    dom.window.close();
+  }
+}
+
+module.exports = function publicPages(app, performance, { appOrigin: origin, publicDir, ga4 }, pages) {
+  const reset = 'reset-password.html';
+  const routes = [...pages].filter(page => page !== reset && page !== 'other-tradings.html')
+    .map(page => page === 'index.html' ? '/' : '/' + page);
+  const oldPages = new Map([['11', 'about'], ['19', 'contact'], ['423', 'parachute-systems'], ['428', 'diving-equipments']]);
+  app.get('/', (req, res, next) => {
+    const page = oldPages.get(req.query.page_id);
+    if (page) return res.redirect(301, '/' + page + '.html');
+    next();
+  });
+  for (const [from, to] of [['about-us', 'about'], ['contact', 'contact'], ['diving-equipments', 'diving-equipments'],
+    ['inflatable-boats', 'inflatable-boats'], ['other-tradings.html', 'products']]) {
+    app.get('/' + from, (req, res) => res.redirect(301, '/' + to + '.html'));
+  }
+  app.get('/robots.txt', (req, res) => res.type('text').send(
+    'User-agent: *\nAllow: /\n' + (res.locals.noIndex ? '' : 'Sitemap: ' + origin + '/sitemap.xml\n')
+  ));
+  app.get('/sitemap.xml', async (req, res) => {
+    if (res.locals.noIndex) return res.sendStatus(404);
+    const { companies } = await performance.catalogue();
+    const paths = routes.concat(companies.flatMap(c => c.products.map(p => productPath(c, p))));
+    res.type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      paths.map(url => '<url><loc>' + ejs.escapeXML(origin + url) + '</loc></url>').join('\n') + '</urlset>');
+  });
+  app.get('/' + reset, (req, res) => res.set('X-Robots-Tag', 'noindex').sendFile(path.join(publicDir, reset)));
+
+  // Bound the cache and invalidate on published content changes, ignoring the request timestamp.
+  const cache = new Map();
+  let revision;
+  let lastCatalogue;
+  const templates = new Map();
+  app.get(['/', '/:page', '/products/:company/:slug'], async (req, res, next) => {
+    const { company: key, slug } = req.params;
+    let page = req.params.page || 'index.html';
+    if (!pages.has(page) || page === reset) return next();
+    let catalogue;
+    try {
+      catalogue = await performance.catalogue();
+    } catch (error) {
+      if (slug) return res.status(503).set('Retry-After', '60').send('Catalogue temporarily unavailable');
+      return res.set('Cache-Control', 'no-store').sendFile(path.join(publicDir, page));
+    }
+    const company = catalogue.companies.find(c => c.key === key);
+    const product = company?.products.find(p => p.key === slug);
+    if (slug && !product) return next();
+    if (product) page = company.url;
+    const route = product ? productPath(company, product) : page === 'index.html' ? '/' : '/' + page;
+    if (lastCatalogue !== catalogue) {
+      const hash = createHash('sha256').update(JSON.stringify(catalogue.companies)).digest('hex');
+      if (revision !== hash) cache.clear();
+      revision = hash;
+      lastCatalogue = catalogue;
+    }
+    if (!cache.has(route)) {
+      if (!templates.has(page)) templates.set(page, fs.readFileSync(path.join(publicDir, page), 'utf8'));
+      const html = templates.get(page);
+      if (cache.size >= 100) cache.delete(cache.keys().next().value);
+      cache.set(route, render(html, origin, route, catalogue, company, product, performance.optimize));
+    }
+    let output = cache.get(route);
+    // Keep host-specific directives outside the shared page cache.
+    if (res.locals.noIndex) {
+      output = output.replace('</head>', '<meta name="robots" content="noindex, nofollow"></head>');
+    } else if (ga4 && req.hostname === new URL(origin).hostname) {
+      output = output.replace('</head>', '<script defer src="/assets/js/analytics.js" data-id="' + ga4 + '"></script></head>');
+    }
+    res.send(output);
+  });
+};

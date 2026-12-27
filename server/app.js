@@ -90,6 +90,20 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
   app.disable('x-powered-by');
   if (env.TRUST_PROXY === '1') app.set('trust proxy', 1);
   app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+  const staging = host => /(^|\.)test\.semenanjungselatan\.com\.?(:\d+)?$/i.test(host);
+  const testOrigin = staging(new URL(settings.appOrigin).hostname);
+  app.use((req, res, next) => {
+    if (testOrigin || staging(req.get('host')) || staging(req.hostname)) {
+      res.locals.noIndex = true;
+      res.set('X-Robots-Tag', 'noindex, nofollow');
+    }
+    next();
+  });
+  if (/^https:\/\/(www\.)?semenanjungselatan\.com$/.test(settings.appOrigin)
+      && /^G-[A-Z0-9]{6,16}$/.test(env.GA4_MEASUREMENT_ID || '')) {
+    settings.ga4 = env.GA4_MEASUREMENT_ID;
+  }
+  const performance = require('./performance').install(app, settings, pool);
   app.use('/api', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   app.use(express.json({ limit: '64kb', strict: true }));
   const protectedStaff = staffAuth(pool);
@@ -120,7 +134,7 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
   app.get('/api/public/config', (req, res) => res.json({ contactEmail: settings.contactEmail, whatsappUrl: settings.whatsappUrl, chatWelcome: WELCOME_REPLY }));
   app.get('/api/catalogue', asyncRoute(async (req, res) => {
     try {
-      res.json(await publicCatalogue(pool));
+      res.json(await performance.catalogue());
     } catch (error) {
       if (error.code === 'ER_NO_SUCH_TABLE') return res.status(503).json({ error: 'The catalogue is not available yet.' });
       throw error;
@@ -654,6 +668,7 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
       const result = await createProduct(pool, productPayload(req.body), stored
         ? { imageName: stored.filename, imageSource: 'upload' }
         : { imageName: '', imageSource: 'asset' });
+      performance.invalidate();
       res.status(201).json({ ok: true, ...result });
     } catch (error) {
       if (stored) await deleteProductImage(stored.filename, settings.uploadDir).catch(() => {});
@@ -675,6 +690,7 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
         if (stored) await deleteProductImage(stored.filename, settings.uploadDir).catch(() => {});
         return res.status(404).json({ error: 'Product not found.' });
       }
+      performance.invalidate();
       if (stored && result.previousImageSource === 'upload' && result.previousImage !== stored.filename) {
         await deleteProductImage(result.previousImage, settings.uploadDir).catch(() => {});
       }
@@ -688,6 +704,7 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
     if (!/^\d+$/.test(req.params.id)) return res.status(404).json({ error: 'Product not found.' });
     const result = await deleteProduct(pool, req.params.id);
     if (!result) return res.status(404).json({ error: 'Product not found.' });
+    performance.invalidate();
     if (result.previousImageSource === 'upload') {
       await deleteProductImage(result.previousImage, settings.uploadDir).catch(() => {});
     }
@@ -735,21 +752,16 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
     });
   });
 
-  app.get(['/admin', '/admin/'], (req, res) => res.sendFile(path.join(ROOT, 'admin', 'index.html')));
+  app.get(['/admin', '/admin/'], (req, res) => res.set('X-Robots-Tag', 'noindex').sendFile(path.join(ROOT, 'admin', 'index.html')));
   app.get('/admin/vendor/quill.js', (req, res) => res.sendFile(path.join(ROOT, 'node_modules', 'quill', 'dist', 'quill.js')));
   app.get('/admin/vendor/quill.snow.css', (req, res) => res.sendFile(path.join(ROOT, 'node_modules', 'quill', 'dist', 'quill.snow.css')));
   app.get('/admin/admin.js', (req, res) => res.sendFile(path.join(ROOT, 'admin', 'admin.js')));
   app.get('/admin/admin.css', (req, res) => res.sendFile(path.join(ROOT, 'admin', 'admin.css')));
   // Serve the same document root locally and on Plesk.
   const siteRoot = settings.publicDir;
-  app.use('/assets', express.static(path.join(siteRoot, 'assets'), { dotfiles: 'deny', index: false, fallthrough: false }));
-  app.get('/', (req, res) => res.sendFile(path.join(siteRoot, 'index.html')));
+  app.use('/assets', express.static(path.join(siteRoot, 'assets'), { dotfiles: 'deny', index: false, fallthrough: false, maxAge: '1h' }));
+  require('./public-pages')(app, performance, settings, ALLOWED_PAGES);
   app.get(['/fxc-sports.html', '/ballenger-international.html'], (req, res) => res.redirect(301, '/fxc.html'));
-  app.get('/:page', (req, res, next) => {
-    if (!req.params.page.endsWith('.html') || !/^[a-z0-9-]+\.html$/.test(req.params.page)) return next();
-    if (!settings.production && !ALLOWED_PAGES.has(req.params.page)) return next();
-    res.sendFile(path.join(siteRoot, req.params.page));
-  });
   app.use((req, res) => res.status(404).json({ error: 'Not found.' }));
   app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);

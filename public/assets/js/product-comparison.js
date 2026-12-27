@@ -76,6 +76,10 @@
           var thumb = imageUrl(e.product.imageUrl);
           if (thumb) {
             var img = el('img', undefined, e.product.photo ? 'product-directory-thumb-photo' : undefined);
+            if (e.product.srcset) {
+              img.sizes = 'auto, 360px';
+              img.srcset = e.product.srcset;
+            }
             img.src = thumb;
             img.setAttribute('alt', '');
             img.setAttribute('loading', 'lazy');

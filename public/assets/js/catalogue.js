@@ -1,5 +1,9 @@
-(function () {
+(function (createRenderer) {
+  if (typeof module === 'object' && module.exports) module.exports = createRenderer;
+  else createRenderer(window, false);
+})(function (window, server) {
   'use strict';
+  var document = window.document;
 
   function count(value) {
     var number = Number(value) || 0;
@@ -122,11 +126,16 @@
     var media = node('div', 'product-detail-media' + (product.photo ? ' product-detail-media--photo' : ''));
     if (product.imageUrl) {
       var image = document.createElement('img');
+      if (product.srcset) {
+        image.sizes = 'auto, (min-width: 1024px) 50vw, 100vw';
+        image.srcset = product.srcset;
+      }
       image.src = product.imageUrl;
       image.width = 720;
       image.height = 452;
       image.alt = company.name + ' ' + product.name;
       image.loading = 'lazy';
+      image.decoding = 'async';
       media.append(image);
     } else {
       media.classList.add('product-detail-media--placeholder');
@@ -136,7 +145,10 @@
     var body = node('div', 'product-detail-body');
     var displayType = company.key === 'seacraft' && product.key === 'enc3' && product.name.toLowerCase().includes(product.type.toLowerCase()) ? (product.category || 'Navigation') : product.type;
     body.append(node('span', 'product-detail-type', count(index + 1) + ' / ' + displayType));
-    var title = node('h3', '', product.name);
+    var title = node('h3');
+    var link = node('a', 'product-permalink', product.name);
+    link.href = productPath(company, product);
+    title.append(link);
     title.id = product.key + '-title';
     body.append(title);
     body.append(node('p', 'product-detail-summary', product.summary));
@@ -374,7 +386,7 @@
     var targets = targetIds.map(function (targetId) {
       return document.getElementById(targetId);
     }).filter(Boolean);
-    wireProductIndex(nav, track, targets);
+    if (!server) wireProductIndex(nav, track, targets);
   }
 
   function hydrateCompany(catalogue) {
@@ -469,8 +481,14 @@
     updateGroupHeadings(catalogue);
     updateHomeCards(catalogue);
     hydrateCompany(catalogue);
-    document.dispatchEvent(new CustomEvent('sssb:catalogue', { detail: catalogue }));
+    if (!server) document.dispatchEvent(new CustomEvent('sssb:catalogue', { detail: catalogue }));
   }
+
+  function productPath(company, product) {
+    return '/products/' + encodeURIComponent(company.key) + '/' + encodeURIComponent(product.key);
+  }
+
+  if (server) return { hydrate, productArticle, productPath };
 
   var controller = new AbortController();
   var timer = setTimeout(function () { controller.abort(); }, 5000);
@@ -482,4 +500,4 @@
     .then(hydrate)
     .catch(function () { document.dispatchEvent(new CustomEvent('sssb:catalogue-unavailable')); })
     .finally(function () { clearTimeout(timer); });
-})();
+});

@@ -997,6 +997,7 @@
   text-transform: uppercase;
 }
 
+.product-detail-body h2,
 .product-detail-body h3 {
   color: var(--ink);
   font-size: clamp(1.5rem, 2vw, 2rem);
@@ -1278,3 +1279,6 @@
   border: 1px dashed var(--line);
   color: var(--muted);
 }
+
+.product-permalink { text-decoration: none; }
+.product-permalink:hover, .product-permalink:focus-visible { text-decoration: underline; }
