@@ -96,14 +96,16 @@ module.exports = function publicPages(app, performance, { appOrigin: origin, pub
   const reset = 'reset-password.html';
   const routes = [...pages].filter(page => page !== reset && page !== 'other-tradings.html')
     .map(page => page === 'index.html' ? '/' : '/' + page);
-  const oldPages = new Map([['11', 'about'], ['19', 'contact'], ['423', 'parachute-systems'], ['428', 'diving-equipments']]);
+  const oldPages = new Map([['11', 'about'], ['19', 'contact'], ['423', 'parachute-systems'], ['428', 'diving-equipments'],
+    ['430', 'inflatable-boats'], ['432', 'products'], ['15', 'our-policy']]);
   app.get('/', (req, res, next) => {
     const page = oldPages.get(req.query.page_id);
     if (page) return res.redirect(301, '/' + page + '.html');
     next();
   });
   for (const [from, to] of [['about-us', 'about'], ['contact', 'contact'], ['diving-equipments', 'diving-equipments'],
-    ['inflatable-boats', 'inflatable-boats'], ['other-tradings.html', 'products']]) {
+    ['inflatable-boats', 'inflatable-boats'], ['other-tradings.html', 'products'], ['other-tradings', 'products'],
+    ['our-products', 'products'], ['our-policy', 'our-policy'], ['parachute-systems', 'parachute-systems']]) {
     app.get('/' + from, (req, res) => res.redirect(301, '/' + to + '.html'));
   }
   app.get('/robots.txt', (req, res) => res.type('text').send(

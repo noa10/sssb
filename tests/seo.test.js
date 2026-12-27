@@ -19,6 +19,15 @@ test('public HTML and sitemap track published catalogue changes without client J
   assert.ok(sitemap.includes(origin + route));
   assert.doesNotMatch(sitemap, /reset-password|admin|index\.html|other-tradings|wrong.example/);
   await get('/other-tradings.html').expect(301).expect('Location', '/products.html');
+  for (const [source, target] of [
+    ['/?page_id=428', 'diving-equipments'], ['/?page_id=430', 'inflatable-boats'],
+    ['/?page_id=432', 'products'], ['/?page_id=15', 'our-policy'],
+    ['/our-policy/', 'our-policy'], ['/parachute-systems/', 'parachute-systems'],
+    ['/our-products/', 'products'], ['/other-tradings/', 'products']
+  ]) {
+    await get(source).expect(301).expect('Location', '/' + target + '.html');
+    await get('/' + target + '.html').expect(200);
+  }
   await get('/?page_id=423').expect(301).expect('Location', '/parachute-systems.html');
   await get('/diving-equipments/').expect(301).expect('Location', '/diving-equipments.html');
   const titles = new Set();
