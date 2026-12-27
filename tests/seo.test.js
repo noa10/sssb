@@ -30,6 +30,13 @@ test('public HTML and sitemap track published catalogue changes without client J
   }
   await get('/?page_id=423').expect(301).expect('Location', '/parachute-systems.html');
   await get('/diving-equipments/').expect(301).expect('Location', '/diving-equipments.html');
+  const forwarded = await get('/__ssr/products.html').expect(200);
+  assert.match(forwarded.text, /rel="canonical" href="https:\/\/example\.org\/products\.html"/);
+  await get('/__ssr/index.html').expect(200)
+    .expect('Content-Type', /text\/html/).expect(/rel="canonical" href="https:\/\/example\.org\/"/);
+  await get('/__ssr/other-tradings.html').expect(301).expect('Location', '/products.html');
+  await get('/__ssr/reset-password.html').expect('X-Robots-Tag', 'noindex').expect(200);
+  await get('/__ssr/missing.html').expect(404);
   const titles = new Set();
   const descriptions = new Set();
   for (const [, url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {

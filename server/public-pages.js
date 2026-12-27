@@ -118,16 +118,18 @@ module.exports = function publicPages(app, performance, { appOrigin: origin, pub
     res.type('application/xml').send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       paths.map(url => '<url><loc>' + ejs.escapeXML(origin + url) + '</loc></url>').join('\n') + '</urlset>');
   });
-  app.get('/' + reset, (req, res) => res.set('X-Robots-Tag', 'noindex').sendFile(path.join(publicDir, reset)));
+  app.get(['/' + reset, '/__ssr/' + reset], (req, res) => res.set('X-Robots-Tag', 'noindex').sendFile(path.join(publicDir, reset)));
 
   // Bound the cache and invalidate on published content changes, ignoring the request timestamp.
   const cache = new Map();
   let revision;
   let lastCatalogue;
   const templates = new Map();
-  app.get(['/', '/:page', '/products/:company/:slug'], async (req, res, next) => {
+  // Web servers can forward existing HTML files here without changing the public URL.
+  app.get(['/', '/:page', '/products/:company/:slug', '/__ssr/:page'], async (req, res, next) => {
     const { company: key, slug } = req.params;
     let page = req.params.page || 'index.html';
+    if (page === 'other-tradings.html') return res.redirect(301, '/products.html');
     if (!pages.has(page) || page === reset) return next();
     let catalogue;
     try {

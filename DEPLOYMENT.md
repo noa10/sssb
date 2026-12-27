@@ -209,7 +209,15 @@ Configure the same environment variables for a local disposable MariaDB database
 
 ## Search indexing
 
-Set APP_ORIGIN to the public HTTPS origin. Route /, all .html requests, /products/*, /robots.txt and /sitemap.xml through Express. In Plesk, check that static file handling does not serve the original HTML ahead of Node. Keep /assets/ available for static files. Restart Node after template, asset or registry changes to refresh cached HTML.
+Set APP_ORIGIN to the public HTTPS origin. Route /, all .html requests, /products/*, /robots.txt and /sitemap.xml through Express. In Plesk, check that static file handling does not serve the original HTML ahead of Node. Keep /assets/ available for static files. Restart Node after template, asset or registry changes to refresh cached HTML. On LiteSpeed-hosted Plesk staging, add these rules to the server-only public/.htaccess after its noindex header. The internal /__ssr/ target hands existing files to Express without changing the browser URL.
+
+```apache
+RewriteEngine On
+RewriteRule ^$ /__ssr/index.html [PT,L]
+RewriteRule ^[a-z0-9-]+\.html$ /__ssr/$0 [PT,L]
+```
+
+Do not add these rules to production until launch is approved. When configuring production, omit staging's X-Robots-Tag header. Express serves the canonical URL, catalogue links and optimized asset URLs from the forwarded request.
 
 Check the page source on a brand page for a canonical URL and published product links. Open one product and verify that its title, specifications and enquiry link appear in the HTML. Check /sitemap.xml for the production hostname before submitting it in Google Search Console. Keep staging behind access controls.
 
