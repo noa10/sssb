@@ -1,3 +1,9 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+const envPath = path.join(__dirname, '.env');
+if (fs.existsSync(envPath)) process.loadEnvFile(envPath);
+
 const { createPool } = require('./server/db');
 const { createApp } = require('./server/app');
 const { startRetention } = require('./server/retention');
