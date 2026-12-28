@@ -2069,6 +2069,7 @@ body.menu-open .mobile-scrim {
 
 .footer-contact p,
 .footer-contact a {
+  min-height: 24px;
   color: #a8bab4;
   font-size: 0.81rem;
   line-height: 1.7;

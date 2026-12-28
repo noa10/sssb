@@ -502,7 +502,7 @@
       '        <div class="chat-help-links">',
       '          <a class="chat-help-link chat-email" href="mailto:info@semenanjungselatan.com">info@semenanjungselatan.com</a>',
       '          <a class="chat-help-link chat-phone" href="tel:+6072352330"><span class="contact-person">Siti Farina</span><span>+60 7-235 2330</span></a>',
-      '          <a class="chat-help-link chat-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp <span class="chat-external">(opens a new tab)</span></a>',
+      '          <a class="chat-help-link chat-whatsapp" target="_blank" rel="noopener noreferrer">Open WhatsApp <span class="chat-external">(opens a new tab)</span></a>',
       '          <a class="chat-help-link" href="/contact.html">Contact page</a>',
       '        </div>',
       '        <div class="chat-help-note"><strong>Privacy</strong><p>Chat messages are no longer available 30 days after a chat starts. Contact details and quotation requests are retained so our team can follow up.</p><a href="/privacy.html">Read the privacy policy</a></div>',
@@ -634,6 +634,7 @@
     var quotationBack = widget.querySelector(".chat-quotation-actions .chat-quotation-back");
     var emailLink = widget.querySelector(".chat-email");
     var whatsappLink = widget.querySelector(".chat-whatsapp");
+    whatsappLink.remove();
     var isOpen = false;
     var isFullscreen = false;
     var preferredWidth = 420;
@@ -1727,8 +1728,7 @@
 
     function updateContactConfig() {
       var sequence = ++configSequence;
-      whatsappLink.hidden = true;
-      whatsappLink.removeAttribute("href");
+      whatsappLink.remove();
       requestJSON("/api/public/config").then(function (config) {
         if (sequence !== configSequence) return;
         if (config && typeof config.chatWelcome === "string" && config.chatWelcome.trim()) {
@@ -1740,8 +1740,6 @@
           emailLink.href = "mailto:" + config.contactEmail;
           emailLink.textContent = config.contactEmail;
         }
-        whatsappLink.hidden = true;
-        whatsappLink.removeAttribute("href");
         if (!config || typeof config.whatsappUrl !== "string") return;
         try {
           var url = new URL(config.whatsappUrl);
@@ -1749,7 +1747,7 @@
               /^\/\d+$/.test(url.pathname) && !url.search && !url.hash &&
               !url.username && !url.password && !url.port) {
             whatsappLink.href = url.href;
-            whatsappLink.hidden = false;
+            widget.querySelector(".chat-phone").after(whatsappLink);
           }
         } catch (error) {
           // Ignore invalid optional contact links.
@@ -1757,8 +1755,6 @@
       }).catch(function () {
         if (sequence !== configSequence) return;
         // The known email and phone remain available if configuration cannot load.
-        whatsappLink.hidden = true;
-        whatsappLink.removeAttribute("href");
       });
     }
 
