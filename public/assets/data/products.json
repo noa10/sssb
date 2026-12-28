@@ -1541,11 +1541,11 @@
         "name": "Diver Propulsion Craft",
         "type": "Surface and sub-surface diver transport craft",
         "image": "seacraft-dpc.png",
-        "summary": "A lightweight, long-range diver propulsion craft for surface and submerged transport. The DPC can carry up to six combat divers, tow cargo pods and operate as a small surface craft or as a fully submerged SDV to 100 m.",
+        "summary": "A lightweight, long-range diver propulsion craft for surface and submerged transport. The DPC can carry up to six combat divers, tow cargo pods and operate as a small surface craft or as a fully submerged SDV to 80 m.",
         "specs": [
           [
             "Maximum depth",
-            "100 m"
+            "80 m"
           ],
           [
             "Static thrust",
@@ -1565,7 +1565,7 @@
           "Twin independent thrusters that can also be used as DPVs",
           "Integrated ENC3M navigation and Direction Hold assistance",
           "Tool-free modular assembly and disassembly",
-          "Designed for surface use and submerged operations to 100 m"
+          "Designed for surface use and submerged operations to 80 m"
         ],
         "source": "https://seacraft.eu/products/military-and-special/diver-propulsion-craft/"
       },
@@ -2234,23 +2234,15 @@
         "type": "Remote extraction parachute jettison system",
         "image": "fxc-extraction-jettison.jpg",
         "photo": true,
-        "summary": "A remotely operated Generation III system for jettisoning a malfunctioning extraction parachute during cargo aerial delivery. It allows the loadmaster to clear the parachute from the cabin without moving behind the load or cutting the extraction lines by hand.",
+        "summary": "A remotely operated system for jettisoning a malfunctioning extraction parachute during cargo aerial delivery. It allows the loadmaster to clear the parachute from the cabin without moving behind the load or cutting the extraction lines by hand.",
         "specs": [
           [
             "System",
-            "Extraction Parachute Jettison System (EPJS), Generation III"
+            "Extraction Parachute Jettison System (EPJS)"
           ],
           [
             "Platform",
             "Type V"
-          ],
-          [
-            "Control box part no.",
-            "811-00457"
-          ],
-          [
-            "Jettison device part no.",
-            "811-00414"
           ],
           [
             "Power",
@@ -2272,7 +2264,7 @@
         "features": [
           "Remote jettison of malfunctioning extraction parachutes",
           "Loadmaster can jettison from the cabin without moving behind the load",
-          "Generation III control box and extraction parachute jettison device",
+          "Control box and extraction parachute jettison device",
           "No aircraft modification required",
           "One unit per cargo pallet",
           "Designed for rapid, safe cargo delivery recovery"
@@ -2930,7 +2922,7 @@
         "type": "Premium rigid inflatable powerboat",
         "image": "zodiac-x10cc.webp",
         "photo": true,
-        "summary": "The largest boat built by Zodiac, combining a 20-person maximum capacity with a double saloon, cabin berth and bathroom. Twin Mercury outboards of up to 2 × 450 HP give a top speed of 57 knots with seven people and a range of around 250 nautical miles.",
+        "summary": "The largest boat built by Zodiac, combining a 20-person maximum capacity with a double saloon, cabin berth and bathroom. Zodiac reports 60 knots with seven people aboard and twin 400 HP Mercury engines. Maximum rated power is 2 × 450 HP.",
         "specs": [
           [
             "Length",
@@ -2962,7 +2954,7 @@
           "Double saloon convertible to a double sundeck",
           "Cabin with berth and bathroom",
           "Twin Mercury outboard configurations",
-          "Top speed of 57 knots with seven people on board",
+          "Tested at 60 knots with twin 400 HP engines and seven people aboard",
           "Range of around 250 nautical miles"
         ],
         "source": "https://www.zodiac-nautic.com/en/boats/x-10cc/"
