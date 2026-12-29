@@ -34,7 +34,6 @@ function render(html, origin, route, catalogue, company, product, optimize) {
         {
           '@type': 'LocalBusiness', '@id': canonical + '#hq', name: graph[0].name,
           address: graph[0].address, telephone: graph[0].telephone, url: canonical,
-          description: 'Meetings at HQ are by appointment only. Walk-ins can arrange a later meeting.',
           openingHoursSpecification: {
             '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
             opens: '09:00', closes: '17:00'
