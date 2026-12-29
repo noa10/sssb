@@ -356,6 +356,11 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
     await limit(`quotation:customer:${account.id}`, 30, 3600);
     try {
       const result = await submitQuotation(pool, account.id, row.id, payload);
+      if (!result.duplicate && settings.production && settings.appOrigin === 'https://www.semenanjungselatan.com') {
+        void mailer.sendQuotation(result.quotation).catch(() => {
+          console.error('Quotation notification failed for request %s', result.quotation.id);
+        });
+      }
       const response = { ok: true, quotation: result.quotation };
       if (result.duplicate) response.duplicate = true;
       res.status(result.duplicate ? 200 : 201).json(response);

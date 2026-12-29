@@ -4,6 +4,25 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createMailer, smtpConfig } = require('../server/mail');
 
+test('quotation mail goes only to sales with the buyer as reply-to', async (t) => {
+  const sent = [];
+  t.mock.method(require('nodemailer'), 'createTransport', () => ({
+    sendMail: async message => sent.push(message)
+  }));
+  const mailer = createMailer({ SMTP_URL: 'smtps://user:pass@mail.example.com:465' });
+  await mailer.sendQuotation({
+    id: '42', productName: 'MC-4', quantity: 2, message: 'Details\nBcc: other@example.com',
+    contact: { name: 'Buyer', email: 'buyer@example.com', phone: '12345' }
+  });
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'info@semenanjungselatan.com');
+  assert.deepEqual(sent[0].replyTo, { address: 'buyer@example.com' });
+  assert.equal(sent[0].bcc, undefined);
+  assert.match(sent[0].subject, /#42/);
+  assert.match(sent[0].text, /MC-4\nQuantity: 2/);
+  assert.doesNotMatch(sent[0].text, /undefined|null/);
+});
+
 test('SMTP_URL is converted to hardened transport options', () => {
   const config = smtpConfig({ SMTP_URL: 'smtps://user:p%40ss@mail.example.com:465' });
   assert.equal(config.host, 'mail.example.com');

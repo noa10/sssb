@@ -83,6 +83,32 @@ function createMailer(env = process.env, logger = console) {
     return transport;
   }
 
+  async function sendQuotation(request) {
+    const smtp = getTransport();
+    if (!smtp) throw new Error('Quotation SMTP is not configured');
+    const { contact } = request;
+    const fields = [
+      ['Product', request.productName], ['Manufacturer', request.companyName],
+      ['Quantity', request.quantity], ['Required by', request.requiredBy],
+      ['Delivery location', request.deliveryLocation], ['Procurement route', request.procurementRouteLabel],
+      ['Enquiry type', request.enquiryTypeLabel], ['Country', request.country],
+      ['City', request.city], ['Postal code', request.postalCode],
+      ['Navigation area', request.navigationArea], ['Region', request.region],
+      ['Contact', contact.name], ['Organisation', contact.company],
+      ['Email', contact.email], ['Phone', contact.phone], ['Message', request.message]
+    ];
+    const subject = 'New quotation request #' + request.id;
+    const details = fields.filter(([, value]) => value != null && value !== '')
+      .map(([label, value]) => label + ': ' + value);
+    await smtp.sendMail({
+      from,
+      to: 'info@semenanjungselatan.com',
+      replyTo: { address: contact.email },
+      subject,
+      text: [subject, '', ...details, '', 'Staff dashboard: https://www.semenanjungselatan.com/admin'].join('\n')
+    });
+  }
+
   async function sendPasswordReset({ to, resetUrl, expiresMinutes = 30 }) {
     const subject = 'Reset your Semenanjung Selatan chat password';
     const text = [
@@ -132,6 +158,7 @@ function createMailer(env = process.env, logger = console) {
 
   return {
     configured: Boolean(transportConfig),
+    sendQuotation,
     sendPasswordReset
   };
 }
