@@ -23,14 +23,14 @@ function entries(d){return [...d.querySelectorAll('#product-directory .product-d
 function expectLinks(d,file){
   const page=d.body.dataset.page,brand=d.body.dataset.company;
   const expected=payload.companies.filter(c=>brand?c.key===brand:page==='products'||c.category===page)
-    .flatMap(c=>c.products.map(p=>profiles[c.key].url+'#'+p.key));
+    .flatMap(c=>c.products.map(p=>'/'+c.key+'#'+p.key));
   const links=entries(d);
   assert.deepEqual(links.map(a=>a.getAttribute('href')).sort(),expected.sort(),file);
   assert.equal(new Set(links.map(a=>a.getAttribute('href'))).size,links.length);
   for(const a of links){
     assert.ok(a.getAttribute('aria-label'),file);
     const [f,id]=a.getAttribute('href').split('#');
-    const html=fs.readFileSync(path.join(root,f),'utf8');
+    const html=fs.readFileSync(path.join(root,profiles[f.slice(1)].url),'utf8');
     assert.ok(html.includes('id="'+id+'"'),a.href);
   }
 }
@@ -63,7 +63,7 @@ test('all eleven routes render only a grouped directory and retain existing main
       assert.deepEqual(cats.sort(),expected.sort());
       for(const a of entries(d)){
         const [f,id]=a.getAttribute('href').split('#');
-        const company=payload.companies.find(c=>profiles[c.key].url===f);
+        const company=payload.companies.find(c=>'/'+c.key===f);
         const product=company.products.find(p=>p.key===id);
         assert.equal(a.querySelector('.product-directory-meta'),a.lastElementChild);
         const meta=a.querySelector('.product-directory-meta');
@@ -146,12 +146,12 @@ test('Seacraft brochure names agree with stable card headings, directory links a
   }
   update(payload);
   for(const [id,name] of Object.entries(names)){
-    const a=entries(d).find(a=>a.getAttribute('href')==='seacraft.html#'+id);
+    const a=entries(d).find(a=>a.getAttribute('href')==='/seacraft#'+id);
     assert.equal(a.querySelector('.product-directory-name').textContent,name);
     assert.ok(a.getAttribute('aria-label').includes(name));
   }
   assert.doesNotMatch(d.querySelector('#enc3 .product-detail-type').textContent,/Electronic navigation console/i);
-  assert.doesNotMatch(entries(d).find(a=>a.getAttribute('href')==='seacraft.html#enc3').querySelector('.product-directory-meta')?.textContent||'',/Electronic navigation console/i);
+  assert.doesNotMatch(entries(d).find(a=>a.getAttribute('href')==='/seacraft#enc3').querySelector('.product-directory-meta')?.textContent||'',/Electronic navigation console/i);
   dom.window.close();
 });
 

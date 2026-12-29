@@ -70,7 +70,7 @@
         rows.forEach(function (e) {
           var li = el('li');
           var a = el('a', undefined, 'product-directory-card');
-          a.href = routes[e.company.key] + '#' + encodeURIComponent(e.product.key);
+          a.href = '/' + e.company.key + '#' + encodeURIComponent(e.product.key);
           a.setAttribute('aria-label', e.company.name + ' ' + e.product.name);
           var media = el('div', undefined, 'product-directory-thumb');
           var thumb = imageUrl(e.product.imageUrl);

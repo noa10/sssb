@@ -766,7 +766,7 @@ function createApp({ pool, provider = createProvider(), env = process.env, maile
   const siteRoot = settings.publicDir;
   app.use('/assets', express.static(path.join(siteRoot, 'assets'), { dotfiles: 'deny', index: false, fallthrough: false, maxAge: '1h' }));
   require('./public-pages')(app, performance, settings, ALLOWED_PAGES);
-  app.get(['/fxc-sports.html', '/ballenger-international.html'], (req, res) => res.redirect(301, '/fxc.html'));
+  app.get(['/fxc-sports.html', '/ballenger-international.html'], (req, res) => res.redirect(301, '/fxc'));
   app.use((req, res) => res.status(404).json({ error: 'Not found.' }));
   app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);

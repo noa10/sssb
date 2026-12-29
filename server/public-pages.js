@@ -6,7 +6,7 @@ const { createHash } = require('node:crypto');
 const { JSDOM } = require('jsdom');
 const ejs = require('ejs');
 const createRenderer = require('../public/assets/js/catalogue');
-const { productPath } = createRenderer({}, true);
+const { productPath, pagePath, productSlug } = createRenderer({}, true);
 const detail = ejs.compile(fs.readFileSync(path.join(__dirname, 'views/product.ejs'), 'utf8'));
 
 function render(html, origin, route, catalogue, company, product, optimize) {
@@ -29,9 +29,9 @@ function render(html, origin, route, catalogue, company, product, optimize) {
       document.querySelector('script[src*="product-comparison.js"]')?.remove();
       const category = catalogue.categories.find(item => item.id === company.category);
       const crumbs = [
-        { name: 'Home', path: '/' }, { name: 'Products', path: '/products.html' },
-        { name: category.name, path: '/' + category.url },
-        { name: company.name, path: '/' + company.url }, { name: product.name, path: route }
+        { name: 'Home', path: '/' }, { name: 'Products', path: '/products' },
+        { name: category.name, path: pagePath(category.url) },
+        { name: company.name, path: pagePath(company.url) }, { name: product.name, path: route }
       ];
       const card = renderer.productArticle(product, company, 0);
       const heading = card.querySelector('h3');
@@ -80,6 +80,10 @@ function render(html, origin, route, catalogue, company, product, optimize) {
       });
     }
     renderer.hydrate(catalogue);
+    for (const link of document.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      link.setAttribute('href', href.replace(/^\/?([a-z0-9-]+\.html)(?=[?#]|$)/, (_, file) => pagePath(file)));
+    }
     if (route === '/') document.querySelector('main img[src*="hero-beach"]')?.setAttribute('fetchpriority', 'high');
     for (const image of document.querySelectorAll('footer img, main img[loading="lazy"]')) {
       image.setAttribute('loading', 'lazy');
@@ -103,18 +107,25 @@ function render(html, origin, route, catalogue, company, product, optimize) {
 module.exports = function publicPages(app, performance, { appOrigin: origin, publicDir, ga4 }, pages) {
   const reset = 'reset-password.html';
   const routes = [...pages].filter(page => page !== reset && page !== 'other-tradings.html')
-    .map(page => page === 'index.html' ? '/' : '/' + page);
+    .map(pagePath);
+  const templatesByRoute = new Map([...pages].filter(file => file !== reset && file !== 'other-tradings.html')
+    .map(file => [pagePath(file), file]));
+  function redirect(req, res, target) {
+    const query = new URLSearchParams(req.query);
+    query.delete('page_id');
+    return res.redirect(301, target + (query.size ? '?' + query : ''));
+  }
   const oldPages = new Map([['11', 'about'], ['19', 'contact'], ['423', 'parachute-systems'], ['428', 'diving-equipments'],
     ['430', 'inflatable-boats'], ['432', 'products'], ['15', 'our-policy']]);
   app.get('/', (req, res, next) => {
     const page = oldPages.get(req.query.page_id);
-    if (page) return res.redirect(301, '/' + page + '.html');
+    if (page) return redirect(req, res, pagePath(page + '.html'));
     next();
   });
-  for (const [from, to] of [['about-us', 'about'], ['contact', 'contact'], ['diving-equipments', 'diving-equipments'],
+  for (const [from, to] of [['about-us', 'about'], ['diving-equipments', 'diving-equipments'],
     ['inflatable-boats', 'inflatable-boats'], ['other-tradings.html', 'products'], ['other-tradings', 'products'],
-    ['our-projects', 'about'], ['our-products', 'products'], ['our-policy', 'our-policy'], ['parachute-systems', 'parachute-systems']]) {
-    app.get('/' + from, (req, res) => res.redirect(301, '/' + to + '.html'));
+    ['our-projects', 'about'], ['our-products', 'products'], ['parachute-systems', 'parachute-systems']]) {
+    app.get('/' + from, (req, res) => redirect(req, res, pagePath(to + '.html')));
   }
   app.get('/robots.txt', (req, res) => res.type('text').send(
     'User-agent: *\nAllow: /\n' + (res.locals.noIndex ? '' : 'Sitemap: ' + origin + '/sitemap.xml\n')
@@ -136,9 +147,13 @@ module.exports = function publicPages(app, performance, { appOrigin: origin, pub
   // Web servers can forward existing HTML files here without changing the public URL.
   app.get(['/', '/:page', '/products/:company/:slug', '/__ssr/:page'], async (req, res, next) => {
     const { company: key, slug } = req.params;
-    let page = req.params.page || 'index.html';
-    if (page === 'other-tradings.html') return res.redirect(301, '/products.html');
+    const clean = templatesByRoute.get(req.path.replace(/\/$/, ''));
+    let page = clean || req.params.page || 'index.html';
+    if (page === 'other-tradings.html') return redirect(req, res, '/products');
     if (!pages.has(page) || page === reset) return next();
+    if (!slug && req.path !== pagePath(page) && req.path !== '/__ssr/index.html') {
+      return redirect(req, res, pagePath(page));
+    }
     let catalogue;
     try {
       catalogue = await performance.catalogue();
@@ -147,10 +162,11 @@ module.exports = function publicPages(app, performance, { appOrigin: origin, pub
       return res.set('Cache-Control', 'no-store').sendFile(path.join(publicDir, page));
     }
     const company = catalogue.companies.find(c => c.key === key);
-    const product = company?.products.find(p => p.key === slug);
+    const product = company?.products.find(p => p.key === slug || productSlug(key, p.key) === slug);
     if (slug && !product) return next();
     if (product) page = company.url;
-    const route = product ? productPath(company, product) : page === 'index.html' ? '/' : '/' + page;
+    const route = product ? productPath(company, product) : pagePath(page);
+    if (product && req.path !== route) return redirect(req, res, route);
     if (lastCatalogue !== catalogue) {
       const hash = createHash('sha256').update(JSON.stringify(catalogue.companies)).digest('hex');
       if (revision !== hash) cache.clear();

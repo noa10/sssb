@@ -223,9 +223,13 @@ function knowledgeContent(product) {
   return content;
 }
 
+const { models } = require('../public/assets/js/catalogue')({}, true);
+const reservedPaths = new Set([...models].map(([key, slug]) => key.split('/')[0] + '/' + slug));
+
 async function uniqueSlug(conn, companyId, base) {
   for (let index = 1; index <= 50; index += 1) {
     const slug = index === 1 ? base : `${base.slice(0, 80 - String(index).length - 1)}-${index}`;
+    if (reservedPaths.has(companyId + '/' + slug)) continue;
     const [rows] = await conn.execute('SELECT id FROM catalogue_products WHERE company_id=? AND slug=? LIMIT 1', [companyId, slug]);
     if (!rows.length) return slug;
   }
@@ -285,7 +289,7 @@ function publicProduct(row, company) {
     photo: Boolean(Number(row.photo)),
     sourceUrl: safeHttpsUrl(row.manufacturer_source) || null,
     pageUrl: meta.pageUrl(row.company_id, row.slug),
-    enquiryUrl: `/contact.html?company=${encodeURIComponent(row.company_id)}&product=${encodeURIComponent(row.slug)}#enquiry`
+    enquiryUrl: `/contact?company=${encodeURIComponent(row.company_id)}&product=${encodeURIComponent(row.slug)}#enquiry`
   };
 }
 

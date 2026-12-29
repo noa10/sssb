@@ -474,7 +474,7 @@
       '        <button class="chat-send" type="submit" aria-label="Send message"><svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 4 16 8-16 8 2-8-2-8Zm2 8h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>',
       '      </form>',
       '      <div class="chat-conversation-actions"><button class="chat-quotation-open" type="button" aria-controls="sssb-chat-quotation" aria-describedby="sssb-quotation-start-hint" aria-expanded="false">Request a quotation</button><p class="chat-quotation-start-hint" id="sssb-quotation-start-hint" hidden>Send a message to start your chat before requesting a quotation.</p></div>',
-      '      <p class="chat-legal chat-conversation-legal">By chatting with us, you agree to our <a href="/privacy.html">Privacy Policy</a>.</p>',
+      '      <p class="chat-legal chat-conversation-legal">By chatting with us, you agree to our <a href="/privacy">Privacy Policy</a>.</p>',
       '    </div>',
       '    <section class="chat-archive chat-view" id="sssb-chat-archive" aria-labelledby="sssb-archive-title" hidden>',
       '      <div class="chat-view-heading"><span class="chat-view-spacer" aria-hidden="true"></span><h3 class="chat-view-title" id="sssb-archive-title" tabindex="-1">Messages</h3><div class="chat-view-actions">',
@@ -485,7 +485,7 @@
       '        <div class="chat-archive-empty" hidden><svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><strong>No messages</strong><p class="chat-archive-empty-detail">Your conversations will appear here.</p></div>',
       '        <ul class="chat-archive-list"></ul>',
       '        <button class="chat-archive-ask" type="button">Ask a question</button>',
-      '        <p class="chat-legal">By starting a chat, you agree to our <a href="/privacy.html">Privacy Policy</a>. Messages are no longer available 30 days after the chat starts. Please do not share sensitive, confidential or classified information.</p>',
+      '        <p class="chat-legal">By starting a chat, you agree to our <a href="/privacy">Privacy Policy</a>. Messages are no longer available 30 days after the chat starts. Please do not share sensitive, confidential or classified information.</p>',
       '      </div>',
       '      <div class="chat-archive-transcript" hidden>',
       '        <button class="chat-archive-back" type="button">Back to messages</button>',
@@ -504,9 +504,9 @@
       '          <a class="chat-help-link chat-email" href="mailto:info@semenanjungselatan.com">info@semenanjungselatan.com</a>',
       '          <a class="chat-help-link chat-phone" href="tel:+6072352330"><span class="contact-person">Siti Farina</span><span>+60 7-235 2330</span></a>',
       '          <a class="chat-help-link chat-whatsapp" target="_blank" rel="noopener noreferrer">Open WhatsApp <span class="chat-external">(opens a new tab)</span></a>',
-      '          <a class="chat-help-link" href="/contact.html">Contact page</a>',
+      '          <a class="chat-help-link" href="/contact">Contact page</a>',
       '        </div>',
-      '        <div class="chat-help-note"><strong>Privacy</strong><p>Chat messages are no longer available 30 days after a chat starts. Contact details and quotation requests are retained so our team can follow up.</p><a href="/privacy.html">Read the privacy policy</a></div>',
+      '        <div class="chat-help-note"><strong>Privacy</strong><p>Chat messages are no longer available 30 days after a chat starts. Contact details and quotation requests are retained so our team can follow up.</p><a href="/privacy">Read the privacy policy</a></div>',
       '      </div>',
       '    </section>',
       '    <section class="chat-quotation" id="sssb-chat-quotation" aria-labelledby="sssb-quotation-title" hidden>',
@@ -2205,10 +2205,10 @@
       var link = event.target.closest(".product-detail-actions a[href]");
       if (!link || link.hasAttribute("download") || (link.target && link.target.toLowerCase() !== "_self")) return;
       var destination = new URL(link.href, window.location.href);
-      var contact = new URL("/contact.html", window.location.href);
+      var contact = new URL("/contact", window.location.href);
       var company = destination.searchParams.get("company") || "";
       var product = destination.searchParams.get("product") || "";
-      if (destination.origin !== window.location.origin || destination.pathname !== contact.pathname || !company || !product) return;
+      if (destination.origin !== window.location.origin || destination.pathname.replace(/\.html$/, "") !== contact.pathname || !company || !product) return;
       var key = company + "/" + product;
       var label = Object.prototype.hasOwnProperty.call(catalogue, key) ? catalogue[key] : "";
       if (!label) {

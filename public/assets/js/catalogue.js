@@ -22,11 +22,11 @@
   }
 
   function companyByPage(companies, href) {
-    return companies.find(function (company) { return company.url === href; }) || null;
+    return companies.find(function (company) { return company.url === href || pagePath(company.url) === href; }) || null;
   }
 
   function categoryByPage(categories, href) {
-    return categories.find(function (category) { return category.url === href; }) || null;
+    return categories.find(function (category) { return category.url === href || pagePath(category.url) === href; }) || null;
   }
 
   function updateHeaderCounts(catalogue) {
@@ -484,11 +484,31 @@
     if (!server) document.dispatchEvent(new CustomEvent('sssb:catalogue', { detail: catalogue }));
   }
 
-  function productPath(company, product) {
-    return '/products/' + encodeURIComponent(company.key) + '/' + encodeURIComponent(product.key);
+  const pageNames = new Map([
+    ['index.html', '/'], ['diving-equipments.html', '/diving-systems'],
+    ['inflatable-boats.html', '/marine-craft-systems'], ['parachute-systems.html', '/airborne-system'],
+    ['other-tradings.html', '/products']
+  ]);
+
+  function pagePath(page) {
+    return pageNames.get(page) || '/' + page.replace(/\.html$/, '');
   }
 
-  if (server) return { hydrate, productArticle, productPath };
+  const models = new Map([
+    ['jfd/stealth-cc', 'stealth-cdlse'], ['seacraft/future-1000', 'future-bx1000'],
+    ['seacraft/ghost-2000', 'ghost-bx2000'], ['fxc/model-12000', '12000-25'],
+    ['safe-at-sea/grx', 'guardrunnerx']
+  ]);
+
+  function productSlug(company, key) {
+    return models.get(company + '/' + key) || key;
+  }
+
+  function productPath(company, product) {
+    return '/products/' + encodeURIComponent(company.key) + '/' + encodeURIComponent(productSlug(company.key, product.key));
+  }
+
+  if (server) return { hydrate, productArticle, productPath, productSlug, pagePath, models };
 
   var controller = new AbortController();
   var timer = setTimeout(function () { controller.abort(); }, 5000);

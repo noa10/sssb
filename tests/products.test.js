@@ -283,7 +283,7 @@ test('the public catalogue exposes only published products and strips rich-text 
   assert.equal(jfd.products[0].imageUrl, '/assets/img/companies/jfd-logo.jpg');
   assert.equal(jfd.products[0].descriptionHtml, '<p>Public <em>description</em>.</p>');
   assert.equal(jfd.products[0].pageUrl, '/jfd.html#published-product');
-  assert.equal(jfd.products[0].enquiryUrl, '/contact.html?company=jfd&product=published-product#enquiry');
+  assert.equal(jfd.products[0].enquiryUrl, '/contact?company=jfd&product=published-product#enquiry');
   assert.equal(catalogue.categories.find((category) => category.id === 'diving').productCount, 1);
 });
 
@@ -295,7 +295,7 @@ test('Shark Marine products are published in the diving catalogue', async () => 
   const diving = catalogue.categories.find((category) => category.id === 'diving');
   assert.equal(shark.productCount, 1);
   assert.equal(shark.products[0].pageUrl, '/shark-marine.html#example-system');
-  assert.equal(shark.products[0].enquiryUrl, '/contact.html?company=shark-marine&product=example-system#enquiry');
+  assert.equal(shark.products[0].enquiryUrl, '/contact?company=shark-marine&product=example-system#enquiry');
   assert.ok(diving.companyKeys.includes('shark-marine'));
   assert.equal(diving.companyCount, 4);
   assert.equal(diving.productCount, 1);

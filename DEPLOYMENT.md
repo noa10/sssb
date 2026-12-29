@@ -107,7 +107,7 @@ The request stores a snapshot of the account contact details and survives the 30
 
 ## Import the website catalogue
 
-Legacy installs may still have Ballenger International (Sports) data (`scripts/migrate-fxc-sports.js` predates the FXC merge). Ballenger Sports, FXC (Sports) and FXC (Military) are now combined under the single `fxc` company (`FXC (Military & Sports)`, page `fxc.html`). Remove any stale static copy of `fxc-sports.html` or `ballenger-international.html` so the app can redirect old links with 301 to `/fxc.html`, and reconcile `catalogue_products` / `knowledge_catalogue_imports` rows with `company_id = 'fxc-sports'` to `company_id = 'fxc'` before running catalogue import or backfill. Restart the app and verify that `/api/catalogue` lists all 22 FXC products under `fxc`.
+Legacy installs may still have Ballenger International (Sports) data (`scripts/migrate-fxc-sports.js` predates the FXC merge). Ballenger Sports, FXC (Sports) and FXC (Military) are now combined under the single `fxc` company (`FXC (Military & Sports)`, page `fxc.html`). Remove any stale static copy of `fxc-sports.html` or `ballenger-international.html` so the app can redirect old links with 301 to `/fxc`, and reconcile `catalogue_products` / `knowledge_catalogue_imports` rows with `company_id = 'fxc-sports'` to `company_id = 'fxc'` before running catalogue import or backfill. Restart the app and verify that `/api/catalogue` lists all 22 FXC products under `fxc`.
 
 The importer converts `public/assets/data/products.json` into individual published product entries and company profiles, with source attribution. It does not import brochure PDFs, prices, stock, or unverified company certifications. Review the catalogue and manufacturer sources before exposing the assistant publicly; specifications may change and the catalogue's verification date applies to the entire catalogue.
 
@@ -213,6 +213,8 @@ Set APP_ORIGIN to the public HTTPS origin. Route /, all .html requests, /product
 
 ```apache
 RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
 RewriteRule ^$ /__ssr/index.html [PT,L]
 RewriteRule ^[a-z0-9-]+\.html$ /__ssr/$0 [PT,L]
 ```

@@ -110,7 +110,7 @@
   function appendProduct(container, product, doc, base) {
     if (!product || typeof product.name !== "string" || typeof product.url !== "string" ||
         !/^\/[a-z0-9-]+\.html#[a-z0-9-]+$/.test(product.url)) return;
-    var url = safeUrl(product.url, base);
+    var url = safeUrl(product.url.replace(".html#", "#"), base);
     if (!url || url.origin !== new URL(base).origin) return;
     var card = doc.createElement("article");
     card.className = "chat-product";

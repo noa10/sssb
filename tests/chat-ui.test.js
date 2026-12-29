@@ -29,7 +29,7 @@ async function waitFor(predicate) {
   }
 }
 
-function createChat(url = 'https://example.test/contact.html?company=jfd&product=shadow', options = {}) {
+function createChat(url = 'https://example.test/contact?company=jfd&product=shadow', options = {}) {
   const dom = new JSDOM(options.html || '<!doctype html><html><head></head><body data-page="contact"><input id="outside-chat"></body></html>', {
     url,
     runScripts: 'outside-only'
@@ -148,7 +148,7 @@ test('dynamically published products open their own prefilled enquiry', async (t
   const catalogue = {
     companies: [{ key: 'jfd', name: 'JFD (Military)', url: 'jfd.html', productCount: 1, products: [{
       key: 'new-product', name: 'New Product', type: 'Equipment', summary: 'Published product', specs: [], features: [],
-      enquiryUrl: '/contact.html?company=jfd&product=new-product#enquiry'
+      enquiryUrl: '/contact?company=jfd&product=new-product#enquiry'
     }] }],
     categories: [], totals: { categories: 0, companies: 1, products: 1 }
   };
@@ -395,7 +395,7 @@ test('forgot password mode sends a recovery request and returns to sign-in', asy
   const state = { signedIn: false, conversation: null, messages: [] };
   let forgotPayload = null;
   const message = 'If an account exists for that email, a password reset link has been sent. Check your inbox and spam folder.';
-  const chat = createChat('https://example.test/contact.html', {
+  const chat = createChat('https://example.test/contact', {
     state,
     intercept: (url, requestOptions) => {
       if (url === '/api/customer/password/forgot') {
@@ -433,7 +433,7 @@ test('signing out clears contact-page enquiry context before another account sig
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }
   ] }] };
   const state = { signedIn: true, customer, conversation: { id: previousId }, messages: [welcome] };
-  const chat = createChat('https://example.test/contact.html?company=jfd&product=shadow', {
+  const chat = createChat('https://example.test/contact?company=jfd&product=shadow', {
     state, intercept: (url) => {
       if (url === '/api/catalogue') return response(catalogue);
       if (url === '/api/chat/current') return state.signedIn
@@ -476,7 +476,7 @@ test('a contact-page enquiry does not preselect its product in a later unrelated
     { key: 'shadow', name: 'Shadow' }, { key: 'enforcer', name: 'Enforcer' }
   ] }] };
   const state = { conversation: { id: previousId }, messages: [welcome] };
-  const chat = createChat('https://example.test/contact.html?company=jfd&product=shadow', {
+  const chat = createChat('https://example.test/contact?company=jfd&product=shadow', {
     state, intercept: (url) => url === '/api/catalogue' ? response(catalogue) : undefined
   });
   t.after(() => chat.dom.window.close());
@@ -497,7 +497,7 @@ test('a late contact-page catalogue response cannot restore context in an unrela
     { key: 'jfd', name: 'JFD (Military)', products: [{ key: 'enforcer', name: 'Enforcer' }] }
   ] };
   const state = { conversation: { id: previousId }, messages: [welcome] };
-  const chat = createChat('https://example.test/contact.html?company=example&product=new', {
+  const chat = createChat('https://example.test/contact?company=example&product=new', {
     state, intercept: (url) => url === '/api/catalogue' ? response(catalogue) : undefined
   });
   t.after(() => chat.dom.window.close());
@@ -552,7 +552,7 @@ test('a product enquiry remains available in a new chat while both drafts are pr
 });
 
 test('a new-chat draft receives a product added by a later catalogue response', async (t) => {
-  const chat = createChat('https://example.test/contact.html?company=example&product=new');
+  const chat = createChat('https://example.test/contact?company=example&product=new');
   t.after(() => chat.dom.window.close());
   await openChat(chat);
   chat.find('.chat-archive-ask').click();
@@ -572,7 +572,7 @@ test('direct chamber enquiry links retain the product when the catalogue API is 
     for (const signedIn of [true, false]) {
       const slug = `${model.toLowerCase()}-transport-chamber`;
       const state = { conversation: signedIn ? { id: previousId } : null, messages: signedIn ? [welcome] : [], signedIn };
-      const chat = createChat(`https://example.test/contact.html?company=jfd&product=${slug}#enquiry`, {
+      const chat = createChat(`https://example.test/contact?company=jfd&product=${slug}#enquiry`, {
         state, intercept: (url) => url === '/api/catalogue' ? response({ error: 'Unavailable' }, 503) : undefined
       });
       t.after(() => chat.dom.window.close());
@@ -614,7 +614,7 @@ test('open chat restores the latest active message after reload and page navigat
   await openChat(first);
   assert.deepEqual(savedStorage(first), { 'sssb-chat-open': '1' });
 
-  for (const url of ['https://example.test/contact.html', 'https://example.test/about.html']) {
+  for (const url of ['https://example.test/contact', 'https://example.test/about.html']) {
     const chat = createChat(url, { state: first.state, storage: savedStorage(first), focusOutside: true, scrollHeight: 900 });
     t.after(() => chat.dom.window.close());
     await waitFor(() => !chat.find('.chat-conversation').hidden && chat.find('.chat-messages').textContent.includes('The latest answer'));
@@ -760,7 +760,7 @@ test('restoring over a draft keeps checking for a pending reply', async (t) => {
 });
 
 test('contact enquiry links still open the chat on a fresh page', async (t) => {
-  const chat = createChat('https://example.test/contact.html#enquiry');
+  const chat = createChat('https://example.test/contact#enquiry');
   t.after(() => chat.dom.window.close());
   await waitFor(() => chat.find('.chat-archive-list button'));
   assert.equal(chat.find('.chat-panel').hidden, false);
@@ -799,18 +799,18 @@ test('Shark Marine seed products match the page and published catalogue renderin
     imageUrl: `/assets/img/products/${product.image}`, photo: product.photo,
     specs: product.specs.map(([label, value]) => ({ label, value })),
     specNote: product.spec_note || '', features: product.features, sourceUrl: product.source,
-    enquiryUrl: `/contact.html?company=shark-marine&product=${product.id}#enquiry`
+    enquiryUrl: `/contact?company=shark-marine&product=${product.id}#enquiry`
   }));
   dom.window.fetch = async () => response({
     companies: [{ key: 'shark-marine', name: 'Shark Marine (Military)', url: 'shark-marine.html', productCount: published.length, products: published }],
     categories: [{ id: 'diving', companyCount: 4, productCount: 38 }], totals: { categories: 3, companies: 7, products: 97 }
   });
   dom.window.eval(catalogueScript);
-  await waitFor(() => document.querySelector('#floating-gps .product-detail-actions a').getAttribute('href').startsWith('/contact.html'));
+  await waitFor(() => document.querySelector('#floating-gps .product-detail-actions a').getAttribute('href').startsWith('/contact'));
   assert.equal(document.querySelectorAll('.company-products-grid article').length, products.length);
   assert.match(document.querySelector('#floating-gps .product-spec-note').textContent, /fixes at the surface/);
   assert.equal(document.querySelector('#e-tac .product-detail-actions a').getAttribute('href'),
-    '/contact.html?company=shark-marine&product=e-tac#enquiry');
+    '/contact?company=shark-marine&product=e-tac#enquiry');
 });
 
 test('company pages index categories when grouped and products when flat', async (t) => {
@@ -821,7 +821,7 @@ test('company pages index categories when grouped and products when flat', async
       imageUrl: `/assets/img/products/${product.image}`, photo: product.photo,
       specs: product.specs.map(([label, value]) => ({ label, value })),
       specNote: product.spec_note || '', features: product.features, sourceUrl: product.source,
-      enquiryUrl: `/contact.html?company=${companyId}&product=${product.id}#enquiry`,
+      enquiryUrl: `/contact?company=${companyId}&product=${product.id}#enquiry`,
       category: product.category
     }));
     const html = fs.readFileSync(path.join(publicDir, profile.url), 'utf8');
@@ -991,7 +991,7 @@ test('catalogue page links use the split category banners', () => {
 
 test('the privacy page loads catalogue counts into its navigation', async (t) => {
   const html = fs.readFileSync(path.join(publicDir, 'privacy.html'), 'utf8');
-  const dom = new JSDOM(html, { url: 'https://example.test/privacy.html', runScripts: 'outside-only' });
+  const dom = new JSDOM(html, { url: 'https://example.test/privacy', runScripts: 'outside-only' });
   t.after(() => dom.window.close());
   assert.ok(dom.window.document.querySelector('script[src^="assets/js/catalogue.js"]'));
   dom.window.fetch = async () => response({
@@ -1027,7 +1027,7 @@ test('every seed product has a direct enquiry draft during a catalogue outage', 
   for (const [company, products] of Object.entries(companies)) {
     for (const product of products) {
       const query = new URLSearchParams({ company, product: product.id });
-      const chat = createChat('https://example.test/contact.html?' + query + '#enquiry', {
+      const chat = createChat('https://example.test/contact?' + query + '#enquiry', {
         state: { conversation: null, messages: [], signedIn: false },
         intercept: (url) => url === '/api/catalogue' ? response({}, 503) : undefined
       });

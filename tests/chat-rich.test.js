@@ -204,5 +204,5 @@ test('visitor text remains plain and product images use local catalogue paths', 
   ] }, 'https://site.example/');
   assert.equal(nodes(body, 'article').length, 1);
   assert.equal(nodes(body, 'img')[0].getAttribute('src'), '/assets/img/products/fxc-mc4.jpg');
-  assert.equal(nodes(body, 'a')[0].href, 'https://site.example/fxc.html#mc4');
+  assert.equal(nodes(body, 'a')[0].href, 'https://site.example/fxc#mc4');
 });
