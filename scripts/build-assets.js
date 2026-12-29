@@ -37,7 +37,9 @@ async function build() {
     if (meta.pages > 1) continue;
     const width = meta.autoOrient.width;
     const compact = ['sssb-mark.png', 'sssb-44-years.webp', 'nato-logo.webp', 'haji-avatar2.png'].includes(name);
-    const id = hash(Buffer.concat([Buffer.from(compact ? 'compact-v1' : 'v1'), bytes]));
+    const extraWidth = { 'sssb-44-years.webp': 360, 'nato-certificate-preview.jpg': 640 }[name];
+    const profile = extraWidth ? 'responsive-' + extraWidth : compact ? 'compact-v1' : 'v1';
+    const id = hash(Buffer.concat([Buffer.from(profile), bytes]));
     const cached = previous.images?.[url];
     if (cached?.id === id) {
       const files = Object.entries(cached.variants).flatMap(([w, formats]) =>
@@ -49,6 +51,7 @@ async function build() {
     }
     const variants = {};
     const widths = compact ? [96, 144, 240, 480, width] : [480, 800, 1280, 1920, width];
+    if (extraWidth) widths.push(extraWidth);
     for (const w of widths.filter((w, i, all) => w <= width && all.indexOf(w) === i)) {
       const formats = {};
       for (const format of ['webp', 'avif']) {
