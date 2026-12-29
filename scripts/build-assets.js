@@ -36,7 +36,8 @@ async function build() {
     const meta = await image.metadata();
     if (meta.pages > 1) continue;
     const width = meta.autoOrient.width;
-    const id = hash(Buffer.concat([Buffer.from('v1'), bytes]));
+    const compact = ['sssb-mark.png', 'sssb-44-years.webp', 'nato-logo.webp', 'haji-avatar2.png'].includes(name);
+    const id = hash(Buffer.concat([Buffer.from(compact ? 'compact-v1' : 'v1'), bytes]));
     const cached = previous.images?.[url];
     if (cached?.id === id) {
       const files = Object.entries(cached.variants).flatMap(([w, formats]) =>
@@ -47,7 +48,8 @@ async function build() {
       }
     }
     const variants = {};
-    for (const w of [480, 800, 1280, 1920, width].filter((w, i, all) => w <= width && all.indexOf(w) === i)) {
+    const widths = compact ? [96, 144, 240, 480, width] : [480, 800, 1280, 1920, width];
+    for (const w of widths.filter((w, i, all) => w <= width && all.indexOf(w) === i)) {
       const formats = {};
       for (const format of ['webp', 'avif']) {
         const file = id + '-' + w + '.' + format;

@@ -399,6 +399,7 @@
   }
 
   function initChat() {
+    var chatAvatar = document.body.dataset.chatAvatar || "/assets/img/haji-avatar2.png";
     var widget = document.createElement("div");
     widget.className = "site-chat";
     var fullscreenControl = [
@@ -409,7 +410,7 @@
     widget.innerHTML = [
       '<button class="chat-launcher" type="button" aria-expanded="false" aria-controls="sssb-chat-panel">',
       '  <span class="chat-launcher-avatar" aria-hidden="true">',
-      '    <img src="/assets/img/haji-avatar2.png" alt="" width="38" height="38">',
+      '    <img src="' + chatAvatar + '" alt="" width="38" height="38">',
       '    <span class="chat-launcher-badge"><svg class="od-icon" viewBox="0 0 24 24" fill="none"><path d="M4 5.5h16v11H9l-5 3v-14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 12.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>',
       '  </span>',
       '  <span>Ask Haji</span>',
@@ -421,7 +422,7 @@
       '    <span class="chat-visually-hidden chat-resize-feedback" aria-live="polite" aria-atomic="true"></span>',
       '  </div>',
       '  <header class="chat-header">',
-      '    <div class="chat-brand"><button class="chat-conversation-back" type="button" aria-label="Back to messages" aria-controls="sssb-chat-archive" title="Back to messages" hidden><svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="chat-brand-logo" src="/assets/img/haji-avatar2.png" alt="" aria-hidden="true" width="34" height="34"><div><h2 id="sssb-chat-title">Haji</h2><p class="chat-header-label">Company and product enquiries</p></div></div>',
+      '    <div class="chat-brand"><button class="chat-conversation-back" type="button" aria-label="Back to messages" aria-controls="sssb-chat-archive" title="Back to messages" hidden><svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img class="chat-brand-logo" src="' + chatAvatar + '" alt="" aria-hidden="true" width="34" height="34"><div><h2 id="sssb-chat-title">Haji</h2><p class="chat-header-label">Company and product enquiries</p></div></div>',
       '    <div class="chat-header-actions">',
       fullscreenControl,
       '      <button class="chat-close" type="button" aria-label="Close chat panel">',
@@ -1073,7 +1074,7 @@
         button.className = "chat-archive-item";
         var avatar = document.createElement("img");
         avatar.className = "chat-archive-avatar";
-        avatar.src = "/assets/img/haji-avatar2.png";
+        avatar.src = chatAvatar;
         avatar.alt = "";
         avatar.setAttribute("aria-hidden", "true");
         avatar.width = 38;

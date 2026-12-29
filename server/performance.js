@@ -40,6 +40,8 @@ function install(app, settings, pool) {
   });
 
   function optimize(document) {
+    const avatar = manifest.images['/assets/img/haji-avatar2.png'];
+    if (avatar?.variants[96]) document.body.dataset.chatAvatar = '/optimized/' + avatar.id + '-96';
     for (const el of document.querySelectorAll('script[src], link[rel="stylesheet"], img[src], picture source[srcset]')) {
       const attr = el.tagName === 'LINK' ? 'href' : el.tagName === 'SOURCE' ? 'srcset' : 'src';
       const value = el.getAttribute(attr);
@@ -49,7 +51,8 @@ function install(app, settings, pool) {
       if (!sets.has(url)) continue;
       el.setAttribute('srcset', sets.get(url));
       const product = el.closest('.product-detail-media');
-      const sizes = product && document.body.dataset.company ? '(min-width: 1024px) 50vw, 100vw' : '100vw';
+      let sizes = product && document.body.dataset.company ? '(min-width: 1024px) 50vw, 100vw' : '100vw';
+      if (el.matches('.brand-mark, .hero-proof-badge, .hero-proof-nato img')) sizes = '42px';
       el.setAttribute('sizes', el.loading === 'lazy' || el.getAttribute('loading') === 'lazy' ? 'auto, ' + sizes : sizes);
     }
   }
