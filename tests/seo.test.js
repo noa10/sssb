@@ -23,7 +23,7 @@ test('public HTML and sitemap track published catalogue changes without client J
     ['/?page_id=428', 'diving-equipments'], ['/?page_id=430', 'inflatable-boats'],
     ['/?page_id=432', 'products'], ['/?page_id=15', 'our-policy'],
     ['/our-policy/', 'our-policy'], ['/parachute-systems/', 'parachute-systems'],
-    ['/our-products/', 'products'], ['/other-tradings/', 'products']
+    ['/our-projects/', 'about'], ['/our-products/', 'products'], ['/other-tradings/', 'products']
   ]) {
     await get(source).expect(301).expect('Location', '/' + target + '.html');
     await get('/' + target + '.html').expect(200);
@@ -57,6 +57,7 @@ test('public HTML and sitemap track published catalogue changes without client J
   const doc = dom.window.document;
   assert.match(doc.title, /Seacraft Demo & Test .*Scooter.*Malaysia/);
   assert.equal(doc.querySelector('h1').textContent, rows[0].name);
+  assert.ok(doc.querySelector('.breadcrumb a[href="/diving-equipments.html"]'));
   assert.equal(doc.querySelector('dd').textContent, '42 km');
   assert.ok(doc.querySelector('a[href^="/contact.html?company=seacraft"]'));
   assert.equal(doc.querySelectorAll('script[src^="assets/"]').length, 0);

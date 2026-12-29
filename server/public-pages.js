@@ -27,8 +27,10 @@ function render(html, origin, route, catalogue, company, product, optimize) {
       // Keep the brand page header, footer and scripts, but skip its multi-product grid.
       document.body.removeAttribute('data-company');
       document.querySelector('script[src*="product-comparison.js"]')?.remove();
+      const category = catalogue.categories.find(item => item.id === company.category);
       const crumbs = [
         { name: 'Home', path: '/' }, { name: 'Products', path: '/products.html' },
+        { name: category.name, path: '/' + category.url },
         { name: company.name, path: '/' + company.url }, { name: product.name, path: route }
       ];
       const card = renderer.productArticle(product, company, 0);
@@ -40,7 +42,10 @@ function render(html, origin, route, catalogue, company, product, optimize) {
       heading.replaceWith(h2);
       card.querySelector('img')?.setAttribute('loading', 'eager');
       card.querySelector('img')?.setAttribute('fetchpriority', 'high');
-      const related = company.products.filter(p => p !== product && p.category === product.category).slice(0, 3);
+      const index = company.products.indexOf(product);
+      const alternatives = company.products.slice(index + 1).concat(company.products.slice(0, index));
+      const peers = alternatives.filter(item => item.category === product.category);
+      const related = [...new Set([...peers.slice(0, 2), ...alternatives])].slice(0, 3);
       document.querySelector('main').innerHTML = detail({
         company, product, crumbs, related, productPath, article: card.outerHTML
       });
@@ -53,14 +58,17 @@ function render(html, origin, route, catalogue, company, product, optimize) {
       const brand = company.name.split(' (')[0];
       const model = product.name.toLowerCase().startsWith(brand.toLowerCase())
         ? product.name : brand + ' ' + product.name;
-      const context = product.category || product.type || company.categoryName;
-      document.title = [model, context, 'SSSB Malaysia'].filter(Boolean).join(' | ');
+      const context = product.type || product.category || company.categoryName;
+      const label = model.toLowerCase().includes(context.toLowerCase()) ? model : model + ' | ' + context;
+      const shortLabel = label.length <= 54 ? label : model;
+      document.title = shortLabel + ' | SSSB Malaysia';
       const summary = (product.summary || '').replace(/\s+/g, ' ').trim();
-      const snippet = summary.toLowerCase().includes(product.name.toLowerCase())
-        ? summary : model + '. ' + summary;
-      document.querySelector('meta[name="description"]').content = snippet.length > 165
-        ? snippet.slice(0, 162).replace(/\s+\S*$/, '') + '…'
-        : snippet + (snippet.length < 100 ? ' Contact SSSB in Malaysia for specifications and a quotation.' : '');
+      const first = summary.split(/(?<=[.!?])\s+/)[0];
+      const snippet = first.toLowerCase().includes(product.name.toLowerCase()) ? first : model + '. ' + first;
+      const fallback = label.replace(' | ', ' — ') + '.';
+      const description = !first || snippet.length > 160 ? fallback : snippet;
+      document.querySelector('meta[name="description"]').content = description +
+        (description.length < 105 ? ' Request specifications and a quote from SSSB Malaysia.' : '');
       graph.push({
         '@type': 'Product', name: product.name, url: canonical, description: product.summary,
         brand: { '@type': 'Brand', name: company.name },
@@ -105,7 +113,7 @@ module.exports = function publicPages(app, performance, { appOrigin: origin, pub
   });
   for (const [from, to] of [['about-us', 'about'], ['contact', 'contact'], ['diving-equipments', 'diving-equipments'],
     ['inflatable-boats', 'inflatable-boats'], ['other-tradings.html', 'products'], ['other-tradings', 'products'],
-    ['our-products', 'products'], ['our-policy', 'our-policy'], ['parachute-systems', 'parachute-systems']]) {
+    ['our-projects', 'about'], ['our-products', 'products'], ['our-policy', 'our-policy'], ['parachute-systems', 'parachute-systems']]) {
     app.get('/' + from, (req, res) => res.redirect(301, '/' + to + '.html'));
   }
   app.get('/robots.txt', (req, res) => res.type('text').send(
