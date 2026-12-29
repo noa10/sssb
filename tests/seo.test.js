@@ -52,6 +52,21 @@ test('public HTML and sitemap track published catalogue changes without client J
     titles.add(title);
     descriptions.add(description);
     assert.ok(response.text.includes('rel="canonical" href="' + url + '"'), url);
+    if (url.endsWith('/contact')) {
+      const contact = new JSDOM(response.text);
+      const document = contact.window.document;
+      const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+      const organization = graph.find(item => item['@type'] === 'Organization');
+      assert.equal(graph.find(item => item['@type'] === 'ContactPage').mainEntity['@id'], organization['@id']);
+      assert.ok(document.querySelector('a[href="tel:' + organization.telephone + '"]'));
+      assert.ok(document.querySelector('a[href="mailto:' + organization.email + '"]'));
+      const offices = [...document.querySelectorAll('address')];
+      assert.equal(organization.location.length, offices.length);
+      for (const { address } of organization.location) {
+        assert.ok(offices.some(node => node.textContent.includes(address.postalCode + ' ' + address.addressLocality)));
+      }
+      contact.window.close();
+    }
     if (url.endsWith('/seacraft')) {
       assert.ok(response.text.includes('href="' + route + '"'));
       assert.ok(!response.text.includes('id="ghost-bx1500"'));

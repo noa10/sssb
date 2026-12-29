@@ -9,6 +9,10 @@ const createRenderer = require('../public/assets/js/catalogue');
 const { productPath, pagePath, productSlug } = createRenderer({}, true);
 const detail = ejs.compile(fs.readFileSync(path.join(__dirname, 'views/product.ejs'), 'utf8'));
 
+function address(streetAddress, postalCode, addressLocality, addressRegion) {
+  return { '@type': 'PostalAddress', streetAddress, postalCode, addressLocality, addressRegion, addressCountry: 'MY' };
+}
+
 function render(html, origin, route, catalogue, company, product, optimize) {
   const dom = new JSDOM(html, { url: origin + route });
   const { document } = dom.window;
@@ -21,8 +25,26 @@ function render(html, origin, route, catalogue, company, product, optimize) {
     const canonical = origin + route;
     const graph = [{
       '@type': 'Organization', '@id': origin + '/#organization',
-      name: 'Semenanjung Selatan Sdn Bhd', url: origin + '/'
+      name: 'Semenanjung Selatan Sdn Bhd', alternateName: 'SSSB', url: origin + '/',
+      email: 'info@semenanjungselatan.com', telephone: '+6072352330',
+      address: address('1 Jalan Lurah Utama, Kempas Baru', '81200', 'Johor Bahru', 'Johor')
     }];
+    if (route === '/contact') {
+      graph[0].location = [
+        {
+          '@type': 'LocalBusiness', '@id': canonical + '#hq', name: graph[0].name,
+          address: graph[0].address, telephone: graph[0].telephone, url: canonical,
+          description: 'Meetings at HQ are by appointment only. Walk-ins can arrange a later meeting.',
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00', closes: '17:00'
+          }
+        },
+        { '@type': 'Place', name: 'Shah Alam', address: address('52 Jalan Subang Permai U6/6, Desa Subang Permai', '40150', 'Shah Alam', 'Selangor') },
+        { '@type': 'Place', name: 'Seri Manjung', address: address('4 Jalan SM1A/15, Fasa 1C4', '32040', 'Seri Manjung', 'Perak') }
+      ];
+      graph.push({ '@type': 'ContactPage', url: canonical, mainEntity: { '@id': graph[0]['@id'] } });
+    }
     if (product) {
       // Keep the brand page header, footer and scripts, but skip its multi-product grid.
       document.body.removeAttribute('data-company');
