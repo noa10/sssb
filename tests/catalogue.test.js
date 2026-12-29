@@ -130,7 +130,9 @@ test('homepage logos show the matching Products page name and description', () =
     const link = Array.from(brands).find(brand => brand.href === card.href);
     assert.ok(link, card.href);
     assert.equal(link.querySelector('img + span').textContent, card.querySelector('h3').textContent);
-    assert.equal(link.querySelector('img + span + .brand-description').textContent, card.querySelector('p').textContent);
+    const description = link.querySelector('img + span').nextElementSibling;
+    assert.ok(description.classList.contains('brand-description'));
+    assert.equal(description.textContent, card.querySelector('p').textContent);
   }
   for (const [id, profile] of Object.entries(catalogue.company_profiles)) {
     const card = Array.from(cards).find(c => c.getAttribute('href') === profile.url);
@@ -180,7 +182,8 @@ test('FXC (Military & Sports) combines military and sport parachute systems with
     const product = fxProducts.find(item => item.id === id);
     assert.ok(product, id);
     assert.equal(product.category, 'Sport parachute systems');
-    assert.ok(document.getElementById(id).querySelector(`a[href="contact.html?company=fxc&product=${id}#enquiry"]`));
+    const links = Array.from(document.getElementById(id).querySelectorAll('a'), link => link.getAttribute('href'));
+    assert.ok(links.includes(`contact.html?company=fxc&product=${id}#enquiry`));
   }
 });
 
