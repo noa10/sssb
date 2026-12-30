@@ -9,7 +9,7 @@
         "type": "Compact tactical rebreather",
         "image": "jfd-enforcer.jpg",
         "photo": true,
-        "summary": "A compact rebreather developed for shorter, high-tempo diving tasks such as maritime interdiction and law enforcement. The design emphasises low bulk, straightforward servicing and equipment integration.",
+        "summary": "The JFD Enforcer is a compact tactical rebreather for short dives in maritime law enforcement. The design emphasises low bulk, straightforward servicing and equipment integration.",
         "specs": [
           [
             "System",
@@ -51,7 +51,7 @@
         "type": "Tactical diving rebreather",
         "image": "jfd-shadow.jpg",
         "photo": true,
-        "summary": "An underwater life-support system for extended defence diving tasks. Its modular layout supports front mounting or a back-mount kit, with harness options for integrating other equipment.",
+        "summary": "The JFD Shadow is an oxygen rebreather for extended defence diving tasks. Its modular layout supports front mounting or a back-mount kit, with harness options for integrating other equipment.",
         "specs": [
           [
             "System",
@@ -93,7 +93,7 @@
         "type": "Nitrox rebreather configuration",
         "image": "jfd-excursion.jpg",
         "photo": true,
-        "summary": "A Shadow-based rebreather configuration with a nitrox kit for greater depth capability. It is intended for extended-duration missions that require a wider operating depth envelope.",
+        "summary": "The JFD Excursion combines a Shadow rebreather with a nitrox kit. It is intended for extended-duration missions that require a wider operating depth envelope.",
         "specs": [
           [
             "System",
@@ -504,7 +504,7 @@
         "name": "GO!",
         "type": "Compact diver propulsion vehicle",
         "image": "seacraft-go.png",
-        "summary": "A compact scooter built around a segmented rechargeable battery. Its shorter body and dedicated transport container make it suited to divers who need a portable propulsion package.",
+        "summary": "The Seacraft GO! is a compact underwater scooter with a segmented rechargeable battery. Its shorter body and dedicated transport container make it suited to divers who need a portable propulsion package.",
         "specs": [
           [
             "Working time at optimal speed (45 m/min)*",
@@ -589,7 +589,7 @@
         "name": "Future BX750",
         "type": "Diver propulsion vehicle",
         "image": "seacraft-future.png",
-        "summary": "Future BX750 is listed in the Future scooter family in the Seacraft 2023 catalogue (printed pages 30–31). Shared Future-family image; individual model photography and current availability are not confirmed.",
+        "summary": "The Seacraft Future BX750 is an underwater scooter in the Future range. See Seacraft’s 2023 catalogue (pages 30–31). The image shows the product family. Please confirm current availability with SSSB.",
         "specs": [
           [
             "Working time at optimal speed (45 m/min)*",
@@ -692,7 +692,7 @@
         "name": "Future BX1000",
         "type": "Diver propulsion vehicle",
         "image": "seacraft-future.png",
-        "summary": "A 1000 Wh underwater scooter for technical diving and exploration. The compact 160 mm body combines magnetic propulsion, a digital control display and an external charging connection.",
+        "summary": "The Seacraft Future BX1000 is a 1000 Wh diver propulsion vehicle (DPV) for technical diving and exploration. The compact 160 mm body combines magnetic propulsion, a digital control display and an external charging connection.",
         "specs": [
           [
             "Working time at optimal speed (45 m/min)*",
@@ -797,7 +797,7 @@
         "name": "Air-Travel 600",
         "type": "Diver propulsion vehicle",
         "image": "seacraft-future.png",
-        "summary": "Air-Travel 600 is listed in the Future scooter family in the Seacraft 2023 catalogue (printed pages 30–31). Shared Future-family image; individual model photography and current availability are not confirmed.",
+        "summary": "The Seacraft Air-Travel 600 is an underwater scooter in the Future range. See Seacraft’s 2023 catalogue (pages 30–31). The image shows the product family. Please confirm current availability with SSSB.",
         "specs": [
           [
             "Working time at optimal speed (45 m/min)*",
@@ -900,7 +900,7 @@
         "name": "Air-Travel 800",
         "type": "Diver propulsion vehicle",
         "image": "seacraft-future.png",
-        "summary": "Air-Travel 800 is listed in the Future scooter family in the Seacraft 2023 catalogue (printed pages 30–31). Shared Future-family image; individual model photography and current availability are not confirmed.",
+        "summary": "The Seacraft Air-Travel 800 is an underwater scooter in the Future range. See Seacraft’s 2023 catalogue (pages 30–31). The image shows the product family. Please confirm current availability with SSSB.",
         "specs": [
           [
             "Working time at optimal speed (45 m/min)*",
@@ -1003,7 +1003,7 @@
         "name": "Ghost BX1500",
         "type": "Catalogue-listed scooter variant",
         "image": "seacraft-ghost.png",
-        "summary": "Ghost BX1500 is listed in the Seacraft 2023 catalogue (printed page 35). This is a dated catalogue entry alongside the existing Ghost BX2000 card; the image is a shared Ghost-family illustration.",
+        "summary": "The Seacraft Ghost BX1500 is an underwater scooter in the Ghost range. See Seacraft’s 2023 catalogue (page 35). The image shows the product family. Please confirm current availability with SSSB.",
         "specs": [
           [
             "Working time at optimal speed (45 m/min)*",
@@ -1106,7 +1106,7 @@
         "name": "Ghost BX2000",
         "type": "Diver propulsion vehicle",
         "image": "seacraft-ghost.png",
-        "summary": "A high-capacity DPV with a 2000 Wh battery and a 208 mm body. GHOST is intended for longer exploration tasks and can be equipped with Seacraft navigation equipment.",
+        "summary": "The Seacraft Ghost BX2000 is an underwater scooter with a 2000 Wh battery and a 208 mm body. GHOST is intended for longer exploration tasks and can be equipped with Seacraft navigation equipment.",
         "specs": [
           [
             "Working time at optimal speed (45 m/min)*",
@@ -1326,7 +1326,7 @@
         "name": "TAC1000",
         "type": "Military diver propulsion vehicle",
         "image": "seacraft-tac1000.png",
-        "summary": "A lightweight tow-behind DPV for military and special operations. The TAC1000 pairs a 1000 Wh battery with more than 350 minutes of runtime at optimal speed and can be supplied on its own or as a set with the ENC3M navigation system and a dedicated aluminium transport box.",
+        "summary": "The Seacraft TAC1000 is a lightweight, tow-behind diver propulsion vehicle (DPV) for military divers. The TAC1000 pairs a 1000 Wh battery with more than 350 minutes of runtime at optimal speed and can be supplied on its own or as a set with the ENC3M navigation system and a dedicated aluminium transport box.",
         "specs": [
           [
             "NSN",
@@ -1753,7 +1753,7 @@
         "type": "Diver navigation and sonar system",
         "image": "shark-marine-navigator.png",
         "photo": false,
-        "summary": "A modular diver-operated system that combines underwater navigation and sonar imaging for search, inspection and other missions.",
+        "summary": "The Shark Marine Navigator combines underwater navigation and sonar imaging for search and inspection in a modular unit operated by the diver.",
         "specs": [
           [
             "System",
@@ -2023,7 +2023,7 @@
         "type": "Ram-air personnel parachute system",
         "image": "fxc-mc4.jpg",
         "photo": true,
-        "summary": "A dual-canopy personnel parachute system with the main and reserve carried on the back. This layout leaves the front of the wearer available for equipment while providing a steerable ram-air canopy.",
+        "summary": "The FXC MC-4 is a personnel parachute system with both the main and reserve canopies carried on the back. This layout leaves the front of the wearer available for equipment while providing a steerable ram-air canopy.",
         "specs": [
           [
             "Canopy type",
@@ -2790,7 +2790,7 @@
         "type": "Multi-activity rigid inflatable boat",
         "image": "zodiac-open55.webp",
         "photo": true,
-        "summary": "A versatile open-deck RIB for fishing, diving and leisure use. Its storage layout and rear seating help accommodate equipment and passengers for a variety of activities.",
+        "summary": "The Zodiac OPEN 5.5 is an open-deck rigid inflatable boat (RIB) for fishing, diving and leisure trips. Its storage layout and rear seating help accommodate equipment and passengers for a variety of activities.",
         "specs": [
           [
             "Beam",
@@ -2823,7 +2823,7 @@
         "type": "Multi-activity rigid inflatable boat",
         "image": "zodiac-open65.webp",
         "photo": true,
-        "summary": "An open-deck boat with a larger fuel tank and passenger capacity for a broad mix of activities. The layout combines pilot seating, a rear bench and integrated storage.",
+        "summary": "The Zodiac OPEN 6.5 is an open-deck RIB with a 200 L fuel tank and capacity for up to 15 people. The layout combines pilot seating, a rear bench and integrated storage.",
         "specs": [
           [
             "Beam",
@@ -2856,7 +2856,7 @@
         "type": "Modular rigid inflatable boat",
         "image": "zodiac-pro55.webp",
         "photo": true,
-        "summary": "A configurable RIB for diving, fishing and equipment-based activities. The flat open deck can be fitted with a choice of consoles, seating and accessories to suit the intended use.",
+        "summary": "The Zodiac PRO 5.5 is a rigid inflatable boat (RIB) with space for diving or fishing equipment. The flat open deck can be fitted with a choice of consoles, seating and accessories to suit the intended use.",
         "specs": [
           [
             "Published length",
@@ -2922,7 +2922,7 @@
         "type": "Premium rigid inflatable powerboat",
         "image": "zodiac-x10cc.webp",
         "photo": true,
-        "summary": "The largest boat built by Zodiac, combining a 20-person maximum capacity with a double saloon, cabin berth and bathroom. Zodiac reports 60 knots with seven people aboard and twin 400 HP Mercury engines. Maximum rated power is 2 × 450 HP.",
+        "summary": "The Zodiac X10CC is a centre-console RIB for up to 20 people, with two saloons, a cabin berth and a bathroom. Zodiac reports 60 knots with seven people aboard and twin 400 HP Mercury engines. Maximum rated power is 2 × 450 HP.",
         "specs": [
           [
             "Length",
@@ -3009,7 +3009,7 @@
         "type": "Aluminium-hull inflatable tender",
         "image": "zodiac-cadet-rib-alu.webp",
         "photo": true,
-        "summary": "A lightweight RIB tender with an aluminium hull and large-diameter inflatable tubes. The range covers 2.4 m to 3.6 m models with 3 to six places and outboard power from 6 to 30 HP.",
+        "summary": "The Zodiac CADET RIB ALU is a lightweight tender with an aluminium hull and large inflatable tubes. Models measure 2.43 to 3.63 m and carry 3 to 6 people, with maximum power ratings from 6 to 30 HP.",
         "specs": [
           [
             "Model range",
@@ -3268,7 +3268,7 @@
         "type": "Multi-activity rigid inflatable boat",
         "image": "zodiac-open48.webp",
         "photo": true,
-        "summary": "A 4.8-metre open RIB with an 80 HP maximum rating and comfortable seating for six. It offers more room than the OPEN 4.2 for day rides and coastal exploring.",
+        "summary": "The Zodiac OPEN 4.8 is a 4.70 m rigid inflatable boat for coastal trips. It carries up to six people and takes an outboard of up to 80 HP.",
         "specs": [
           [
             "Length",
@@ -3655,7 +3655,7 @@
         "type": "Inflatable tender with inflatable floor",
         "image": "zodiac-cadet-aero.webp",
         "photo": true,
-        "summary": "A high-end inflatable tender with an inflatable floor, available in sizes from 6 to 13 feet. It offers seating for four to six and outboard power from 3 to 15 HP.",
+        "summary": "The Zodiac CADET AERO is an inflatable tender with an inflatable floor. Models measure 2 to 3.50 m and carry 2 to 6 people, with maximum power ratings from 3 to 15 HP.",
         "specs": [
           [
             "Length",
@@ -3785,7 +3785,7 @@
         "name": "RescueRunner",
         "type": "Professional search-and-rescue (SAR) craft",
         "image": "safe-at-sea-rescuerunner.png",
-        "summary": "A compact rescue craft designed for professional operations in shallow, rocky and confined waters. Its protective hull and integrated rear platform support recovery, transfer and equipment transport.",
+        "summary": "The Safe at Sea RescueRunner is a search and rescue craft for shallow, rocky or confined waters. Its protective hull and integrated rear platform support recovery, transfer and equipment transport.",
         "specs": [
           [
             "Length",
@@ -3849,7 +3849,7 @@
         "name": "SafeRunner",
         "type": "Beach and coastal rescue craft",
         "image": "safe-at-sea-saferunner.png",
-        "summary": "A compact waterjet rescue craft with an integrated aft rescue platform. The design combines a stable working area with rigid or inflatable sponsons for beach rescue and close-range response.",
+        "summary": "The SafeRunner is a compact waterjet rescue craft with a rear platform for recovering people from the water. The design combines a stable working area with rigid or inflatable sponsons for beach rescue and close-range response.",
         "specs": [
           [
             "Length",

@@ -84,12 +84,13 @@ function render(html, origin, route, catalogue, company, product, optimize) {
       const shortLabel = label.length <= 54 ? label : model;
       document.title = shortLabel + ' | SSSB Malaysia';
       const summary = (product.summary || '').replace(/\s+/g, ' ').trim();
-      const first = summary.split(/(?<=[.!?])\s+/)[0];
-      const snippet = first.toLowerCase().includes(product.name.toLowerCase()) ? first : model + '. ' + first;
+      const first = summary.split(/(?<=[.?!])\s+(?=[A-Z])/)[0];
+      const snippet = first.toLowerCase().includes(product.name.toLowerCase()) ? first : model + ' — ' + first;
+      const enquiry = ' Request a quote from SSSB Malaysia.';
       const fallback = label.replace(' | ', ' — ') + '.';
-      const description = !first || snippet.length > 160 ? fallback : snippet;
-      document.querySelector('meta[name="description"]').content = description +
-        (description.length < 105 ? ' Request specifications and a quote from SSSB Malaysia.' : '');
+      const description = first && snippet.length + enquiry.length <= 160 ? snippet : fallback;
+      document.querySelector('meta[name="description"]').content = description.length + enquiry.length <= 160
+        ? description + enquiry : shortLabel + ' — specifications and enquiries from SSSB Malaysia.';
       graph.push({
         '@type': 'Product', name: product.name, url: canonical, description: product.summary,
         brand: { '@type': 'Brand', name: company.name },

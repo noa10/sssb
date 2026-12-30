@@ -109,12 +109,14 @@ test('four dated model cards and images exist in the static recreational page',(
     const p=rows.find(p=>p.id===id),card=d.getElementById(id);
     assert.ok(p&&card);
     assert.match(card.textContent,/2023/);
+    assert.equal(card.querySelector('.product-detail-summary').textContent,p.summary);
+    assert.match(p.summary,/confirm current availability/i);
     assert.ok(fs.existsSync(path.join(root,'assets/img/products',p.image)));
     assert.equal(card.querySelector('.product-detail-actions a').getAttribute('href'),'contact.html?company=seacraft&product='+id+'#enquiry');
   }
   const ghost=rows.find(p=>p.id==='ghost-bx1500');
-  assert.match(ghost.summary,/existing Ghost BX2000 card/);
-  assert.match(d.getElementById('ghost-bx1500').querySelector('.product-detail-summary').textContent,/existing Ghost BX2000 card/);
+  assert.match(ghost.summary,/Ghost BX1500/);
+  assert.ok(rows.some(p=>p.id==='ghost-2000'));
   assert.equal(ghost.specs.length,22);
   assert.equal(Object.fromEntries(ghost.specs)['Li-ion battery capacity'],'1500 Wh');
   update(payload);
