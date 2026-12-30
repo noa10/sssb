@@ -41,7 +41,7 @@
           "Low breathing resistance",
           "Components designed for field maintenance"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/",
+        "source": "https://www.jfdglobal.com/media/offpdd5x/100523_special_operations_short.pdf#page=14",
         "spec_note": "The JFD depth chart shows 0–6 msw for this model. Confirm the applicable limit with JFD for your configuration. Canister duration varies with work rate and water temperature."
       },
       {
@@ -83,7 +83,7 @@
           "Back-mount and standalone harness configurations",
           "Modular accessories for different requirements"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/",
+        "source": "https://www.jfdglobal.com/media/offpdd5x/100523_special_operations_short.pdf#page=12",
         "spec_note": "The JFD depth chart shows 0–6 msw for this model. Confirm the applicable limit with JFD for your configuration. Canister duration varies with work rate and water temperature."
       },
       {
@@ -126,7 +126,7 @@
           "Suited to extended-duration mission profiles",
           "Modular JFD accessory and harness options"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+        "source": "https://www.jfdglobal.com/media/offpdd5x/100523_special_operations_short.pdf#page=13"
       },
       {
         "id": "shadow-back-mount",
@@ -168,7 +168,7 @@
           "Supports a range of mission profiles",
           "Retains the Shadow life-support platform"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/"
+        "source": "https://www.jfdglobal.com/media/offpdd5x/100523_special_operations_short.pdf#page=11"
       },
       {
         "id": "stealth-sc",
@@ -205,7 +205,7 @@
           "Semi-closed breathing circuit",
           "Established through-life support options"
         ],
-        "source": "https://www.james-fisher.com/divisions/defence/defence-diving/",
+        "source": "https://www.jfdglobal.com/media/offpdd5x/100523_special_operations_short.pdf#page=16",
         "spec_note": "Canister duration varies with work rate and water temperature."
       },
       {
@@ -3741,11 +3741,11 @@
         "type": "Aluminium-hull inflatable tender",
         "image": "zodiac-nomad-rib-alu.webp",
         "photo": true,
-        "summary": "A high-end inflatable tender with an aluminium hull and inflatable collar, available from 2.7 to 3.9 metres. It offers seating for 3 to 7 and outboard power from 10 to 30 HP.",
+        "summary": "A high-end inflatable tender with an aluminium hull and inflatable collar, available from 2.77 to 3.97 metres. It offers seating for 3 to 7 and outboard power from 10 to 30 HP.",
         "specs": [
           [
             "Length",
-            "2.7–3.9 m"
+            "2.77–3.97 m"
           ],
           [
             "Beam",
@@ -3772,7 +3772,7 @@
           "Aluminium hull with inflatable collar",
           "Compact and light for its size",
           "Stable tender platform",
-          "Multiple sizes from 2.7 to 3.9 m",
+          "Multiple sizes from 2.77 to 3.97 m",
           "Outboard power from 10 to 30 HP"
         ],
         "source": "https://www.zodiac-nautic.com/en/tenders/nomad-rib-alu/"
