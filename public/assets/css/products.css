@@ -431,6 +431,17 @@
   text-transform: uppercase;
 }
 
+.boat-comparison {
+  margin-top: 16px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+.boat-comparison a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .company-section-heading {
   margin-bottom: 36px;
 }
