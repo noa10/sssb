@@ -5,6 +5,16 @@
   'use strict';
   var document = window.document;
 
+  function productAlt(company, product) {
+    var family = /\/seacraft-(future|ghost)\.png(?:\?|$)/i.exec(product.imageUrl);
+    if (family) return 'Seacraft ' + (family[1] === 'future' ? 'Future' : 'Ghost') + ' underwater scooter family illustration';
+    var brand = company.name.split(' (')[0];
+    if (/\/assets\/img\/companies\//.test(product.imageUrl)) return brand + ' logo';
+    var model = product.name.toLowerCase().startsWith(brand.toLowerCase()) ? product.name : brand + ' ' + product.name;
+    var type = (product.type || '').replace(/^JFD Cowan /, '');
+    return !type || model.toLowerCase().includes(type.toLowerCase()) ? model : model + ' — ' + type;
+  }
+
   function count(value) {
     var number = Number(value) || 0;
     return number < 10 ? '0' + number : String(number);
@@ -133,7 +143,7 @@
       image.src = product.imageUrl;
       image.width = 720;
       image.height = 452;
-      image.alt = company.name + ' ' + product.name;
+      image.alt = productAlt(company, product);
       image.loading = 'lazy';
       image.decoding = 'async';
       media.append(image);
@@ -508,7 +518,7 @@
     return '/products/' + encodeURIComponent(company.key) + '/' + encodeURIComponent(productSlug(company.key, product.key));
   }
 
-  if (server) return { hydrate, productArticle, productPath, productSlug, pagePath, models };
+  if (server) return { hydrate, productArticle, productAlt, productPath, productSlug, pagePath, models };
 
   var controller = new AbortController();
   var timer = setTimeout(function () { controller.abort(); }, 5000);

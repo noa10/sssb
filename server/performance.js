@@ -15,10 +15,16 @@ function install(app, settings, pool) {
   const sets = new Map();
   for (const [url, { id, variants: widths }] of Object.entries(manifest.images)) {
     const candidates = [];
+    const stem = url.startsWith('/assets/img/products/')
+      ? path.parse(url).name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      : '';
     for (const [width, formats] of Object.entries(widths)) {
       const name = id + '-' + width;
-      variants.set(name, { url, formats: Object.keys(formats).sort((a, b) => formats[a] - formats[b]) });
-      candidates.push('/optimized/' + name + ' ' + width + 'w');
+      const variant = { name, url, formats: Object.keys(formats).sort((a, b) => formats[a] - formats[b]) };
+      variants.set(name, variant);
+      const publicName = stem ? stem + '-' + name : name;
+      if (stem) variants.set(publicName, variant);
+      candidates.push('/optimized/' + publicName + ' ' + width + 'w');
     }
     if (candidates.length) sets.set(url, candidates.join(', '));
   }
@@ -36,7 +42,7 @@ function install(app, settings, pool) {
     const accept = (req.get('Accept') || '').split(',').map(type => type.split(';')[0].trim());
     const type = variant.formats.find(fmt => accept.includes('image/' + fmt) && req.accepts('image/' + fmt));
     if (!type) return res.sendFile(path.join(settings.publicDir, variant.url));
-    res.sendFile(name + '.' + type, immutable);
+    res.sendFile(variant.name + '.' + type, immutable);
   });
 
   function optimize(document) {

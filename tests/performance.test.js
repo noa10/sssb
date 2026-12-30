@@ -32,4 +32,10 @@ test('built assets negotiate formats and retain a fallback', {
     assert.doesNotMatch(asset.text, /\.\.\/fonts\//);
   }
   await request(app).get('/optimized/manifest.json').expect(404);
+  const image = require('../.optimized/manifest.json').images['/assets/img/products/jfd-enforcer.jpg'];
+  const suffix = image.id + '-' + Object.keys(image.variants)[0];
+  const original = await request(app).get('/optimized/' + suffix).set('Accept', 'image/webp').expect(200);
+  const named = await request(app).get('/optimized/jfd-enforcer-' + suffix).set('Accept', 'image/webp').expect(200);
+  assert.deepEqual(named.body, original.body);
+  await request(app).get('/optimized/wrong-model-' + suffix).expect(404);
 });
