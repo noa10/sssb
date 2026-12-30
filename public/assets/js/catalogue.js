@@ -399,30 +399,6 @@
     if (!server) wireProductIndex(nav, track, targets);
   }
 
-  function compareBoats(company, section) {
-    var previous = section.querySelector('[data-boat-comparison]');
-    if (previous) previous.remove();
-    var comparison = node('p', 'boat-comparison');
-    comparison.setAttribute('data-boat-comparison', '');
-    var countModels = 0;
-    ['open-55', 'pro-55', 'pro-65'].forEach(function (key) {
-      var model = company.products.find(function (product) { return product.key === key; });
-      if (!model) return;
-      var specs = new Map(model.specs.map(function (spec) { return [spec.label, spec.value]; }));
-      var capacity = specs.get('Maximum persons') || specs.get('Maximum capacity');
-      var power = specs.get('Maximum power');
-      var tank = specs.get('Fuel tank');
-      if (!capacity || !power || !tank) return;
-      var link = node('a', '', model.name);
-      link.href = productPath(company, model);
-      if (countModels) comparison.append(document.createElement('br'));
-      countModels++;
-      comparison.append(link, ' — up to ' + capacity.replace(/^(\d+)$/, '$1 persons') +
-        ', ' + power + ' maximum, ' + tank.replace(/ l$/, ' L') + ' fuel tank.');
-    });
-    if (countModels >= 2) section.querySelector('.company-section-heading').append(comparison);
-  }
-
   function hydrateCompany(catalogue) {
     var companyKey = document.body.getAttribute('data-company');
     if (!companyKey) return;
@@ -431,7 +407,6 @@
 
     var section = document.getElementById('products');
     if (!section) return;
-    if (companyKey === 'zodiac-nautic' && section.querySelector('.company-section-heading')) compareBoats(company, section);
     var groups = productGroups(company);
     var orderedProducts = groups.length
       ? groups.reduce(function (products, group) { return products.concat(group.products); }, [])

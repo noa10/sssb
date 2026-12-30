@@ -76,7 +76,7 @@ function install(app, settings, pool) {
             if (set) product.srcset = set;
           }
         }
-        if (pending === read) expires = Date.now() + (settings.production ? 5000 : 0);
+        if (pending === read) expires = Date.now() + (settings.production ? 30000 : 0);
         return data;
       }).catch(error => {
         if (pending === read) pending = null;

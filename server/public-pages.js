@@ -3,7 +3,6 @@
 const path = require('node:path');
 const fs = require('node:fs');
 const { createHash } = require('node:crypto');
-const { JSDOM } = require('jsdom');
 const ejs = require('ejs');
 const createRenderer = require('../public/assets/js/catalogue');
 const { productPath, pagePath, productSlug } = createRenderer({}, true);
@@ -14,6 +13,7 @@ function address(streetAddress, postalCode, addressLocality, addressRegion) {
 }
 
 function render(html, origin, route, catalogue, company, product, optimize) {
+  const { JSDOM } = require('jsdom');
   const dom = new JSDOM(html, { url: origin + route });
   const { document } = dom.window;
   try {
@@ -126,7 +126,7 @@ function render(html, origin, route, catalogue, company, product, optimize) {
   }
 }
 
-module.exports = function publicPages(app, performance, { appOrigin: origin, publicDir, ga4 }, pages) {
+module.exports = function publicPages(app, performance, { appOrigin: origin, publicDir, ga4, production }, pages) {
   const reset = 'reset-password.html';
   const routes = [...pages].filter(page => page !== reset && page !== 'other-tradings.html')
     .map(pagePath);
@@ -166,6 +166,40 @@ module.exports = function publicPages(app, performance, { appOrigin: origin, pub
   let revision;
   let lastCatalogue;
   const templates = new Map();
+  const popular = new Set(['/', '/products', '/marine-craft-systems', '/diving-systems', '/airborne-system', '/contact', '/zodiac-nautic']);
+  const directory = path.resolve(publicDir, '../tmp/public-pages');
+  const manifest = path.resolve(publicDir, '../.optimized/manifest.json');
+  let build;
+  if (production && fs.existsSync(manifest)) {
+    const digest = createHash('sha256').update(origin);
+    for (const file of [manifest, __filename, require.resolve('./performance'), require.resolve('../public/assets/js/catalogue')]) {
+      digest.update(fs.readFileSync(file));
+    }
+    build = digest.digest('hex');
+  }
+
+  function renderPage(page, html, route, catalogue, company, product) {
+    const generate = () => render(html, origin, route, catalogue, company, product, performance.optimize);
+    if (!build || !popular.has(route)) return generate();
+    const file = path.join(directory, page);
+    const prefix = createHash('sha256').update(build + revision + route + html).digest('hex') + '\n';
+    try {
+      const saved = fs.readFileSync(file, 'utf8');
+      if (saved.startsWith(prefix)) return saved.slice(prefix.length);
+    } catch (error) {
+      if (error.code !== 'ENOENT') return generate();
+    }
+    const output = generate();
+    const temporary = file + '.' + process.pid;
+    try {
+      fs.mkdirSync(directory, { recursive: true });
+      fs.writeFileSync(temporary, prefix + output, { mode: 0o600 });
+      fs.renameSync(temporary, file);
+    } catch {
+      // A read-only deployment can still serve the in-memory page.
+    }
+    return output;
+  }
   // Web servers can forward existing HTML files here without changing the public URL.
   app.get(['/', '/:page', '/products/:company/:slug', '/__ssr/:page'], async (req, res, next) => {
     const { company: key, slug } = req.params;
@@ -198,8 +232,8 @@ module.exports = function publicPages(app, performance, { appOrigin: origin, pub
     if (!cache.has(route)) {
       if (!templates.has(page)) templates.set(page, fs.readFileSync(path.join(publicDir, page), 'utf8'));
       const html = templates.get(page);
-      if (cache.size >= 100) cache.delete(cache.keys().next().value);
-      cache.set(route, render(html, origin, route, catalogue, company, product, performance.optimize));
+      if (cache.size >= 128) cache.delete(cache.keys().next().value);
+      cache.set(route, renderPage(page, html, route, catalogue, company, product));
     }
     let output = cache.get(route);
     // Keep host-specific directives outside the shared page cache.
